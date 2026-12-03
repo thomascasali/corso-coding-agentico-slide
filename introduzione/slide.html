@@ -204,6 +204,8 @@
   .livelli > * { height: 100%; box-sizing: border-box; }
   @media (max-width: 900px) { .livelli { grid-template-columns: 1fr 1fr; } }
   .statlab { margin: 10px 0 6px; font-family: var(--cond); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-size: var(--fs-sm); }
+  .stats8.so .stat { border-color: var(--info); }
+  .stats8.so .stat b { color: var(--info); }
 /* @tema-fine */
   /* Schemi SVG di questo argomento: due disegni, largo sopra i 900 px e stretto sotto */
   .sch { margin: 10px 0 4px; }
@@ -678,7 +680,7 @@ const slides = [
           <Stat big="7.578" label="commit nello stesso periodo" />
         </div>
         <p className="statlab">Il sistema operativo</p>
-        <div className="grid stats8">
+        <div className="grid stats8 so">
           <Stat big="150" label="pagine di wiki collegate tra loro" />
           <Stat big="63" label="guide nella base di conoscenza" />
           <Stat big="14" label="agenti" />
