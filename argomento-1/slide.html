@@ -582,7 +582,7 @@ const SimLink = () => (
 const RICHIESTA_AGENTE = RICHIESTA_PC.split(' I dati sono questi:')[0] + ' I dati sono nel file elenco-pc.csv di questa cartella.';
 const ELENCO_CSV = RICHIESTA_PC.split('\n\n')[1];
 
-/* Terzo giro e richiesta con i casi: testi delle prove del 26/11/2026 (Claude Code 2.1.332, Opus 5.5), dati inventati. */
+/* Esito da riportare all'agente: testo della prova del 26/11/2026 (Claude Code 2.1.332, Opus 5.5), dati inventati. */
 const RICHIESTA_ESITO = String.raw`Ho provato lo script su elenco-pc-date-sbagliate.csv, dove una data è scritta come 28/08/2026 invece di 2026-08-28. Questo è l'esito:
 
 Data di riferimento: 2026-12-01 - soglia: più di 90 giorni
@@ -596,11 +596,6 @@ Avvisi sui dati: 1
   - riga 3 (LAB2-PC02): data non valida '28/08/2026'
 
 A me non torna. Sistemalo e riprova.`;
-const CASI_DA_PROVARE = String.raw`Prima di dirmi che è finito, prova lo script su questi casi e per ciascuno dimmi che cosa hai visto:
-- il file non esiste;
-- il file è vuoto, o ha solo l'intestazione;
-- una data è scritta male, per esempio 28/08/2026 invece di 2026-08-28: il PC non deve sparire dai controlli senza che io lo sappia;
-- un PC è fermo a 90 giorni esatti: non va segnalato.`;
 
 /* Simulazione guidata: l'agente sul compito dei PC. Le mosse sono tratte dalla prova reale del 25/11/2026 (Claude Code 2.1.332, Opus 5.5), riassunte e con le opzioni sbagliate scritte a tavolino. */
 const SIM_COMPITO = 'Controlla elenco-pc.csv: segnala i PC non aggiornati da più di 90 giorni (riferimento 2026-12-01) e quelli con lo stesso indirizzo IP.';
@@ -747,10 +742,10 @@ const slides = [
             </ul>
           </Card>
         </div>
-        <Box type="info" title="Chi decide">In tutti e due i casi l'ultima parola è tua. Cambia dove sta il lavoro, non chi risponde del risultato. Le colonne descrivono due modi di lavorare. L'agente è stato provato davvero (slide seguenti); il chatbot, a schermo.</Box>
+        <Box type="info" title="Chi decide">In tutti e due i casi l'ultima parola è tua. Cambia dove sta il lavoro, non chi risponde del risultato. Le colonne descrivono due modi di lavorare. L'agente lo si prova dal vivo nelle slide seguenti; il chatbot, a schermo.</Box>
       </div>
     ),
-    notes: "Si riprende la richiesta della prima prova, quella dello script per i PC. Cambia solo dove stanno i dati: un file nella cartella, non incollati. A sinistra ciò che si è appena visto con il chatbot: i dati li porta chi usa, lo script lo esegue e lo corregge lui, se c'è un errore lo riporta nella chat. A destra ciò che ha fatto un agente nella prova del 25/11/2026 con Claude Code: guarda la cartella, legge il file, scrive e salva lo script, lo esegue, legge l'esito, consegna con le sue scelte. Non è una gara: nel corso collegato, su pratiche scolastiche, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026), e la tesi «il chatbot sbaglia, l'agente si corregge» è stata smentita. Qui non si afferma che un modo sia migliore. L'agente è stato provato sul compito dei PC (slide «La prova vera»); il comportamento del chatbot scelto in aula sullo stesso compito è da verificare a schermo."
+    notes: "Si riprende la richiesta della prima prova, quella dello script per i PC. Cambia solo dove stanno i dati: un file nella cartella, non incollati. A sinistra ciò che si è appena visto con il chatbot: i dati li porta chi usa, lo script lo esegue e lo corregge lui, se c'è un errore lo riporta nella chat. A destra ciò che ha fatto un agente nella prova del 25/11/2026 con Claude Code: guarda la cartella, legge il file, scrive e salva lo script, lo esegue, legge l'esito, consegna con le sue scelte. Non è una gara: nel corso collegato, su pratiche scolastiche, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026), e la tesi «il chatbot sbaglia, l'agente si corregge» è stata smentita. Qui non si afferma che un modo sia migliore. L'agente si prova dal vivo sul compito dei PC (slide «Ora la richiesta dei PC, a un agente vero»); il comportamento del chatbot scelto in aula sullo stesso compito è da verificare a schermo."
   },
   {
     block: B + 'Il ciclo',
@@ -1122,102 +1117,29 @@ const slides = [
         <p>Cartella vuota con dentro solo l'elenco; si avvia Claude Code (o OpenCode) da lì, in Manual, e si incolla la richiesta.</p>
         <CommandBox kind="text" tall cmd={ELENCO_CSV} label="Contenuto di elenco-pc.csv (dati inventati)" />
         <CommandBox kind="text" tall cmd={RICHIESTA_AGENTE} label="Richiesta all'agente" />
-        <p className="muted">Si confronta con la simulazione: che cosa ha guardato, quando ha chiesto il permesso, che errori ha letto, che cosa ha deciso da solo. Poi si prova un file con una data scritta male (slide seguenti).</p>
+        <p className="muted">Si confronta con la simulazione: che cosa ha guardato, quando ha chiesto il permesso, che errori ha letto, che cosa ha deciso da solo. Poi si prova un file con una data scritta male (slide seguente).</p>
       </div>
     ),
-notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modalità Manual. Prima si salva il file con l'elenco in una cartella vuota, poi si avvia l'agente da lì e si incolla la richiesta: è la stessa della prima prova, tranne l'ultima frase, che indica il file invece di incollare i dati. Mentre l'agente lavora si legge a voce la traccia: quali strumenti usa, quando si ferma a chiedere un sì, che cosa esegue, che cosa dichiara. Quando l'agente consegna si ferma e si prova un secondo file, con una data scritta male, che si copia nella cartella solo dopo la consegna: l'agente non l'ha visto. Si riporta l'esito nella stessa sessione, come nelle slide seguenti (prova del 26/11/2026): se l'agente fa qualcosa di diverso, vale la prova di quel momento. Da verificare a schermo in Manual: quando chiede il permesso per salvare lo script. Piano B: la traccia registrata della prova del 26/11/2026."
+notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modalità Manual. Prima si salva il file con l'elenco in una cartella vuota, poi si avvia l'agente da lì e si incolla la richiesta: è la stessa della prima prova, tranne l'ultima frase, che indica il file invece di incollare i dati. Mentre l'agente lavora si legge a voce la traccia: quali strumenti usa, quando si ferma a chiedere un sì, che cosa esegue, che cosa dichiara. Quando l'agente consegna si ferma e si prova un secondo file, con una data scritta male, che si copia nella cartella solo dopo la consegna: l'agente non l'ha visto. Si riporta l'esito nella stessa sessione, come nella slide seguente: se l'agente fa qualcosa di diverso, vale la prova di quel momento. Da verificare a schermo in Manual: quando chiede il permesso per salvare lo script. Piano B: la traccia registrata della prova del 26/11/2026."
   },
   {
-    block: B + 'La prova vera · la consegna',
+    block: B + 'Dal vivo · la data scritta male',
     content: () => (
       <div className="pad">
-        <Tag>Prova del 26/11/2026 · primo giro</Tag>
-        <h2>L'agente consegna, e dice che funziona</h2>
-        <p>Claude Code 2.1.332, modello Claude Opus 5.5, avviato da una cartella con il solo <code>elenco-pc.csv</code>. Stessa richiesta della prima prova, con i dati nel file.</p>
-        <DT cols={['Mossa', 'Strumento', 'Cosa è successo']} rows={[
-          ['1', 'Read', 'Legge il file: intestazione e otto righe'],
-          ['2', 'Write, Edit', 'Crea controlla_pc.py (Python) e ne ritocca l\'ordinamento'],
-          ['3', 'PowerShell, Bash', 'Quattro lanci fermati: comandi composti, non ammessi dall\'elenco'],
-          ['4', 'Bash', 'Lancia python da solo: due PC non aggiornati (PC08 a 170 giorni, PC02 a 95), indirizzo 192.0.2.12 doppio'],
-          ['5', 'Edit, Bash', 'Sistema gli accenti nel terminale di Windows e rilancia'],
-          ['6', 'Risposta', '«L\'ho provato su elenco-pc.csv». PC03 a 90 giorni esatti: non segnalato. «Le date sbagliate sono avvisi e non bloccano il controllo»'],
-        ]} />
-        <Box type="warn" title="Che cosa è stato provato">Un file solo: quello d'esempio. La frase sulle date sbagliate riguarda un caso che nessuno ha ancora visto girare.</Box>
-      </div>
-    ),
-    notes: "Primo giro della prova del 26/11/2026, ripetuta con Claude Code 2.1.332 e modello Claude Opus 5.5, lanciato in modo non interattivo con modifiche accettate in automatico e un elenco di comandi ammessi (python, ls); nessuna rete. In quella eseguita fino in fondo l'agente scrive lo script, prova più forme di comando (quelle composte, con un secondo comando dopo il punto e virgola, sono fermate dall'elenco dei permessi), poi lancia python da solo e legge l'esito. Consegna con l'esito, la scelta sul PC03 e una frase sulle date sbagliate. Si fa notare che ha provato solo il file d'esempio. In due delle tre corse identiche l'agente non è riuscito a eseguire lo script e lo ha dichiarato: i risultati erano calcolati a mano. È un comportamento onesto, e un buon esempio di cosa guardare nella consegna: che cosa dice di aver provato. Una prova per corsa: dal vivo può andare diversamente, e vale ciò che si vede."
-  },
-  {
-    block: B + 'La prova vera · la data scritta male',
-    content: () => (
-      <div className="pad">
-        <Tag>Prova del 26/11/2026 · secondo giro</Tag>
-        <h2>Provi un file con una data scritta male</h2>
-        <p>Nel file la data di LAB2-PC02 è <code>28/08/2026</code> invece di <code>2026-08-28</code>. Lanci lo script tu, nella cartella:</p>
-        <CommandBox cmd="python controlla_pc.py elenco-pc-date-sbagliate.csv" label="Comando (file inventato)" />
-        <pre>{`Data di riferimento: 2026-12-01 - soglia: più di 90 giorni
-PC letti: 5
-
-PC non aggiornati da più di 90 giorni: 0
-
-Indirizzi IP duplicati: 0
-
-Avvisi sui dati: 1
-  - riga 3 (LAB2-PC02): data non valida '28/08/2026'`}</pre>
-        <Box type="warn" title="Non si rompe, ma non torna">Nessun errore a schermo. Però i PC letti sono 5 su 6, nessun PC risulta da aggiornare e l'avviso sta in fondo. Il PC02, che con la data giusta è fermo da 95 giorni, è fuori da tutti i controlli. Il codice di uscita è 0, come se fosse andato tutto bene.</Box>
-      </div>
-    ),
-    notes: "Secondo giro: lo fa la persona, non l'agente. Si lancia lo script sul file con una data scritta in formato italiano. Nella prova del 26/11/2026 non c'è stato nessun errore a schermo: la riga è stata scartata e segnalata in fondo, e il risultato in alto dice «nessuno» due volte. Il PC02 manca anche dal controllo degli indirizzi. Il codice di uscita, nella corsa riportata, è 0. Nelle altre due corse la riga era scartata allo stesso modo, con testi diversi: in tre su tre lo stesso difetto, e in nessuna una rottura. Lo scopo del giro è questo: il risultato in alto sembra a posto, e la differenza sta in una riga letta con attenzione. Si legge a voce «PC letti: 5» e si chiede quanti ne avevamo nel file. Dal vivo si usa il file preparato e vale ciò che si vede."
-  },
-  {
-    block: B + 'La prova vera · l\'errore torna all\'agente',
-    content: () => (
-      <div className="pad">
-        <Tag>Prova del 26/11/2026 · terzo giro</Tag>
-        <h2>L'esito torna all'agente</h2>
-        <CommandBox kind="text" tall cmd={RICHIESTA_ESITO} label="Richiesta nella stessa sessione (dati inventati)" />
+        <Tag>Dal vivo · dopo la consegna</Tag>
+        <h2>Provi un caso che l'agente non ha visto</h2>
         <div className="cols">
-          <Card title="Prima" kind="w"><p>PC letti: 5. Nessun PC non aggiornato. LAB2-PC02 fuori dai controlli, con un avviso in fondo.</p></Card>
-          <Card title="Dopo la correzione" kind="i"><p>PC letti: 6. LAB2-PC02 segnalato a 95 giorni, con un avviso che dice come è stata letta la data.</p></Card>
+          <ol className="steps">
+            <li><b>1 Copi nella cartella un file con una data scritta male:</b> <code>28/08/2026</code> invece di <code>2026-08-28</code>.</li>
+            <li><b>2 Lanci tu lo script su quel file</b> e leggi l'esito riga per riga: quanti PC ha letto? Sono tutti?</li>
+            <li className="w"><b>3 Se non torna, lo dici all'agente</b> nella stessa sessione, con l'esito incollato.</li>
+          </ol>
+          <CommandBox kind="text" tall cmd={RICHIESTA_ESITO} label="Che cosa scrivi all'agente (esito d'esempio)" />
         </div>
+        <Box type="tip" title="Alla prossima consegna">Chiedi all'agente che cosa ha provato e che cosa no. Meglio ancora: i casi da provare li scrivi tu nella richiesta, prima (argomenti 4 e 6).</Box>
       </div>
     ),
-    notes: "Terzo giro, nella stessa sessione: la persona incolla l'esito e dice solo che non torna. L'agente rilegge file e script, riscrive lo script, lo rilancia sui due file e su un file di casi limite creato da sé (data impossibile, data vuota, indirizzo non valido), poi consegna. Nomina i due difetti: il formato delle date e il PC tolto da tutti i controlli. Segnala un limite che nessuno gli aveva chiesto: una data con le barre è letta come giorno e mese, non mese e giorno, e la soluzione sicura è scrivere sempre AAAA-MM-GG. Da notare: la correzione è arrivata perché c'era un caso concreto da portargli. Senza il secondo giro nessuno avrebbe saputo. Nelle altre due corse la correzione è arrivata allo stesso modo; in una l'agente, senza il permesso di eseguire, ha dato l'esito atteso calcolato a mano e lo ha dichiarato. Una prova sola per corsa: un'altra esecuzione può andare diversamente."
-  },
-  {
-    block: B + 'La prova vera · le mosse della correzione',
-    content: () => (
-      <div className="pad">
-        <Tag>Prova del 26/11/2026 · terzo giro</Tag>
-        <h2>Che cosa fa l'agente per correggere</h2>
-        <DT cols={['Mossa', 'Strumento', 'Cosa è successo']} rows={[
-          ['1-2', 'Read', 'Rilegge il file con la data scritta male e lo script'],
-          ['3', 'Write', 'Riscrive lo script: legge anche GG/MM/AAAA, e un PC con dato sbagliato resta negli altri controlli'],
-          ['4-7', 'Write, Bash', 'Prova il file sbagliato (ora LAB2-PC02 è a 95 giorni, con un avviso), quello di partenza (identico) e un file nuovo di casi limite'],
-          ['8', 'Risposta', '«Avevi ragione: c\'erano due errori». Avvisa che 03/04/2026 viene letta come 3 aprile'],
-        ]} />
-        <Box type="tip" title="«Fatto» non è la fine">Il ciclo si è chiuso perché una persona ha provato un caso e riportato l'esito. Alla prossima consegna conviene chiedere: che cosa hai provato, e che cosa no?</Box>
-      </div>
-    ),
-    notes: "Le mosse del terzo giro dalla traccia della prova del 26/11/2026: rilegge, riscrive, prova il caso che ha fallito, ripete la prova di partenza per verificare che non si sia rotto altro, e aggiunge un file di casi limite creato da sé. Nelle altre due corse la correzione è andata allo stesso modo; in una l'agente, senza il permesso di eseguire, ha dato un esito atteso calcolato a mano e lo ha dichiarato. Si chiude con la domanda da portarsi dietro: che cosa hai provato, e che cosa no? Una prova sola per corsa."
-  },
-  {
-    block: B + 'La stessa richiesta, fatta bene',
-    content: () => (
-      <div className="pad">
-        <Tag>Prova del 26/11/2026 · la richiesta con i casi</Tag>
-        <h2>Gli stessi casi, chiesti prima</h2>
-        <p>Stessa richiesta, con in più i casi da provare prima di dire «finito»:</p>
-        <CommandBox kind="text" tall cmd={CASI_DA_PROVARE} label="Parte aggiunta alla richiesta" />
-        <DT cols={['Caso', 'Cosa ha visto l\'agente']} rows={[
-          ['File mancante, file vuoto, solo l\'intestazione', 'Un messaggio chiaro per ciascuno e codice di uscita 2, senza traceback'],
-          ['Data scritta male', 'Il PC compare in un blocco «ATTENZIONE» a parte e il controllo degli indirizzi lo include comunque'],
-          ['90 giorni esatti', 'Non segnalato; a 91 giorni sì'],
-        ]} />
-        <p className="muted" style={{ marginTop: 10 }}>I casi li scrivi tu, prima. Come si scrivono si vede negli argomenti 4 (criteri di accettazione) e 6 (test e debugging).</p>
-      </div>
-    ),
-    notes: "Stessa richiesta del primo giro, con quattro casi elencati in fondo: file che non esiste, file vuoto o con la sola intestazione, una data scritta male (con la precisazione che il PC non deve sparire senza che si sappia), un PC a 90 giorni esatti. Nella prova del 26/11/2026 l'agente ha scritto lo script, ha creato i file di prova per ogni caso, li ha lanciati uno per uno e ha riportato che cosa ha visto, caso per caso, con il significato dei codici di uscita. Il PC con la data scritta male non è controllato per l'aggiornamento ma è segnalato, e resta nel controllo degli indirizzi. Qui non si insegna a scrivere i criteri: è l'argomento 4, e la verifica con i test è l'argomento 6. La slide serve a far vedere che cosa cambia nella consegna quando i casi sono nella richiesta. Una prova sola: dal vivo può andare diversamente."
+    notes: "Il secondo tempo della demo dal vivo. Dopo la consegna si copia nella cartella il file con la data scritta male, che l'agente non ha visto, e si lancia lo script. Nelle prove del 26/11/2026 lo script non si rompeva: scartava la riga e la segnalava in fondo, e in alto diceva che non c'era niente da aggiornare, con 5 PC letti su 6. Si legge a voce «PC letti» e si chiede alla sala quanti erano nel file. Poi si incolla l'esito nella stessa sessione e si guarda la correzione: che cosa rilegge, che cosa prova, che cosa dichiara. Dal vivo vale ciò che si vede; l'esito nel riquadro è quello della prova registrata, da adattare a ciò che è uscito. Il ciclo si chiude perché una persona ha provato un caso e riportato l'esito: da qui il consiglio del riquadro."
   },
   {
     block: B + 'Due modi, stesso lavoro',
@@ -1245,7 +1167,7 @@ Avvisi sui dati: 1
         <Box type="tip" title="Una conclusione prudente">Sulle stesse pratiche scolastiche, nel corso collegato, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026). Non c'è un modo giusto e uno sbagliato. Sul compito dei PC l'agente è stato provato il 25/11/2026; il confronto con il chatbot si fa a schermo.</Box>
       </div>
     ),
-    notes: "Sintesi di una prova reale del corso collegato (23/11/2026, account della scuola): un chatbot con i due PDF allegati e un agente (OpenCode con Claude Sonnet) hanno trovato tutto giusto, in due modi diversi. Il chatbot è stato rapido e ha creato le bozze nelle app collegate; l'agente ha dato una tabella motivata, un elenco di ciò che non ha potuto verificare e ha chiesto prima di salvare file. Nessuno dei due ha inventato gli indirizzi. Non c'è un vincitore: la tendenza (chatbot per pochi file e azioni nelle proprie app, agente per molti file, lavori da ripetere e da ricontrollare) è da verificare a schermo sul compito dei PC. Sul compito dei PC l'agente è stato provato il 25/11/2026 con Claude Code (slide «La prova vera»): ha consegnato script, esito e la scelta sul PC03. In ogni caso restano alla persona i dati giusti, la lettura e le decisioni sui casi dubbi."
+    notes: "Sintesi di una prova reale del corso collegato (23/11/2026, account della scuola): un chatbot con i due PDF allegati e un agente (OpenCode con Claude Sonnet) hanno trovato tutto giusto, in due modi diversi. Il chatbot è stato rapido e ha creato le bozze nelle app collegate; l'agente ha dato una tabella motivata, un elenco di ciò che non ha potuto verificare e ha chiesto prima di salvare file. Nessuno dei due ha inventato gli indirizzi. Non c'è un vincitore: la tendenza (chatbot per pochi file e azioni nelle proprie app, agente per molti file, lavori da ripetere e da ricontrollare) è da verificare a schermo sul compito dei PC. Sul compito dei PC l'agente è stato provato il 25/11/2026 con Claude Code (la stessa prova si rifà dal vivo): ha consegnato script, esito e la scelta sul PC03. In ogni caso restano alla persona i dati giusti, la lettura e le decisioni sui casi dubbi."
   },
   {
     block: B + 'Cosa vede l\'agente',
@@ -1271,33 +1193,11 @@ Avvisi sui dati: 1
             </ul>
           </Card>
         </div>
-        <p className="muted" style={{ marginTop: 10 }}>La scrivania si riempie a ogni lettura e a ogni comando: come tenerla in ordine e quanto costa, nell'argomento 11.</p>
+        <p className="muted" style={{ marginTop: 10 }}>Ciò che sta sulla scrivania, per l'agente, è vero: se un'istruzione è sbagliata la segue (argomento 5). Come tenerla in ordine e quanto costa: argomento 11.</p>
         <Fonte href="https://code.claude.com/docs/en/how-claude-code-works">code.claude.com/docs/en/how-claude-code-works</Fonte>
       </div>
     ),
     notes: "Stessa scrivania della prima prova, ma più grande: l'agente la riempie da solo, leggendo file e lanciando comandi. Secondo la documentazione (novembre 2026) Claude Code accede ai file del progetto, al terminale, allo stato di git e alle istruzioni di progetto; i file fuori dalla cartella solo con permesso. Le sessioni sono indipendenti: ciò che deve valere sempre va nelle istruzioni di progetto, tema dell'argomento 5. La gestione del contesto (comandi per vederlo, compattarlo, svuotarlo) e i costi sono nell'argomento 11."
-  },
-  {
-    block: B + 'Il contesto può mentire',
-    content: () => (
-      <div className="pad">
-        <Tag>Contesto</Tag>
-        <h2>Un'istruzione sbagliata diventa un fatto</h2>
-        <div className="cols">
-          <Card title="Cosa succede" kind="w">
-            <p>Un file di istruzioni dice di lanciare <code>npm run test:all</code>, ma lo script non esiste. L'agente si fida: tenta, legge l'errore, improvvisa. A volte inventa lo script.</p>
-          </Card>
-          <Card title="Cosa fai tu">
-            <ul>
-              <li>Controlli le sue affermazioni con un comando: <code>ls</code>, <code>cat</code>, <code>Get-Content</code></li>
-              <li>Tieni le istruzioni corte e vere (argomento 5)</li>
-            </ul>
-          </Card>
-        </div>
-        <Box type="warn" title="Regola">Per l'agente il testo che legge è un fatto, finché qualcosa non lo smentisce. La verifica è di chi guida.</Box>
-      </div>
-    ),
-    notes: "Esempio inventato apposta, non preso da un progetto vero. Il punto è che l'agente non ha un modo indipendente di sapere se un file di istruzioni è aggiornato. Nella prima esercitazione i partecipanti controllano a mano ciò che l'agente dice di aver capito, e il file di istruzioni della palestra nomina un file dei dati che nella cartella non c'è: è la stessa abitudine, applicata."
   },
   {
     block: B + 'Domanda 1',
