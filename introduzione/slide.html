@@ -200,6 +200,9 @@
   .aree { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; align-items: stretch; margin-bottom: 12px; }
   .aree > * { height: 100%; box-sizing: border-box; }
   @media (max-width: 900px) { .aree { grid-template-columns: 1fr; } }
+  .livelli { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; align-items: stretch; }
+  .livelli > * { height: 100%; box-sizing: border-box; }
+  @media (max-width: 900px) { .livelli { grid-template-columns: 1fr 1fr; } }
 /* @tema-fine */
   /* Schemi SVG di questo argomento: due disegni, largo sopra i 900 px e stretto sotto */
   .sch { margin: 10px 0 4px; }
@@ -627,13 +630,19 @@ const slides = [
       <div className="pad">
         <Tag>Il plugin</Tag>
         <h2>Agenti, skill e comandi in un pacchetto</h2>
-        <DT cols={['Che cosa', 'Che cosa contiene']} rows={[
-          ['Agenti, per livello', 'Haiku per i lavori piccoli; Sonnet per il lavoro medio e per gli specialisti (backend, frontend, mobile, database, devops, rilasci, integrazioni, tempo reale); Opus per piani, sicurezza e revisione; Fable come ultimo rilancio'],
-          ['Skill di metodo', 'progettare prima di scrivere, debugging sistematico, verificare prima di dire fatto, valutare uno strumento'],
-          ['Skill di scrittura e grafica', "testi senza impronte da chatbot, la voce dell'autore, slide didattiche, design, immagini"],
-          ['Skill operative', 'deploy, rilascio delle app, manutenzione del Mac mini, pubblicazione'],
-          ['Comandi', '/kb:query per interrogare la wiki, /kb:ingest per farle imparare da una sessione'],
-        ]} />
+        <div className="grid livelli">
+          <Card title="Haiku"><p>I lavori piccoli e chiusi.</p></Card>
+          <Card title="Sonnet"><p>Il lavoro medio e gli specialisti: backend, frontend, mobile, database, devops, rilasci.</p></Card>
+          <Card title="Opus" kind="w"><p>Piani, sicurezza, revisione finale.</p></Card>
+          <Card title="Fable" kind="w"><p>L'ultimo rilancio, quando gli altri non bastano.</p></Card>
+        </div>
+        <p className="join" aria-hidden="true">agenti, dal più economico al più capace; sotto, skill e comandi</p>
+        <div className="grid livelli">
+          <Card title="Skill di metodo" kind="i"><p>Progettare prima di scrivere, debugging sistematico, verificare prima di dire fatto.</p></Card>
+          <Card title="Scrittura e grafica" kind="i"><p>Testi senza impronte da chatbot, slide didattiche, design, immagini.</p></Card>
+          <Card title="Skill operative" kind="i"><p>Deploy, rilascio delle app, manutenzione del Mac mini.</p></Card>
+          <Card title="Comandi" kind="i"><p>/kb:query interroga la wiki, /kb:ingest le fa imparare da una sessione.</p></Card>
+        </div>
         <p className="muted" style={{ marginTop: 10 }}>Si installa come un plugin di Claude Code: ogni progetto lo trova già pronto.</p>
       </div>
     ),
@@ -666,14 +675,14 @@ const slides = [
       <div className="pad">
         <Tag>Il percorso</Tag>
         <h2>Ogni strato ha il suo argomento</h2>
-        <DT cols={['Strato', 'Argomenti']} rows={[
-          ['Agente e harness', '1 Dal chatbot all\'agente · 2 Installare l\'agente'],
-          ['Rete di sicurezza e richieste', '3 Git · 4 Dalla richiesta ai requisiti'],
-          ['Memoria', '5 CLAUDE.md e AGENTS.md'],
-          ['Controlli', '6 Test e debugging · 7 Sicurezza'],
-          ['Squadra e canali', '8 Skill e subagenti · 9 Hook e MCP · 10 OpenCode e LiteLLM'],
-          ['Costi', '11 Costi e contesto'],
-        ]} />
+        <div className="grid aree">
+          <Card title="Agente e harness"><p>1 Dal chatbot all'agente<br />2 Installare l'agente</p></Card>
+          <Card title="Rete di sicurezza"><p>3 Git<br />4 Dalla richiesta ai requisiti</p></Card>
+          <Card title="Memoria" kind="i"><p>5 CLAUDE.md e AGENTS.md</p></Card>
+          <Card title="Controlli" kind="w"><p>6 Test e debugging<br />7 Sicurezza</p></Card>
+          <Card title="Squadra e canali"><p>8 Skill e subagenti<br />9 Hook e MCP<br />10 OpenCode e LiteLLM</p></Card>
+          <Card title="Costi" kind="w"><p>11 Costi e contesto</p></Card>
+        </div>
         <p className="muted" style={{ marginTop: 10 }}>Non serve costruirlo tutto. Ognuno ne prende i pezzi che gli servono, sul proprio progetto.</p>
       </div>
     ),
