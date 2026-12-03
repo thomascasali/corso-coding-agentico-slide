@@ -194,6 +194,9 @@
   @media (max-width: 480px) { .top-bar .hide-s { display: none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   .big .sch svg { max-height: calc(62vh / var(--zoom, 1)); }
+  .stats8 { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; align-items: stretch; }
+  .stats8 .stat { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 14px; height: 100%; box-sizing: border-box; }
+  @media (max-width: 900px) { .stats8 { grid-template-columns: repeat(2, 1fr); } }
 /* @tema-fine */
   /* Schemi SVG di questo argomento: due disegni, largo sopra i 900 px e stretto sotto */
   .sch { margin: 10px 0 4px; }
@@ -417,6 +420,40 @@ const SchemaSistema = () => <Schema id="sistema"
   </> }}
 />;
 
+
+const MEMORIA = [
+  ['1 · GITHUB', 'il quaderno del codice',
+    ["Ogni modifica resta scritta, con chi l'ha fatta e perché.", 'Si può rileggere e, se serve, tornare indietro.'],
+    ['Ogni modifica resta scritta, con chi', "l'ha fatta e perché. Si può rileggere", 'e, se serve, tornare indietro.']],
+  ['2 · BASE DI CONOSCENZA', 'il manuale di casa',
+    ['Come si fa una cosa, con gli errori già fatti e la soluzione:', "un accesso con Google, il rilascio di un'app. Cambia poco."],
+    ['Come si fa una cosa, con gli errori', 'già fatti e la soluzione: un accesso con', "Google, il rilascio di un'app. Cambia poco."]],
+  ['3 · WIKI', 'il diario di bordo',
+    ['A che punto è ogni progetto, che cosa si è deciso,', 'che cosa è andato storto. Cambia ogni giorno.'],
+    ['A che punto è ogni progetto, che cosa', 'si è deciso, che cosa è andato storto.', 'Cambia ogni giorno.']],
+];
+const SchemaMemoria = () => <Schema id="memoria"
+  label="Schema della memoria: tre posti, nati uno dopo l'altro. 1, GitHub, il quaderno del codice: ogni modifica resta scritta, con chi l'ha fatta e perché; si può rileggere e tornare indietro. 2, la base di conoscenza, il manuale di casa: come si fa una cosa, con gli errori già fatti e la soluzione; cambia poco. 3, la wiki, il diario di bordo: a che punto è ogni progetto, che cosa si è deciso, che cosa è andato storto; cambia ogni giorno."
+  wide={{ vb: '0 0 960 356', draw: m => <>
+    {MEMORIA.map(([t, s, l], i) => { const y = 10 + i * 120; return <g key={t}>
+      <rect className="bx b" x={10} y={y} width={940} height={96} rx="8" />
+      <text className="h b" x={30} y={y + 42} textAnchor="start">{t}</text>
+      <text className="lab" x={30} y={y + 68} textAnchor="start">{s}</text>
+      {l.map((r, k) => <text key={k} className="s" x={330} y={y + 42 + k * 24} textAnchor="start">{r}</text>)}
+      {i < 2 && <SAr m={m} d={'M120,' + (y + 98) + ' V' + (y + 128)} />}
+    </g>; })}
+  </> }}
+  tall={{ vb: '0 0 420 560', draw: m => <>
+    {MEMORIA.map(([t, s, , l], i) => { const y = 10 + i * 186; return <g key={t}>
+      <rect className="bx b" x={10} y={y} width={400} height={160} rx="8" />
+      <text className="h b" x={26} y={y + 32} textAnchor="start">{t}</text>
+      <text className="lab" x={26} y={y + 56} textAnchor="start">{s}</text>
+      {l.map((r, k) => <text key={k} className="s" x={26} y={y + 88 + k * 22} textAnchor="start">{r}</text>)}
+      {i < 2 && <SAr m={m} d={'M210,' + (y + 162) + ' V' + (y + 194)} />}
+    </g>; })}
+  </> }}
+/>;
+
 /* ---------- le slide dell'introduzione ---------- */
 const WIKI_PROGETTO = String.raw`# BeachArena.it
 
@@ -503,11 +540,7 @@ const slides = [
       <div className="pad">
         <Tag>Memoria</Tag>
         <h2>Tre posti, nati uno dopo l'altro</h2>
-        <DT cols={['Dove', 'A che cosa serve']} rows={[
-          ['1 GitHub', 'Il quaderno del codice: ogni modifica resta scritta, con chi l\u2019ha fatta e perché. Si può rileggere e, se serve, tornare indietro.'],
-          ['2 Base di conoscenza', 'Il manuale di casa: guide su come si fa una cosa (un accesso con Google, un rilascio di un\u2019app), con gli errori già fatti e la soluzione. Cambia poco.'],
-          ['3 Wiki', 'Il diario di bordo: a che punto è ogni progetto, che cosa si è deciso, che cosa è andato storto. Cambia ogni giorno.'],
-        ]} />
+        <div className="big"><SchemaMemoria /></div>
         <Box type="tip" title="Una regola sola">Ogni fatto ha un posto solo. Se sta in due posti, prima o poi uno dei due sbaglia.</Box>
       </div>
     ),
@@ -570,13 +603,15 @@ const slides = [
       <div className="pad">
         <Tag>In numeri</Tag>
         <h2>Che cosa c'è dentro</h2>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+        <div className="grid stats8">
           <Stat big="43" label="progetti con una scheda nella wiki" />
           <Stat big="46" label="repository attivi, con commit da settembre a dicembre 2026" />
           <Stat big="7.578" label="commit in 63 repository, da marzo 2025 a ottobre 2026" />
           <Stat big="150" label="pagine di wiki collegate tra loro" />
           <Stat big="63" label="guide nella base di conoscenza" />
-          <Stat big="14 · 21" label="agenti e skill nel plugin della base di conoscenza" />
+          <Stat big="14" label="agenti nel plugin della base di conoscenza" />
+          <Stat big="21" label="skill nel plugin della base di conoscenza" />
+          <Stat big="5" label="comandi nel plugin della base di conoscenza" />
         </div>
       </div>
     ),
