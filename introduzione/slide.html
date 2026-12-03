@@ -460,6 +460,40 @@ const SchemaMemoria = () => <Schema id="memoria"
   </> }}
 />;
 
+
+const PL_AGENTI = [['FABLE', "l'ultimo rilancio", 'w'], ['OPUS', 'piani, sicurezza, revisione', 'w'], ['SONNET', 'lavoro medio, specialisti', ''], ['HAIKU', 'lavori piccoli e chiusi', '']];
+const PL_SKILL = [['METODO', 'progetto, debugging, verifica'], ['SCRITTURA E GRAFICA', 'testi, slide, design, immagini'], ['OPERATIVE', 'deploy, rilasci, manutenzione']];
+const PL_COMANDI = [['/kb:query', 'interroga la wiki'], ['/kb:ingest', 'aggiorna la wiki da una sessione']];
+const PlCol = ({ x, y, w, t, s }) => <>
+  <STx x={x + w / 2} y={y} c="h b">{t}</STx>
+  <STx x={x + w / 2} y={y + 24}>{s}</STx>
+</>;
+const SchemaPlugin = () => <Schema id="plugin"
+  label="Schema del plugin della base di conoscenza, un pacchetto che ogni progetto trova già pronto. Agenti, 14: aiutanti che lavorano su un compito, ognuno con un modello; si parte dal più economico, Haiku per i lavori piccoli, poi Sonnet per il lavoro medio e gli specialisti, Opus per piani, sicurezza e revisione, Fable come ultimo rilancio. Skill, 21: istruzioni per un tipo di lavoro, di metodo, di scrittura e grafica, operative. Comandi, 5: scorciatoie lanciate a mano, come /kb:query che interroga la wiki e /kb:ingest che la aggiorna da una sessione."
+  wide={{ vb: '0 0 960 420', draw: m => <>
+    <rect className="roomf" x={6} y={6} width={948} height={408} rx="10" />
+    <PlCol x={20} y={44} w={300} t="AGENTI · 14" s="aiutanti, ognuno con un modello" />
+    {PL_AGENTI.map(([n, d, k], i) => <SBox key={n} x={30} y={92 + i * 78} w={280} h={58} k={k} t={n} l={[d]} />)}
+    {[0, 1, 2].map(i => <SAr key={i} m={m} d={'M170,' + (92 + (i + 1) * 78 - 2) + ' V' + (92 + i * 78 + 60)} />)}
+    <STx x={170} y={404}>si sale di livello solo quando serve</STx>
+    <PlCol x={330} y={44} w={300} t="SKILL · 21" s="istruzioni per un tipo di lavoro" />
+    {PL_SKILL.map(([n, d], i) => <SBox key={n} x={340} y={92 + i * 78} w={280} h={58} k="i" t={n} l={[d]} />)}
+    <PlCol x={640} y={44} w={300} t="COMANDI · 5" s="scorciatoie lanciate a mano" />
+    {PL_COMANDI.map(([n, d], i) => <SBox key={n} x={650} y={92 + i * 78} w={280} h={58} k="i" t={n} l={[d]} />)}
+  </> }}
+  tall={{ vb: '0 0 420 1010', draw: m => <>
+    <rect className="roomf" x={4} y={4} width={412} height={1002} rx="10" />
+    <PlCol x={0} y={40} w={420} t="AGENTI · 14" s="aiutanti, ognuno con un modello" />
+    {PL_AGENTI.map(([n, d, k], i) => <SBox key={n} x={30} y={82 + i * 78} w={360} h={58} k={k} t={n} l={[d]} />)}
+    {[0, 1, 2].map(i => <SAr key={i} m={m} d={'M210,' + (82 + (i + 1) * 78 - 2) + ' V' + (82 + i * 78 + 60)} />)}
+    <STx x={210} y={414}>si sale di livello solo quando serve</STx>
+    <PlCol x={0} y={470} w={420} t="SKILL · 21" s="istruzioni per un tipo di lavoro" />
+    {PL_SKILL.map(([n, d], i) => <SBox key={n} x={30} y={512 + i * 78} w={360} h={58} k="i" t={n} l={[d]} />)}
+    <PlCol x={0} y={786} w={420} t="COMANDI · 5" s="scorciatoie lanciate a mano" />
+    {PL_COMANDI.map(([n, d], i) => <SBox key={n} x={30} y={828 + i * 78} w={360} h={58} k="i" t={n} l={[d]} />)}
+  </> }}
+/>;
+
 /* ---------- le slide dell'introduzione ---------- */
 const WIKI_PROGETTO = String.raw`# BeachArena.it
 
@@ -629,21 +663,9 @@ const slides = [
     content: () => (
       <div className="pad">
         <Tag>Il plugin</Tag>
-        <h2>Agenti, skill e comandi in un pacchetto</h2>
-        <div className="grid livelli">
-          <Card title="Haiku"><p>I lavori piccoli e chiusi.</p></Card>
-          <Card title="Sonnet"><p>Il lavoro medio e gli specialisti: backend, frontend, mobile, database, devops, rilasci.</p></Card>
-          <Card title="Opus" kind="w"><p>Piani, sicurezza, revisione finale.</p></Card>
-          <Card title="Fable" kind="w"><p>L'ultimo rilancio, quando gli altri non bastano.</p></Card>
-        </div>
-        <p className="join" aria-hidden="true">agenti, dal più economico al più capace; sotto, skill e comandi</p>
-        <div className="grid livelli">
-          <Card title="Skill di metodo" kind="i"><p>Progettare prima di scrivere, debugging sistematico, verificare prima di dire fatto.</p></Card>
-          <Card title="Scrittura e grafica" kind="i"><p>Testi senza impronte da chatbot, slide didattiche, design, immagini.</p></Card>
-          <Card title="Skill operative" kind="i"><p>Deploy, rilascio delle app, manutenzione del Mac mini.</p></Card>
-          <Card title="Comandi" kind="i"><p>/kb:query interroga la wiki, /kb:ingest le fa imparare da una sessione.</p></Card>
-        </div>
-        <p className="muted" style={{ marginTop: 10 }}>Si installa come un plugin di Claude Code: ogni progetto lo trova già pronto.</p>
+        <h2>Che cosa c'è nel plugin</h2>
+        <div className="big"><SchemaPlugin /></div>
+        <p className="muted">Si installa come un plugin di Claude Code: ogni progetto lo trova già pronto.</p>
       </div>
     ),
     notes: `Contati il 03/12/2026: 14 agenti, 21 skill, 5 comandi. Alcune skill sono prese da altri e adattate (si vede nell'argomento 8), le altre sono nate da lavori ripetuti. Accanto al plugin della base di conoscenza c'è un solo plugin esterno, per WordPress. Come si costruiscono skill e subagenti: argomento 8; come si distribuisce un plugin: sempre argomento 8, ultima parte.`
