@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000c0a'/%3E%3Cpath d='M6 7l5 5-5 5' fill='none' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 17h5' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>/* modalità revisione: solo in locale, vedi scripts/revisione.js */ (function () { if (location.protocol !== 'file:') return; var s = document.createElement('script'); s.src = '../scripts/revisione.js'; document.head.appendChild(s); })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduzione · Il sistema dietro il corso · Coding agentico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<style>
+/* @tema-inizio (blocco comune a tutti gli argomenti: si modifica SOLO in modello/slide.html e si ricopia, vedi modello/LEGGIMI.md) */
+  /* Tema della locandina. Contrasti misurati (WCAG) su --bg / --panel / --panel-2:
+     text 17,6 / 15,2 / 13,6; muted 11,1 / 9,6 / 8,6; accent 13,3 / 11,4 / 10,3;
+     accent-2 14,4 / 12,4 / 11,2; danger 8,8 / 7,5 / 6,8; info >= 9;
+     border (bordi, minimo 3:1) 5,0 / 4,3 / 3,8. */
+  :root {
+    --bg: #000c0a;
+    --panel: #06201a;
+    --panel-2: #0a2a22;
+    --text: #e6f5ec;
+    --muted: #a9c9b8;
+    --accent: #74e9b4;
+    --accent-2: #ffd866;   /* avvisi */
+    --danger: #ff8a8a;
+    --info: #8cd0ff;
+    --border: #2f8f68;
+    --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --cond: 'Barlow Condensed', 'Arial Narrow', 'Barlow', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --fs-xs: clamp(16px, 0.2vw + 14px, 17px);
+    --fs-sm: clamp(17px, 0.6vw + 13px, 20px);
+    --fs-body: clamp(18px, 0.6vw + 13px, 22px);
+    --fs-lead: clamp(20px, 1vw + 14px, 26px);
+    --fs-h2: clamp(28px, 1.6vw + 14px, 38px);
+    --fs-h1: clamp(38px, 4.4vw + 16px, 72px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+  #root { min-height: 100vh; }
+  h1, h2, h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
+  h1 { font-size: var(--fs-h1); }
+  h2 { font-size: var(--fs-h2); margin-bottom: 10px; }
+  p, li { font-size: var(--fs-body); color: var(--muted); }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 26px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--text); font-weight: 600; }
+  code, pre { font-family: var(--mono); }
+  code { color: var(--accent); font-size: 0.88em; overflow-wrap: anywhere; }
+  .nw { white-space: nowrap; }
+  .pad { padding: 12px 26px; }
+  .center { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(62vh / var(--zoom, 1)); padding: 20px 30px; }
+  .center p { max-width: 62ch; }
+  .tag { display: inline-block; font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--border); border-radius: 20px; padding: 2px 14px; margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: var(--fs-sm); }
+  .legend { color: var(--muted); font-size: var(--fs-sm); }
+  /* griglie */
+  .grid { display: grid; gap: 14px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .cols { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .cols > * { min-width: 0; }
+  .twocol { column-count: 2; column-gap: 28px; }
+  .twocol li { break-inside: avoid; font-size: var(--fs-sm); }
+  /* card e statistiche */
+  .card { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 16px; }
+  .card.w { border-left-color: var(--accent-2); } .card.i { border-left-color: var(--text); } .card.d { border-left-color: var(--danger); }
+  .card h4 { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 4px; }
+  .card.w h4 { color: var(--accent-2); } .card.i h4 { color: var(--text); } .card.d h4 { color: var(--danger); }
+  .card p, .card li { font-size: var(--fs-sm); margin-bottom: 4px; }
+  .card ul, .card ol { padding-left: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; }
+  .stat b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-h2); color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: var(--fs-sm); color: var(--muted); line-height: 1.25; display: block; }
+  /* box: warn (predefinito), info, danger, tip. Il tipo si legge anche dal simbolo, non solo dal colore. */
+  .box { background: var(--panel-2); border: 1px solid var(--border); border-left: 5px solid var(--accent-2); border-radius: 0 8px 8px 0; padding: 8px 16px; margin: 12px 0 0; }
+  .box strong.t { font-family: var(--cond); color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--fs-sm); display: block; margin-bottom: 2px; }
+  .box strong.t::before { content: '\25B2\00a0'; }
+  .box.info { border-left-color: var(--info); } .box.info strong.t { color: var(--info); } .box.info strong.t::before { content: '\2139\00a0'; }
+  .box.danger { border-left-color: var(--danger); } .box.danger strong.t { color: var(--danger); } .box.danger strong.t::before { content: '\2715\00a0'; }
+  .box.tip { border-left-color: var(--accent); } .box.tip strong.t { color: var(--accent); } .box.tip strong.t::before { content: '\2605\00a0'; }
+  .box p { font-size: var(--fs-sm); margin-bottom: 0; }
+  .box p + p { margin-top: 6px; }
+  /* codice */
+  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: var(--fs-xs); color: var(--text); line-height: 1.5; margin: 10px 0; }
+  /* tabelle: a schede sotto i 900 px (componente DT) */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border); font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  th { font-family: var(--cond); color: var(--accent); background: var(--panel-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+  td:first-child { color: var(--text); font-weight: 600; }
+  /* elenchi speciali */
+  .steps { list-style: none; padding: 0; }
+  .steps li { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 6px 12px; margin-bottom: 8px; font-size: var(--fs-sm); color: var(--muted); }
+  .steps li.w { border-left-color: var(--accent-2); } .steps li.i { border-left-color: var(--text); }
+  .steps b { color: var(--text); }
+  .timeline { list-style: none; padding: 0; border-left: 2px solid var(--border); margin-left: 8px; }
+  .timeline li { position: relative; padding: 0 0 8px 22px; margin: 0; font-size: var(--fs-sm); line-height: 1.35; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline time { font-family: var(--mono); font-size: 0.85em; color: var(--accent); font-weight: 700; margin-right: 10px; }
+  .terms { display: grid; gap: 8px 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .terms div { border-left: 3px solid var(--border); padding-left: 12px; }
+  .terms dt { font-family: var(--cond); font-weight: 600; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .terms dd { font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  /* diagramma a riquadri HTML (componente Flow): 4 per riga, impilati su schermi stretti */
+  .rowlabel { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 6px 0; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 34px; }
+  .node { position: relative; background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 6px 12px; }
+  .node b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .node span { display: block; font-size: var(--fs-sm); color: var(--text); line-height: 1.25; }
+  .node.w { border-color: var(--accent-2); } .node.w b { color: var(--accent-2); }
+  .node.i { border-color: var(--text); } .node.i b { color: var(--text); }
+  .node:not(:nth-child(4n))::after { content: '\2192'; position: absolute; right: -28px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 26px; line-height: 1; }
+  .node:last-child::after { content: none !important; }
+  .join { text-align: center; color: var(--accent); font-size: var(--fs-sm); margin: 6px 0 0; }
+  .svgwrap svg { width: 100%; height: auto; display: block; }
+  .svt { font-family: var(--sans); }
+  .only-mob { display: none; }
+  /* attivita' al PC (ActivityBadge) */
+  .activity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-sm); color: var(--text); background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 8px 14px; margin-top: 10px; text-decoration: none; }
+  .activity:hover { background: var(--panel-2); }
+  .activity .k { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+  .activity .l { text-decoration: underline; text-underline-offset: 3px; }
+  /* quiz a scelta multipla */
+  .quiz .q { font-size: var(--fs-lead); color: var(--text); margin-bottom: 10px; }
+  .quiz .opts { display: grid; gap: 8px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: var(--fs-body); color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .lt { font-family: var(--cond); font-weight: 700; color: var(--accent); min-width: 1.2em; }
+  .opt.ok { border: 2px solid var(--accent); background: var(--panel-2); }
+  .opt.ko { border: 2px dashed var(--danger); }
+  .quiz .fb { min-height: 3.6em; margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
+  .quiz .fb strong { color: var(--accent); }
+  .quiz .fb.ko strong { color: var(--danger); }
+  /* effetto unico: cursore lampeggiante (solo slide titolo) */
+  .cursor { display: inline-block; width: 0.5em; height: 0.85em; background: var(--accent); vertical-align: -0.05em; margin-left: 6px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* link, focus, barre, note */
+  .text-link { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .text-link:hover { color: var(--text); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .bar { position: fixed; left: 0; right: 0; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px; z-index: 100; }
+  .top-bar { top: 0; height: 56px; border-bottom: 1px solid var(--border); }
+  .bottom-bar { bottom: 0; min-height: 60px; border-top: 1px solid var(--border); }
+  .blocklabel { color: var(--accent); font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .counter { color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+  .notes-panel { position: fixed; left: 0; right: 0; bottom: 60px; max-height: 42vh; overflow-y: auto; background: var(--bg); border-top: 2px solid var(--accent); padding: 14px 26px; z-index: 90; font-size: var(--fs-sm); color: var(--muted); }
+  .notes-panel strong { color: var(--accent); }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; color: var(--text); cursor: pointer; padding: 0; }
+  .icon-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .icon-btn:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+  .icon-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .group { display: flex; align-items: center; gap: 8px; }
+  @media (max-width: 900px) {
+    .pad { padding: 12px 14px; }
+    .bar { padding: 0 12px; }
+    .cols, .g2 { grid-template-columns: 1fr; } .g3 { grid-template-columns: 1fr 1fr; }
+    .twocol { column-count: 1; }
+    .only-desk { display: none; } .only-mob { display: block; }
+    .terms { grid-template-columns: 1fr; }
+    .blocklabel { font-size: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.1; }
+    /* tabelle a schede (classe dt, attributo data-l = etichetta di colonna) */
+    .dt thead { display: none; }
+    .dt, .dt tbody, .dt tr, .dt td { display: block; width: 100%; }
+    .dt tr { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--panel); margin-bottom: 10px; padding: 6px 10px; }
+    .dt td { border: 0; padding: 3px 0; }
+    .dt td:first-child { color: var(--accent); }
+    .dt td::before { content: attr(data-l); display: block; font-family: var(--cond); font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .dt td:first-child::before { display: none; }
+    pre { font-size: 14px; }
+  }
+  @media (max-width: 600px) {
+    .flow { grid-template-columns: 1fr; gap: 28px; }
+    .node:not(:nth-child(4n))::after { content: '\2193'; right: auto; left: 50%; top: auto; bottom: -27px; transform: translateX(-50%); }
+    .node:nth-child(4n)::after { content: none; }
+    .node:nth-child(4):not(:last-child)::after { content: none; }
+    .g3 { grid-template-columns: 1fr; }
+  }
+  /* CommandBox: riquadro con tasto Copia (contrasti: testo 15,2 su --panel; tasto --bg su --accent 13,3) */
+  .cmdbox { margin: 8px 0; }
+  .cmdbox-label { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 4px; }
+  .cmdbox-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .cmdbox-pre { flex: 1 1 260px; min-width: 0; margin: 0; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+  .cmdbox-pre.tall { max-height: calc(44vh / var(--zoom, 1)); overflow: auto; }
+  .cmdbox-pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-btn { flex: 0 0 auto; min-height: 44px; min-width: 96px; padding: 0 16px; background: var(--accent); color: var(--bg); border: 1px solid var(--accent); border-radius: 8px; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+  .copy-btn:hover { background: var(--text); border-color: var(--text); }
+  .copy-btn.ok { background: var(--text); border-color: var(--text); }
+  @media (max-width: 480px) { .copy-btn { width: 100%; } }
+  @media (max-width: 480px) { .top-bar .hide-s { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .big .sch svg { max-height: calc(62vh / var(--zoom, 1)); }
+/* @tema-fine */
+  /* Schemi SVG di questo argomento: due disegni, largo sopra i 900 px e stretto sotto */
+  .sch { margin: 10px 0 4px; }
+  .sch svg { display: block; width: 100%; height: auto; max-height: calc(40vh / var(--zoom, 1)); }
+  .sch .sch-tall { display: none; max-width: 420px; margin: 0 auto; max-height: none; }
+  @media (max-width: 900px) { .sch .sch-wide { display: none; } .sch .sch-tall { display: block; } }
+  .sch .bx { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
+  .sch .bx.i { stroke: var(--text); } .sch .bx.w { stroke: var(--accent-2); } .sch .bx.b { stroke: var(--info); }
+  .sch .roomf { fill: var(--panel-2); }
+  .sch .wall { fill: none; stroke: var(--border); stroke-width: 4; }
+  .sch text { font-family: var(--sans); fill: var(--text); }
+  .sch .h { font-family: var(--cond); font-weight: 700; font-size: 20px; letter-spacing: 0.05em; fill: var(--accent); }
+  .sch .h.i { fill: var(--text); } .sch .h.w { fill: var(--accent-2); } .sch .h.b { fill: var(--info); }
+  .sch .s { font-size: 16px; }
+  .sch .lab { font-size: 15px; fill: var(--muted); }
+  .sch .ar { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .sch .ar.i { stroke: var(--info); }
+  .sch .ar.dash { stroke-dasharray: 7 6; }
+  .sch .ar.flow { stroke-dasharray: 9 6; animation: sch-flow 1.4s linear infinite; }
+  @keyframes sch-flow { to { stroke-dashoffset: -30; } }
+  .sch marker path { fill: var(--accent); } .sch marker.i path { fill: var(--info); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+/* @componenti-inizio (blocco comune: si modifica solo in modello/slide.html) */
+
+const Tag = ({ children }) => <div className="tag">{children}</div>;
+
+/* type: 'warn' (predefinito), 'info', 'danger', 'tip' */
+const Box = ({ type = 'warn', title, children }) => (
+  <div className={'box ' + type}><strong className="t">{title}</strong><p>{children}</p></div>
+);
+
+const Stat = ({ big, label }) => <div className="stat"><b>{big}</b><span>{label}</span></div>;
+
+/* kind: '' (accento), 'w' (avviso), 'i' (neutra), 'd' (pericolo) */
+const Card = ({ title, kind = '', children }) => (
+  <div className={'card ' + kind}><h4>{title}</h4>{children}</div>
+);
+
+/* Tabella che sotto i 900 px diventa un elenco di schede (data-l = etichetta di colonna) */
+const DT = ({ cols, rows }) => (
+  <table className="dt">
+    <thead><tr>{cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} data-l={cols[j]}>{c}</td>)}</tr>)}</tbody>
+  </table>
+);
+
+/* Diagramma a riquadri HTML: nodes = [[titolo, sottotitolo, tipo], ...], tipo '' | 'w' | 'i'.
+   Fino a 4 riquadri per riga; su schermi stretti si impilano con una freccia in basso. */
+const Flow = ({ label, nodes }) => (
+  <div>
+    {label && <div className="rowlabel">{label}</div>}
+    <div className="flow">
+      {nodes.map(([t, s, k], i) => <div key={i} className={'node ' + (k || '')}><b>{t}</b><span>{s}</span></div>)}
+    </div>
+  </div>
+);
+
+/* Attivita' al PC: apre la scheda in materiali/argomento-N/<file> (cartella generata da scripts/genera-materiali.py). */
+const ActivityBadge = ({ n, file, label }) => (
+  <a className="activity" href={'../materiali/argomento-' + n + '/' + file} target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>
+    <span className="k">Attività al PC</span>
+    <span className="l">{label}</span>
+    <span aria-hidden="true">&#8599;</span>
+  </a>
+);
+
+/* Quiz a scelta multipla: opzioni = [{ t: testo, ok: true|false, perche: spiegazione se scelta }].
+   Le risposte attese delle esercitazioni restano riservate al docente: qui solo domande di comprensione. */
+function Quiz({ domanda, opzioni }) {
+  const [sel, setSel] = useState(null);
+  const done = sel !== null;
+  const ok = done && opzioni[sel].ok;
+  return (
+    <div className="quiz">
+      <p className="q">{domanda}</p>
+      <div className="opts" role="group" aria-label="Risposte possibili">
+        {opzioni.map((o, i) => (
+          <button key={i} className={'opt' + (done && o.ok ? ' ok' : '') + (sel === i && !o.ok ? ' ko' : '')} onClick={() => setSel(i)} aria-pressed={sel === i}>
+            <span className="lt">{'ABCD'[i]}</span><span>{o.t}</span>
+          </button>
+        ))}
+      </div>
+      <div className={'fb' + (done && !ok ? ' ko' : '')} aria-live="polite">
+        {done && <><strong>{ok ? 'Corretto. ' : 'Non proprio. '}</strong>{opzioni[sel].perche}</>}
+      </div>
+    </div>
+  );
+}
+
+/* Slide titolo. prima = "Prima di questo argomento conviene aver visto" */
+const Apertura = ({ n, titolo, sottotitolo, caso, prima }) => (
+  <div className="center">
+    <p className="muted" style={{ letterSpacing: 3, textTransform: 'uppercase' }}>Coding agentico · Argomento {n}</p>
+    <h1 style={{ margin: '12px 0 14px' }}><span aria-hidden="true">&gt; </span>{titolo}<span className="cursor" aria-hidden="true"></span></h1>
+    <p style={{ fontSize: 'var(--fs-lead)', color: 'var(--text)' }}>{sottotitolo}</p>
+    {caso && <p className="muted" style={{ marginTop: 14 }}>{caso}</p>}
+    {prima && <p className="muted">Prima di questo argomento conviene aver visto: {prima}</p>}
+  </div>
+);
+
+/* Ultima slide. punti = elenco da portare a casa, dopo = "Dopo questo argomento" */
+const Chiusura = ({ punti, dopo }) => (
+  <div className="pad">
+    <Tag>Chiusura</Tag>
+    <h2>Cosa portare a casa</h2>
+    <ul>{punti.map((p, i) => <li key={i}>{p}</li>)}</ul>
+    {dopo && <Box type="info" title="Dopo questo argomento">{dopo}</Box>}
+    <p className="muted" style={{ marginTop: 10 }}><a className="text-link" href="../index.html" onClick={e => e.stopPropagation()}>Torna all'indice del corso</a></p>
+  </div>
+);
+
+/* Riquadro di comando con tasto Copia. kind="text" per testi da incollare (font normale, vanno a capo). */
+function CommandBox({ cmd, label, tall, kind }) {
+  const [state, setState] = React.useState('idle');
+  const timer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const finish = s => { setState(s); clearTimeout(timer.current); timer.current = setTimeout(() => setState('idle'), s === 'ok' ? 1500 : 2500); };
+  const fallback = txt => {
+    let done = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      done = document.execCommand('copy');
+      ta.remove();
+    } catch (err) { done = false; }
+    finish(done ? 'ok' : 'fail');
+  };
+  const copy = e => {
+    e.stopPropagation();
+    const txt = cmd.trimEnd();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(() => finish('ok'), () => fallback(txt));
+    } else { fallback(txt); }
+  };
+  const caption = state === 'ok' ? 'Copiato' : (state === 'fail' ? 'Selezionate e copiate a mano' : 'Copia');
+  return (
+    <div className="cmdbox" data-cmdbox="1" onClick={e => e.stopPropagation()}>
+      {label && <div className="cmdbox-label">{label}</div>}
+      <div className="cmdbox-row">
+        <pre tabIndex={0} aria-label={label || 'Comando'} className={tall ? 'cmdbox-pre tall' : 'cmdbox-pre'} style={kind === 'text' ? { fontFamily: 'var(--sans)' } : undefined}>{cmd}</pre>
+        <button type="button" data-own-keys="1" onClick={copy} className={state === 'ok' ? 'copy-btn ok' : 'copy-btn'} aria-label={'Copia: ' + (label || cmd.slice(0, 40))}>{caption}</button>
+      </div>
+    </div>
+  );
+}
+
+/* @componenti-fine */
+
+/* ---------- schemi SVG di questo argomento (disegnati per il corso) ---------- */
+const SDefs = ({ m }) => (
+  <defs>
+    <marker id={m} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" /></marker>
+    <marker id={m + 'i'} className="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" /></marker>
+  </defs>
+);
+const SBox = ({ x, y, w, h, k = '', t, l = [] }) => (
+  <g>
+    <rect className={'bx ' + k} x={x} y={y} width={w} height={h} rx="8" />
+    {t && <text className={'h ' + k} x={x + w / 2} y={y + 27} textAnchor="middle">{t}</text>}
+    {l.map((r, i) => <text key={i} className="s" x={x + w / 2} y={y + (t ? 50 : 26) + i * 21} textAnchor="middle">{r}</text>)}
+  </g>
+);
+const SAr = ({ d, m, k = '', two, dash, flow }) => (
+  <path className={'ar ' + k + (dash ? ' dash' : '') + (flow ? ' flow' : '')} d={d}
+    markerEnd={'url(#' + m + k + ')'} markerStart={two ? 'url(#' + m + k + ')' : undefined} />
+);
+const STx = ({ x, y, c = 'lab', a = 'middle', children }) => <text className={c} x={x} y={y} textAnchor={a}>{children}</text>;
+const Schema = ({ id, label, wide, tall }) => (
+  <figure className="sch" role="img" aria-label={label}>
+    <svg className="sch-wide" viewBox={wide.vb} aria-hidden="true" focusable="false"><SDefs m={id + 'w'} />{wide.draw(id + 'w')}</svg>
+    <svg className="sch-tall" viewBox={tall.vb} aria-hidden="true" focusable="false"><SDefs m={id + 't'} />{tall.draw(id + 't')}</svg>
+  </figure>
+);
+
+/* ---------- schema di questa introduzione (disegnato per il corso) ---------- */
+const Band = ({ x, y, w, h, k = '', t, l = [], lx = 150, tall }) => (
+  <g>
+    <rect className={'bx ' + k} x={x} y={y} width={w} height={h} rx="8" />
+    {tall ? <>
+      <text className={'h ' + k} x={x + 14} y={y + 26} textAnchor="start">{t}</text>
+      {l.map((r, i) => <text key={i} className="s" x={x + 14} y={y + 50 + i * 21} textAnchor="start">{r}</text>)}
+    </> : <>
+      <text className={'h ' + k} x={x + 16} y={y + h / 2 + 7} textAnchor="start">{t}</text>
+      {l.map((r, i) => <text key={i} className="s" x={x + lx} y={y + h / 2 + 6 - (l.length - 1) * 10.5 + i * 21} textAnchor="start">{r}</text>)}
+    </>}
+  </g>
+);
+
+const STRATI = [
+  ['w', 'PERSONA', ['decide, approva le azioni difficili da annullare, invia']],
+  ['', 'CANALI', ['terminale, app desktop, telefono, bot Telegram,', 'quattro Chrome numerati, posta']],
+  ['', 'AGENTI', ['un lead che delega, subagenti a livelli, un revisore']],
+  ['b', 'MEMORIA', ['GitHub, base di conoscenza, wiki']],
+  ['i', 'MACCHINE', ['PC, Mac mini sempre acceso, VPS, rete privata e ssh']],
+];
+const PRODOTTI = ['portali AIBVC', 'helpdesk email', 'accessi Beach Arena', 'Argo Briefing', 'Arco', 'PalaControl', 'Memoteca', 'slide dei corsi', '...'];
+
+const SchemaSistema = () => <Schema id="sistema"
+  label="Schema del sistema di lavoro, a strati come un sistema operativo. In alto la persona, che decide e approva. Sotto i canali: terminale, app desktop, telefono, bot Telegram, quattro Chrome numerati, posta. Poi gli agenti: un lead che delega, subagenti a livelli, un revisore. Poi la memoria: GitHub, base di conoscenza, wiki. In fondo le macchine: PC, Mac mini sempre acceso, VPS, rete privata e ssh. A destra, quello che ne è uscito: portali AIBVC, helpdesk email, accessi Beach Arena, Argo Briefing, Arco, PalaControl, Memoteca, slide dei corsi."
+  wide={{ vb: '0 0 960 400', draw: m => <>
+    {STRATI.map(([k, t, l], i) => <Band key={t} x={10} y={10 + i * 78} w={660} h={66} k={k} t={t} l={l} />)}
+    <rect className="bx w" x={730} y={10} width={220} height={378} rx="8" />
+    <STx x={840} y={40} c="h w">NE È USCITO</STx>
+    {PRODOTTI.map((p, i) => <STx key={p} x={840} y={80 + i * 37} c="s">{p}</STx>)}
+    <SAr m={m} k="" d="M674,199 H726" />
+  </> }}
+  tall={{ vb: '0 0 420 820', draw: m => <>
+    {STRATI.map(([k, t, l], i) => <Band key={t} tall x={10} y={10 + i * 106} w={400} h={94} k={k} t={t} l={l} />)}
+    <SAr m={m} d="M210,542 V572" />
+    <rect className="bx w" x={10} y={576} width={400} height={234} rx="8" />
+    <STx x={210} y={606} c="h w">NE È USCITO</STx>
+    {PRODOTTI.map((p, i) => <STx key={p} x={i % 2 ? 300 : 110} y={642 + Math.floor(i / 2) * 36} c="s">{p}</STx>)}
+  </> }}
+/>;
+
+/* ---------- le slide dell'introduzione ---------- */
+const WIKI_PROGETTO = String.raw`# BeachArena.it
+
+**Stack**: Vue.js 3, Laravel 12, MySQL 8.0,
+Flutter, ESP32/Wiegand
+
+## Tecnologie Chiave
+- [[wiegand-esp32-emi-isolation]]
+  Lettori RFID Wiegand ↔ ESP32: livelli, EMI
+- [[esp32-fleet-ota-provisioning]]
+  Flotta ESP32: OTA di massa, WiFi`;
+
+const WIKI_CONCETTO = String.raw`# Flotta ESP32: OTA di massa,
+# provisioning WiFi, diagnostica a due canali
+
+> Gestire N dispositivi ESP32 già
+> installati e non smontabili.
+> Emerso da [[beacharena]]
+> (6 postazioni RFID in spiaggia).
+
+## Vedi anche
+- [[telegram-bot-ops-console]]
+- [[identity-key-never-a-name]]`;
+
+const B = 'Introduzione — Il sistema dietro il corso · ';
+
+const slides = [
+  {
+    block: B + 'Apertura',
+    content: () => (
+      <div className="center">
+        <p className="muted" style={{ letterSpacing: 3, textTransform: 'uppercase' }}>Coding agentico · Introduzione</p>
+        <h1 style={{ margin: '12px 0 14px' }}><span aria-hidden="true">&gt; </span>Il sistema dietro il corso<span className="cursor" aria-hidden="true"></span></h1>
+        <p style={{ fontSize: 'var(--fs-lead)', color: 'var(--text)' }}>Un modo di lavorare con gli agenti, costruito un pezzo alla volta. Il corso lo smonta e ve lo fa rimontare.</p>
+        <p className="muted" style={{ marginTop: 14 }}>Prima la mappa, poi qualche esempio vero. I dettagli arrivano negli argomenti.</p>
+      </div>
+    ),
+    notes: `Lo scopo del corso, detto subito: trasmettere un modo di lavorare, non un elenco di comandi. Questa introduzione è una mappa: ogni pezzo che compare qui ha un argomento che lo spiega e un'attività al PC. Il racconto lungo di come è nato sta nell'argomento 14, facoltativo.`
+  },
+  {
+    block: B + "L'obiettivo",
+    content: () => (
+      <div className="pad">
+        <Tag>L'obiettivo</Tag>
+        <h2>Un collaboratore, non uno strumento</h2>
+        <p>Costruire un sistema che usi gli agenti di intelligenza artificiale per aiutare una persona a sviluppare le sue idee e i suoi progetti.</p>
+        <div className="grid">
+          <Card title="La persona" kind="w"><p>Ha l'idea, sceglie la strada, dice sì o no.</p></Card>
+          <Card title="L'agente"><p>Legge, scrive codice, prova, controlla. Propone, e lavora anche quando la persona fa altro.</p></Card>
+        </div>
+        <Box type="tip" title="Cosa porta via chi segue il corso">I pezzi per costruirsene uno, partendo dal proprio progetto.</Box>
+      </div>
+    ),
+    notes: `L'obiettivo prima del problema. Un sistema che funziona bene e che sfrutta quello che gli agenti sanno fare: leggere un progetto, scrivere e provare il codice, lavorare in autonomia su compiti chiusi. Il risultato cercato è un collaboratore: la persona tiene le idee e le decisioni, l'agente il lavoro. La slide seguente dice che cosa lo impedisce, se lo si usa così com'è.`
+  },
+  {
+    block: B + 'Il problema',
+    content: () => (
+      <div className="pad">
+        <Tag>Il problema</Tag>
+        <h2>Ogni sessione riparte da zero</h2>
+        <p>Un agente legge, scrive codice, lancia comandi. Quando la sessione finisce, ciò che ha imparato sul tuo progetto se ne va con lei.</p>
+        <Box type="info" title="Il punto">L'AI non è smemorata: è la conoscenza che non sopravvive alla sessione.</Box>
+        <p>Il sistema serve a questo: tenere fuori dalla sessione ciò che vale la pena ricordare. Con la conoscenza servono anche le regole su chi decide e i controlli prima di dire «fatto».</p>
+      </div>
+    ),
+    notes: `Partire dall'esperienza comune: chi ha già usato un chatbot o un agente sa che ogni conversazione nuova non sa niente della precedente. Il resto della mappa è la risposta a questo problema, costruita aggiungendo pezzi quando qualcosa si rompeva o si ripeteva.`
+  },
+  {
+    block: B + 'La mappa',
+    content: () => (
+      <div className="pad">
+        <Tag>La mappa</Tag>
+        <h2>Un sistema operativo, a strati</h2>
+        <div className="big"><SchemaSistema /></div>
+        <p className="legend">Giallo: dove decide una persona. Verde: dove si lavora. Azzurro: dove resta la conoscenza. Bianco: le macchine.</p>
+      </div>
+    ),
+    notes: `Leggere lo schema dal basso. Le macchine fanno girare tutto. La memoria tiene ciò che sopravvive alle sessioni. Gli agenti fanno il lavoro. I canali sono le porte da cui entrano richieste e da cui escono avvisi. In cima c'è la persona: decide e approva. A destra quello che ne è uscito, con alcuni esempi che si vedono nelle slide seguenti. Il paragone col sistema operativo vale fino a un certo punto: serve a dire che sono pezzi che lavorano insieme, ciascuno con un compito.`
+  },
+  {
+    block: B + 'La memoria',
+    content: () => (
+      <div className="pad">
+        <Tag>Memoria</Tag>
+        <h2>Tre posti, nati uno dopo l'altro</h2>
+        <DT cols={['Dove', 'A che cosa serve']} rows={[
+          ['1 GitHub', 'Il quaderno del codice: ogni modifica resta scritta, con chi l\u2019ha fatta e perché. Si può rileggere e, se serve, tornare indietro.'],
+          ['2 Base di conoscenza', 'Il manuale di casa: guide su come si fa una cosa (un accesso con Google, un rilascio di un\u2019app), con gli errori già fatti e la soluzione. Cambia poco.'],
+          ['3 Wiki', 'Il diario di bordo: a che punto è ogni progetto, che cosa si è deciso, che cosa è andato storto. Cambia ogni giorno.'],
+        ]} />
+        <Box type="tip" title="Una regola sola">Ogni fatto ha un posto solo. Se sta in due posti, prima o poi uno dei due sbaglia.</Box>
+      </div>
+    ),
+    notes: `L'ordine è quello in cui sono nati: prima GitHub, poi la base di conoscenza (primo commit il 12/02/2026), poi la wiki (dal 16/04/2026). Per chi non è del mestiere: GitHub ricorda il codice, la base di conoscenza ricorda come si fanno le cose, la wiki ricorda a che punto si è. L'agente legge tutti e tre all'inizio del lavoro, e alla fine aggiorna la wiki. Esempio dal vivo, se serve: l'indice della wiki e una guida della base di conoscenza, di passaggio. Numeri contati il 03/12/2026: 63 guide nella base di conoscenza, 43 pagine di progetto nella wiki.`
+  },
+  {
+    block: B + 'Gli agenti',
+    content: () => (
+      <div className="pad">
+        <Tag>Agenti</Tag>
+        <h2>Un lead, una squadra, un revisore</h2>
+        <div className="grid">
+          <Card title="Il lead"><p>Pianifica, delega, mette insieme. Salva e pubblica solo lui.</p></Card>
+          <Card title="La squadra" kind="i"><p>Il modello più economico sufficiente per completare il compito; si sale di livello quando serve, passando il lavoro già fatto.</p></Card>
+          <Card title="Il revisore" kind="w"><p>Prima di dire «fatto», un agente con il contesto pulito rilegge il lavoro.</p></Card>
+          <Card title="La persona" kind="d"><p>Un sì su Telegram prima delle azioni difficili da annullare.</p></Card>
+        </div>
+        <p className="muted" style={{ marginTop: 12 }}>Una parte di queste regole, messa in ordine e resa pubblica, è Memoteca. Nel corso: argomenti 8 e 9.</p>
+      </div>
+    ),
+    notes: `Le stesse regole che si vedono nell'argomento 8 con le slide pubbliche di Memoteca. Qui basta l'idea: un agente solo, lasciato fare, sembra funzionare; una squadra con un revisore e una persona che approva sbaglia meno, e quando sbaglia se ne accorge prima. Il sì su Telegram arriva sul telefono: l'agente chiede, la persona risponde, l'azione parte solo dopo.`
+  },
+  {
+    block: B + 'Macchine e canali',
+    content: () => (
+      <div className="pad">
+        <Tag>Macchine e canali</Tag>
+        <h2>Dove gira, da dove si entra</h2>
+        <div className="grid">
+          <Card title="Il PC principale" kind="w"><p>Qui stanno i file dei progetti e qui lavora l'agente. Le sessioni si seguono e si guidano anche dal telefono, con il controllo remoto.</p></Card>
+          <Card title="Mac mini, sempre acceso"><p>A casa, lavora quando il PC è spento: costruisce le app, fa girare gli assistenti, tiene il browser per i lavori automatici.</p></Card>
+          <Card title="VPS e rete privata" kind="i"><p>I servizi pubblici stanno su server in affitto. Le macchine si parlano su una rete privata, con ssh.</p></Card>
+          <Card title="Chrome numerati e posta" kind="i"><p>Un browser per profilo, con un numero fisso. Uno script Google salva gli allegati della posta su Drive, e l'agente li legge da lì.</p></Card>
+        </div>
+      </div>
+    ),
+    notes: `Il centro è il PC principale: lì ci sono fisicamente i file e lì si apre la sessione. Il resto la sostiene: il Mac mini fa il lavoro che deve continuare a PC spento, i VPS tengono i servizi pubblici, la rete privata e ssh collegano tutto. Con il controllo remoto la stessa sessione si segue dal telefono (si vede nell'argomento 1). Le slide non danno dettagli di rete: nomi delle macchine, indirizzi e alias restano fuori. Gli allegati passano da Drive perché un allegato scaricato dentro la conversazione la riempie (caso di studio dell'helpdesk, argomento 13).`
+  },
+  {
+    block: B + 'Cosa ne è uscito',
+    content: () => (
+      <div className="pad">
+        <Tag>Esempi veri</Tag>
+        <h2>Cosa ne è uscito</h2>
+        <DT cols={['Che cosa', 'In una riga']} rows={[
+          ['Portali AIBVC', 'Il gestionale di tornei e società di beach volley, sul web e nelle app'],
+          ['Helpdesk email', 'Un agente legge le richieste di assistenza dei portali e prepara la risposta; a inviare è una persona'],
+          ['Beach Arena', 'Prenotazioni e crediti da app, accessi ai servizi con tessera RFID su sei postazioni'],
+          ['PalaControl', 'App per comandare l\u2019impianto di un palazzetto, leggendo lo schermo del suo pannello'],
+          ['Arco', 'Un registro personale più comodo, costruito sul registro elettronico'],
+        ]} />
+        <Box type="info" title="Il metodo comune a PalaControl e Arco">Osservare come parla un sistema chiuso, registrarlo, poi rifarlo con un'interfaccia migliore.</Box>
+      </div>
+    ),
+    notes: `Gli esempi si mostrano dal vivo, di passaggio: le slide raccontano il modo, non i dettagli tecnici. Beach Arena: prenotazioni e crediti, app per telefono, sei postazioni RFID con un microcontrollore ESP32 che apre le porte e manda gli avvisi su Telegram (fonte: wiki del progetto). Come si osserva un sistema chiuso, nel caso di PalaControl: l'impianto ha un pannello che si raggiunge da remoto solo con l'app del produttore. L'agente ha studiato quell'app per capire come si collega, ha registrato il traffico tra app e pannello, poi ha scritto un programma che si collega allo stesso modo e legge i numeri dallo schermo del pannello, con il riconoscimento dei caratteri. Arco segue la stessa idea: un registratore annota le chiamate che il registro web ufficiale fa mentre lo si usa, e su quelle si costruisce l'interfaccia nuova (fonti: wiki di PalaControl e note del progetto Arco, novembre 2026).`
+  },
+  {
+    block: B + 'In numeri',
+    content: () => (
+      <div className="pad">
+        <Tag>In numeri</Tag>
+        <h2>Che cosa c'è dentro</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+          <Stat big="43" label="progetti con una scheda nella wiki" />
+          <Stat big="46" label="repository attivi, con commit da settembre a dicembre 2026" />
+          <Stat big="7.578" label="commit in 63 repository, da marzo 2025 a ottobre 2026" />
+          <Stat big="150" label="pagine di wiki collegate tra loro" />
+          <Stat big="63" label="guide nella base di conoscenza" />
+          <Stat big="14 · 21" label="agenti e skill nel plugin della base di conoscenza" />
+        </div>
+      </div>
+    ),
+    notes: `Fonti: riepilogo dei progetti della wiki (commit dal 01/03/2025 al 24/10/2026, contati da git). Repository attivi: repository sul PC principale con almeno un commit dal 03/09/2026, contati il 03/12/2026 (46 su 67). Pagine, guide, agenti e skill contati il 03/12/2026. I numeri servono a dare la scala, non a fare classifiche: molti progetti sono piccoli, alcuni sono fermi.`
+  },
+  {
+    block: B + 'I progetti',
+    content: () => (
+      <div className="pad">
+        <Tag>I progetti</Tag>
+        <h2>Tanti progetti, un solo modo di lavorare</h2>
+        <DT cols={['Area', 'Alcuni progetti']} rows={[
+          ['Scuola', 'Prenota Risorse, FSL, Viaggi, Argo Briefing, Apprendo, presentazioni per le classi, i due corsi'],
+          ['Beach volley', 'AIBVC Manager, ClubSeries, Tornei.app, Fivbeach, Beachvolleysociety, Vollytics'],
+          ['Streaming e impianti', 'SANDR, BeachArena, PalaBVU, CentroSportivo'],
+          ['IoT', "PalaControl, InkBuddy, sensori per l'orto, coni per gli sprint"],
+          ['App personali', 'MaraffaOnline, TeamToDo, Fichess, Valicai'],
+          ['Il sistema stesso', 'base di conoscenza, wiki, Memoteca'],
+        ]} />
+        <p className="muted" style={{ marginTop: 10 }}>Linguaggi e framework diversi: Node, Laravel, Flutter, Python, ESP32. Il metodo resta lo stesso.</p>
+      </div>
+    ),
+    notes: `Le aree vengono dal riepilogo dei progetti della wiki, raggruppate in sei righe per stare in una slide. Il punto: lo stesso sistema regge una app per la scuola, un gestionale sportivo, un dispositivo con un microcontrollore. Cambiano gli strumenti, restano memoria, squadra, revisore e persona che approva.`
+  },
+  {
+    block: B + 'Agenti, skill e plugin',
+    content: () => (
+      <div className="pad">
+        <Tag>Il plugin</Tag>
+        <h2>Agenti, skill e comandi in un pacchetto</h2>
+        <DT cols={['Che cosa', 'Che cosa contiene']} rows={[
+          ['Agenti, per livello', 'Haiku per i lavori piccoli; Sonnet per il lavoro medio e per gli specialisti (backend, frontend, mobile, database, devops, rilasci, integrazioni, tempo reale); Opus per piani, sicurezza e revisione; Fable come ultimo rilancio'],
+          ['Skill di metodo', 'progettare prima di scrivere, debugging sistematico, verificare prima di dire fatto, valutare uno strumento'],
+          ['Skill di scrittura e grafica', "testi senza impronte da chatbot, la voce dell'autore, slide didattiche, design, immagini"],
+          ['Skill operative', 'deploy, rilascio delle app, manutenzione del Mac mini, pubblicazione'],
+          ['Comandi', '/kb:query per interrogare la wiki, /kb:ingest per farle imparare da una sessione'],
+        ]} />
+        <p className="muted" style={{ marginTop: 10 }}>Si installa come un plugin di Claude Code: ogni progetto lo trova già pronto.</p>
+      </div>
+    ),
+    notes: `Contati il 03/12/2026: 14 agenti, 21 skill, 5 comandi. Alcune skill sono prese da altri e adattate (si vede nell'argomento 8), le altre sono nate da lavori ripetuti. Accanto al plugin della base di conoscenza c'è un solo plugin esterno, per WordPress. Come si costruiscono skill e subagenti: argomento 8; come si distribuisce un plugin: sempre argomento 8, ultima parte.`
+  },
+  {
+    block: B + 'La mappa in Obsidian',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal vivo</Tag>
+        <h2>La wiki vista come grafo</h2>
+        <p>Una cartella di file Markdown. Ogni <code className="nw">[[nome]]</code> è un collegamento a un'altra pagina, e Obsidian li disegna come un grafo.</p>
+        <div className="grid">
+          <div>
+            <p className="muted" style={{ marginBottom: 4 }}>projects/beacharena.md (estratto)</p>
+            <pre aria-label="Estratto della pagina di progetto BeachArena">{WIKI_PROGETTO}</pre>
+          </div>
+          <div>
+            <p className="muted" style={{ marginBottom: 4 }}>concepts/esp32-fleet-ota-provisioning.md (estratto)</p>
+            <pre aria-label="Estratto della pagina di concetto sulla flotta ESP32">{WIKI_CONCETTO}</pre>
+          </div>
+        </div>
+      </div>
+    ),
+    notes: `I due estratti sono veri, accorciati: la pagina del progetto rimanda al concetto, e il concetto rimanda al progetto da cui è nato. È così che una soluzione trovata per un progetto diventa riusabile per gli altri. Poi si apre Obsidian sul grafo e si clicca un progetto per vedere a che cosa è collegato. Conteggio del 03/12/2026: 43 progetti, 59 concetti, 14 lezioni, 6 decisioni, 16 pagine di infrastruttura, 9 mappe. A scrivere la wiki è soprattutto l'agente, con il comando di ingest a fine sessione; la persona la legge e la corregge.`
+  },
+  {
+    block: B + 'Dalla mappa al corso',
+    content: () => (
+      <div className="pad">
+        <Tag>Il percorso</Tag>
+        <h2>Ogni strato ha il suo argomento</h2>
+        <DT cols={['Strato', 'Argomenti']} rows={[
+          ['Agente e harness', '1 Dal chatbot all\'agente · 2 Installare l\'agente'],
+          ['Rete di sicurezza e richieste', '3 Git · 4 Dalla richiesta ai requisiti'],
+          ['Memoria', '5 CLAUDE.md e AGENTS.md'],
+          ['Controlli', '6 Test e debugging · 7 Sicurezza'],
+          ['Squadra e canali', '8 Skill e subagenti · 9 Hook e MCP · 10 OpenCode e LiteLLM'],
+          ['Costi', '11 Costi e contesto'],
+        ]} />
+        <p className="muted" style={{ marginTop: 10 }}>Non serve costruirlo tutto. Ognuno ne prende i pezzi che gli servono, sul proprio progetto.</p>
+      </div>
+    ),
+    notes: `Chiudere l'introduzione qui e passare all'argomento 1. Il messaggio: nessuno deve rifare il sistema intero. Si parte dall'agente sul proprio PC, con un progetto proprio, e si aggiunge un pezzo per volta. I casi di studio (12 e 13) e il racconto (14) sono fuori dal percorso, per chi vuole andare oltre.`
+  },
+];
+
+/* @shell-inizio (icone e applicazione: comuni a tutti gli argomenti) */
+
+const Svg = ({ children }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+const IconLeft = () => <Svg><polyline points="15 18 9 12 15 6" /></Svg>;
+const IconRight = () => <Svg><polyline points="9 18 15 12 9 6" /></Svg>;
+const IconNotes = () => <Svg><path d="M4 4h16v12H8l-4 4z" /><line x1="8" y1="9" x2="16" y2="9" /><line x1="8" y1="12.5" x2="13" y2="12.5" /></Svg>;
+const IconExpand = () => <Svg><polyline points="9 3 3 3 3 9" /><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><polyline points="15 21 21 21 21 15" /></Svg>;
+const IconCollapse = () => <Svg><polyline points="4 9 9 9 9 4" /><polyline points="20 9 15 9 15 4" /><polyline points="4 15 9 15 9 20" /><polyline points="20 15 15 15 15 20" /></Svg>;
+
+function App() {
+  const hashIndex = () => { const n = parseInt((location.hash || '').replace('#', ''), 10); return n >= 1 && n <= slides.length ? n - 1 : 0; };
+  const [current, setCurrent] = useState(hashIndex);
+  const [notesOn, setNotesOn] = useState(false);
+  const calcZoom = () => (window.innerWidth <= 900 ? 1 : Math.min(2.4, Math.max(1, Math.min(window.innerWidth / 1366, window.innerHeight / 768))));
+  const [zoom, setZoom] = useState(calcZoom);
+  const [isFs, setIsFs] = useState(false);
+  const total = slides.length;
+  const slide = slides[current];
+  const fsOk = typeof document !== 'undefined' && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+  const next = () => setCurrent(c => Math.min(c + 1, total - 1));
+  const prev = () => setCurrent(c => Math.max(c - 1, 0));
+
+  const toggleFs = () => {
+    if (!fsOk) return;
+    try {
+      const active = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!active) { const el = document.documentElement; const r = el.requestFullscreen || el.webkitRequestFullscreen; if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } }
+      else { const x = document.exitFullscreen || document.webkitExitFullscreen; if (x) { const p = x.call(document); if (p && p.catch) p.catch(() => {}); } }
+    } catch (err) { /* alcuni browser non supportano l'API */ }
+  };
+
+  useEffect(() => { document.title = slide.block; try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) {} }, [current]);
+  useEffect(() => {
+    const onResize = () => setZoom(calcZoom());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  useEffect(() => {
+    const h = e => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.target && e.target.closest && e.target.closest('[data-own-keys]') && (e.key === ' ' || e.key === 'Enter')) return; /* elementi con tasti propri (CommandBox) */
+      if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return; /* il pulsante focalizzato fa il suo lavoro (quiz, navigazione) */
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (e.key === 'n' || e.key === 'N') setNotesOn(v => !v);
+      if (e.key === 'f' || e.key === 'F') toggleFs();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+  useEffect(() => {
+    const f = () => setIsFs(!!(document.fullscreenElement || document.webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', f);
+    document.addEventListener('webkitfullscreenchange', f);
+    return () => { document.removeEventListener('fullscreenchange', f); document.removeEventListener('webkitfullscreenchange', f); };
+  }, []);
+
+  return (
+    <div style={{ minHeight: '100vh', position: 'relative' }}>
+      <div className="bar top-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
+          <a href="../index.html" className="text-link" style={{ textDecoration: 'none', fontSize: 'var(--fs-sm)', whiteSpace: 'nowrap' }}>&larr; Indice</a>
+          <span style={{ color: 'var(--border)' }} aria-hidden="true">|</span>
+          <span title={slide.block} className="blocklabel">{slide.block}</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 10 }}>
+          <span className="counter">{current + 1} / {total}</span>
+          <div className="hide-s" role="progressbar" aria-valuemin="1" aria-valuemax={total} aria-valuenow={current + 1} aria-label="Avanzamento" style={{ width: 100, height: 7, background: 'var(--panel-2)', border: '1px solid var(--border)', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: ((current + 1) / total * 100) + '%', background: 'var(--accent)' }} />
+          </div>
+        </div>
+      </div>
+
+      <main style={{ paddingTop: 56, paddingBottom: notesOn ? 'calc(60px + 42vh)' : 68, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <div key={current} className="slide-content" style={{ width: '100%', maxWidth: 1280, margin: 'auto', padding: '0 24px', zoom, '--zoom': zoom }}>
+          {slide.content()}
+        </div>
+      </main>
+
+      {notesOn && (
+        <div className="notes-panel" role="region" aria-label="Note per chi parla">
+          <strong>Note per chi parla</strong> &mdash; {slide.block}
+          <p style={{ marginTop: 8, maxWidth: 'none', fontSize: 'var(--fs-sm)' }}>{slide.notes}</p>
+        </div>
+      )}
+
+      <div className="bar bottom-bar">
+        <div className="group">
+          <button onClick={prev} disabled={current === 0} className="icon-btn" aria-label="Slide precedente" title="Slide precedente"><IconLeft /></button>
+          <button onClick={next} disabled={current === total - 1} className="icon-btn" aria-label="Slide successiva" title="Slide successiva"><IconRight /></button>
+        </div>
+        <div className="group">
+          <button onClick={() => setNotesOn(v => !v)} className={notesOn ? 'icon-btn active' : 'icon-btn'} aria-label="Note per chi parla (N)" title="Note per chi parla (N)" aria-pressed={notesOn}><IconNotes /></button>
+          {fsOk && <button onClick={toggleFs} className={isFs ? 'icon-btn active' : 'icon-btn'} aria-label="Schermo intero (F)" title="Schermo intero (F)" aria-pressed={isFs}>{isFs ? <IconCollapse /> : <IconExpand />}</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+/* @shell-fine */
+</script>
+</body>
+</html>
