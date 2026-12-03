@@ -469,7 +469,7 @@ const PlCol = ({ x, y, w, t, s }) => <>
   <STx x={x + w / 2} y={y + 24}>{s}</STx>
 </>;
 const SchemaPlugin = () => <Schema id="plugin"
-  label="Schema del plugin della base di conoscenza, un pacchetto che ogni progetto trova già pronto. Agenti, 14: aiutanti che lavorano su un compito, ognuno con un modello; si parte dal più economico, Haiku per i lavori piccoli, poi Sonnet per il lavoro medio e gli specialisti, Opus per piani, sicurezza e revisione, Fable come ultimo rilancio. Skill, 21: istruzioni per un tipo di lavoro, di metodo, di scrittura e grafica, operative. Comandi, 5: scorciatoie lanciate a mano, come /kb:query che interroga la wiki e /kb:ingest che la aggiorna da una sessione."
+  label="Schema di ciò che contiene il sistema operativo, un pacchetto che ogni progetto trova già pronto. Agenti, 14: aiutanti che lavorano su un compito, ognuno con un modello; si parte dal più economico, Haiku per i lavori piccoli, poi Sonnet per il lavoro medio e gli specialisti, Opus per piani, sicurezza e revisione, Fable come ultimo rilancio. Skill, 21: istruzioni per un tipo di lavoro, di metodo, di scrittura e grafica, operative. Comandi, 5: scorciatoie lanciate a mano, come /kb:query che interroga la wiki e /kb:ingest che la aggiorna da una sessione."
   wide={{ vb: '0 0 960 420', draw: m => <>
     <rect className="roomf" x={6} y={6} width={948} height={408} rx="10" />
     <PlCol x={20} y={44} w={300} t="AGENTI · 14" s="aiutanti, ognuno con un modello" />
@@ -631,9 +631,9 @@ const slides = [
           <Stat big="7.578" label="commit in 63 repository, da marzo 2025 a ottobre 2026" />
           <Stat big="150" label="pagine di wiki collegate tra loro" />
           <Stat big="63" label="guide nella base di conoscenza" />
-          <Stat big="14" label="agenti nel plugin della base di conoscenza" />
-          <Stat big="21" label="skill nel plugin della base di conoscenza" />
-          <Stat big="5" label="comandi nel plugin della base di conoscenza" />
+          <Stat big="14" label="agenti nel sistema operativo" />
+          <Stat big="21" label="skill nel sistema operativo" />
+          <Stat big="5" label="comandi nel sistema operativo" />
         </div>
       </div>
     ),
@@ -659,13 +659,13 @@ const slides = [
     notes: `Le aree vengono dal riepilogo dei progetti della wiki, raggruppate per stare in una slide. Lo stesso sistema regge una app per la scuola, un gestionale sportivo, un dispositivo con un microcontrollore: cambiano gli strumenti, restano memoria, squadra, revisore e persona che approva. Gli esempi si mostrano dal vivo, di passaggio. Helpdesk: un agente legge le richieste di assistenza dei portali AIBVC e prepara la risposta; a inviare è una persona. Beach Arena: prenotazioni e crediti, app per telefono, sei postazioni RFID con un microcontrollore ESP32 che apre le porte e manda gli avvisi su Telegram. Come si osserva un sistema chiuso, nel caso di PalaControl: l'impianto ha un pannello che si raggiunge da remoto solo con l'app del produttore. L'agente ha studiato quell'app per capire come si collega, ha registrato il traffico tra app e pannello, poi ha scritto un programma che si collega allo stesso modo e legge i numeri dallo schermo del pannello, con il riconoscimento dei caratteri. Arco segue la stessa idea: un registratore annota le chiamate che il registro web ufficiale fa mentre lo si usa, e su quelle si costruisce l'interfaccia nuova (fonti: wiki dei progetti e note del progetto Arco, novembre 2026).`
   },
   {
-    block: B + 'Agenti, skill e plugin',
+    block: B + 'Agenti, skill e comandi',
     content: () => (
       <div className="pad">
-        <Tag>Il plugin</Tag>
-        <h2>Che cosa c'è nel plugin</h2>
+        <Tag>Il sistema operativo</Tag>
+        <h2>Che cosa c'è nel sistema operativo</h2>
         <div className="big"><SchemaPlugin /></div>
-        <p className="muted">Si installa come un plugin di Claude Code: ogni progetto lo trova già pronto.</p>
+        <p className="muted">Tutto sta in un unico pacchetto che Claude Code carica in ogni progetto: dovunque si lavori, il sistema è già pronto.</p>
       </div>
     ),
     notes: `Contati il 03/12/2026: 14 agenti, 21 skill, 5 comandi. Alcune skill sono prese da altri e adattate (si vede nell'argomento 8), le altre sono nate da lavori ripetuti. Accanto al plugin della base di conoscenza c'è un solo plugin esterno, per WordPress. Come si costruiscono skill e subagenti: argomento 8; come si distribuisce un plugin: sempre argomento 8, ultima parte.`
