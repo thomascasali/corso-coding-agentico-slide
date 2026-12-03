@@ -197,6 +197,9 @@
   .stats8 { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; align-items: stretch; }
   .stats8 .stat { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 14px; height: 100%; box-sizing: border-box; }
   @media (max-width: 900px) { .stats8 { grid-template-columns: repeat(2, 1fr); } }
+  .aree { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; align-items: stretch; margin-bottom: 12px; }
+  .aree > * { height: 100%; box-sizing: border-box; }
+  @media (max-width: 900px) { .aree { grid-template-columns: 1fr; } }
 /* @tema-fine */
   /* Schemi SVG di questo argomento: due disegni, largo sopra i 900 px e stretto sotto */
   .sch { margin: 10px 0 4px; }
@@ -580,24 +583,6 @@ const slides = [
     notes: `Il centro è il PC principale: lì ci sono fisicamente i file e lì si apre la sessione. Il resto la sostiene: il Mac mini fa il lavoro che deve continuare a PC spento, i VPS tengono i servizi pubblici, la rete privata e ssh collegano tutto. Con il controllo remoto la stessa sessione si segue dal telefono (si vede nell'argomento 1). Le slide non danno dettagli di rete: nomi delle macchine, indirizzi e alias restano fuori. Gli allegati passano da Drive perché un allegato scaricato dentro la conversazione la riempie (caso di studio dell'helpdesk, argomento 13).`
   },
   {
-    block: B + 'Cosa ne è uscito',
-    content: () => (
-      <div className="pad">
-        <Tag>Esempi veri</Tag>
-        <h2>Cosa ne è uscito</h2>
-        <DT cols={['Che cosa', 'In una riga']} rows={[
-          ['Portali AIBVC', 'Il gestionale di tornei e società di beach volley, sul web e nelle app'],
-          ['Helpdesk email', 'Un agente legge le richieste di assistenza dei portali e prepara la risposta; a inviare è una persona'],
-          ['Beach Arena', 'Prenotazioni e crediti da app, accessi ai servizi con tessera RFID su sei postazioni'],
-          ['PalaControl', 'App per comandare l\u2019impianto di un palazzetto, leggendo lo schermo del suo pannello'],
-          ['Arco', 'Un registro personale più comodo, costruito sul registro elettronico'],
-        ]} />
-        <Box type="info" title="Il metodo comune a PalaControl e Arco">Osservare come parla un sistema chiuso, registrarlo, poi rifarlo con un'interfaccia migliore.</Box>
-      </div>
-    ),
-    notes: `Gli esempi si mostrano dal vivo, di passaggio: le slide raccontano il modo, non i dettagli tecnici. Beach Arena: prenotazioni e crediti, app per telefono, sei postazioni RFID con un microcontrollore ESP32 che apre le porte e manda gli avvisi su Telegram (fonte: wiki del progetto). Come si osserva un sistema chiuso, nel caso di PalaControl: l'impianto ha un pannello che si raggiunge da remoto solo con l'app del produttore. L'agente ha studiato quell'app per capire come si collega, ha registrato il traffico tra app e pannello, poi ha scritto un programma che si collega allo stesso modo e legge i numeri dallo schermo del pannello, con il riconoscimento dei caratteri. Arco segue la stessa idea: un registratore annota le chiamate che il registro web ufficiale fa mentre lo si usa, e su quelle si costruisce l'interfaccia nuova (fonti: wiki di PalaControl e note del progetto Arco, novembre 2026).`
-  },
-  {
     block: B + 'In numeri',
     content: () => (
       <div className="pad">
@@ -623,18 +608,18 @@ const slides = [
       <div className="pad">
         <Tag>I progetti</Tag>
         <h2>Tanti progetti, un solo modo di lavorare</h2>
-        <DT cols={['Area', 'Alcuni progetti']} rows={[
-          ['Scuola', 'Prenota Risorse, FSL, Viaggi, Argo Briefing, Apprendo, presentazioni per le classi, i due corsi'],
-          ['Beach volley', 'AIBVC Manager, ClubSeries, Tornei.app, Fivbeach, Beachvolleysociety, Vollytics'],
-          ['Streaming e impianti', 'SANDR, BeachArena, PalaBVU, CentroSportivo'],
-          ['IoT', "PalaControl, InkBuddy, sensori per l'orto, coni per gli sprint"],
-          ['App personali', 'MaraffaOnline, TeamToDo, Fichess, Valicai'],
-          ['Il sistema stesso', 'base di conoscenza, wiki, Memoteca'],
-        ]} />
-        <p className="muted" style={{ marginTop: 10 }}>Linguaggi e framework diversi: Node, Laravel, Flutter, Python, ESP32. Il metodo resta lo stesso.</p>
+        <div className="grid aree">
+          <Card title="Scuola" kind="w"><p>Prenota Risorse, FSL, Viaggi, Argo Briefing, Arco, Apprendo, le slide per le classi, i due corsi.</p></Card>
+          <Card title="Beach volley"><p>Portali AIBVC con l'helpdesk email, ClubSeries, Tornei.app, Fivbeach, Beachvolleysociety, Vollytics.</p></Card>
+          <Card title="Impianti e streaming"><p>SANDR, Beach Arena con prenotazioni e accessi RFID, PalaBVU, CentroSportivo.</p></Card>
+          <Card title="IoT" kind="i"><p>PalaControl, InkBuddy, sensori per l'orto, coni per gli sprint.</p></Card>
+          <Card title="App personali" kind="i"><p>MaraffaOnline, TeamToDo, Fichess, Valicai.</p></Card>
+          <Card title="Il sistema stesso" kind="w"><p>Base di conoscenza, wiki, Memoteca.</p></Card>
+        </div>
+        <Box type="info" title="Il metodo comune a PalaControl e Arco">Osservare come parla un sistema chiuso, registrarlo, poi rifarlo con un'interfaccia migliore.</Box>
       </div>
     ),
-    notes: `Le aree vengono dal riepilogo dei progetti della wiki, raggruppate in sei righe per stare in una slide. Il punto: lo stesso sistema regge una app per la scuola, un gestionale sportivo, un dispositivo con un microcontrollore. Cambiano gli strumenti, restano memoria, squadra, revisore e persona che approva.`
+    notes: `Le aree vengono dal riepilogo dei progetti della wiki, raggruppate per stare in una slide. Lo stesso sistema regge una app per la scuola, un gestionale sportivo, un dispositivo con un microcontrollore: cambiano gli strumenti, restano memoria, squadra, revisore e persona che approva. Gli esempi si mostrano dal vivo, di passaggio. Helpdesk: un agente legge le richieste di assistenza dei portali AIBVC e prepara la risposta; a inviare è una persona. Beach Arena: prenotazioni e crediti, app per telefono, sei postazioni RFID con un microcontrollore ESP32 che apre le porte e manda gli avvisi su Telegram. Come si osserva un sistema chiuso, nel caso di PalaControl: l'impianto ha un pannello che si raggiunge da remoto solo con l'app del produttore. L'agente ha studiato quell'app per capire come si collega, ha registrato il traffico tra app e pannello, poi ha scritto un programma che si collega allo stesso modo e legge i numeri dallo schermo del pannello, con il riconoscimento dei caratteri. Arco segue la stessa idea: un registratore annota le chiamate che il registro web ufficiale fa mentre lo si usa, e su quelle si costruisce l'interfaccia nuova (fonti: wiki dei progetti e note del progetto Arco, novembre 2026).`
   },
   {
     block: B + 'Agenti, skill e plugin',
