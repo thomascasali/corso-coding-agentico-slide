@@ -203,6 +203,7 @@
   .livelli { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; align-items: stretch; }
   .livelli > * { height: 100%; box-sizing: border-box; }
   @media (max-width: 900px) { .livelli { grid-template-columns: 1fr 1fr; } }
+  .statlab { margin: 10px 0 6px; font-family: var(--cond); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-size: var(--fs-sm); }
 /* @tema-fine */
   /* Schemi SVG di questo argomento: due disegni, largo sopra i 900 px e stretto sotto */
   .sch { margin: 10px 0 4px; }
@@ -669,19 +670,24 @@ const slides = [
       <div className="pad">
         <Tag>In numeri</Tag>
         <h2>Che cosa c'è dentro</h2>
+        <p className="statlab">Il lavoro</p>
         <div className="grid stats8">
           <Stat big="43" label="progetti con una scheda nella wiki" />
-          <Stat big="46" label="repository attivi, con commit da settembre a dicembre 2026" />
-          <Stat big="7.578" label="commit in 63 repository, da marzo 2025 a ottobre 2026" />
+          <Stat big="46" label="repository attivi da settembre a dicembre 2026" />
+          <Stat big="63" label="repository toccati da marzo 2025 a ottobre 2026" />
+          <Stat big="7.578" label="commit nello stesso periodo" />
+        </div>
+        <p className="statlab">Il sistema operativo</p>
+        <div className="grid stats8">
           <Stat big="150" label="pagine di wiki collegate tra loro" />
           <Stat big="63" label="guide nella base di conoscenza" />
-          <Stat big="14" label="agenti nel sistema operativo" />
-          <Stat big="21" label="skill nel sistema operativo" />
-          <Stat big="5" label="comandi nel sistema operativo" />
+          <Stat big="14" label="agenti" />
+          <Stat big="21" label="skill e 5 comandi" />
         </div>
+        <Box type="info" title="Con Claude Code, ma non solo">Io uso Claude Code, ma il sistema è fatto di file di testo e di regole: la memoria è Markdown, le skill seguono un formato aperto. Un altro agente, con un altro modello, può leggerli e seguire lo stesso metodo, anche con strumenti diversi.</Box>
       </div>
     ),
-    notes: `Fonti: riepilogo dei progetti della wiki (commit dal 01/03/2025 al 24/10/2026, contati da git). Repository attivi: repository sul PC principale con almeno un commit dal 03/09/2026, contati il 03/12/2026 (46 su 67). Pagine, guide, agenti e skill contati il 03/12/2026. I numeri servono a dare la scala, non a fare classifiche: molti progetti sono piccoli, alcuni sono fermi.`
+    notes: `Fonti: riepilogo dei progetti della wiki (commit dal 01/03/2025 al 24/10/2026, contati da git). Repository attivi: repository sul PC principale con almeno un commit dal 03/09/2026, contati il 03/12/2026 (46 su 67). Pagine, guide, agenti, skill e comandi contati il 03/12/2026. Sul riquadro finale: la wiki e la base di conoscenza sono file Markdown, che qualunque agente legge; le skill seguono il formato aperto Agent Skills, e OpenCode legge anche la cartella delle skill di Claude Code (argomento 8). Nel corso lo si prova con OpenCode collegato allo stesso proxy (argomento 10). Con modelli di altri fornitori non è provato nel corso: va detto come possibilità, non come risultato. I numeri servono a dare la scala, non a fare classifiche: molti progetti sono piccoli, alcuni sono fermi.`
   },
   {
     block: B + 'I progetti',
