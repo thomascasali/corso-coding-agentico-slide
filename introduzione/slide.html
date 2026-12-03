@@ -494,6 +494,42 @@ const SchemaPlugin = () => <Schema id="plugin"
   </> }}
 />;
 
+
+const SchemaMacchine = () => <Schema id="macchine"
+  label="Schema delle macchine e dei canali. Al centro il PC principale, dove stanno i file dei progetti e dove lavora l'agente. Il telefono segue e guida la sessione con il controllo remoto. Sul PC ci sono i Chrome numerati, un browser per profilo, e la posta, con gli allegati salvati su Drive. Su una rete privata, con ssh, il PC è collegato al Mac mini sempre acceso, che costruisce le app e fa girare assistenti e browser automatici, e ai VPS, che tengono i servizi pubblici."
+  wide={{ vb: '0 0 960 400', draw: m => <>
+    <SBox x={20} y={150} w={200} h={90} t="TELEFONO" l={['segue e guida', 'la sessione']} />
+    <SAr m={m} two d="M222,195 H338" />
+    <STx x={280} y={182}>controllo remoto</STx>
+    <SBox x={340} y={140} w={280} h={110} k="w" t="PC PRINCIPALE" l={['i file dei progetti', "qui lavora l'agente"]} />
+    <SBox x={740} y={30} w={200} h={110} k="i" t="MAC MINI" l={['sempre acceso: app,', 'assistenti, browser']} />
+    <SBox x={740} y={250} w={200} h={90} k="i" t="VPS" l={['i servizi pubblici']} />
+    <SAr m={m} k="i" two dash d="M622,170 L738,100" />
+    <SAr m={m} k="i" two dash d="M622,220 L738,290" />
+    <STx x={705} y={200}>rete privata, ssh</STx>
+    <SBox x={250} y={310} w={200} h={80} k="b" t="CHROME 1-4" l={['un browser per profilo']} />
+    <SBox x={510} y={310} w={200} h={80} k="b" t="POSTA" l={['allegati salvati su Drive']} />
+    <SAr m={m} d="M430,252 V308" />
+    <SAr m={m} d="M530,252 V308" />
+  </> }}
+  tall={{ vb: '0 0 420 580', draw: m => <>
+    <SBox x={60} y={10} w={300} h={80} t="TELEFONO" l={['segue e guida la sessione']} />
+    <SAr m={m} two d="M210,92 V128" />
+    <STx x={222} y={115} a="start">controllo remoto</STx>
+    <SBox x={10} y={130} w={400} h={110} k="w" t="PC PRINCIPALE" l={['i file dei progetti', "qui lavora l'agente"]} />
+    <SBox x={10} y={300} w={190} h={90} k="b" t="CHROME 1-4" l={['un browser', 'per profilo']} />
+    <SBox x={220} y={300} w={190} h={90} k="b" t="POSTA" l={['allegati salvati', 'su Drive']} />
+    <SAr m={m} d="M105,242 V298" />
+    <SAr m={m} d="M315,242 V298" />
+    <path className="ar i dash" d="M210,242 V440 M105,440 H315" />
+    <SAr m={m} k="i" dash d="M105,440 V458" />
+    <SAr m={m} k="i" dash d="M315,440 V458" />
+    <STx x={320} y={428}>rete privata, ssh</STx>
+    <SBox x={10} y={460} w={190} h={110} k="i" t="MAC MINI" l={['sempre acceso: app,', 'assistenti, browser']} />
+    <SBox x={220} y={460} w={190} h={110} k="i" t="VPS" l={['i servizi pubblici']} />
+  </> }}
+/>;
+
 /* ---------- le slide dell'introduzione ---------- */
 const WIKI_PROGETTO = String.raw`# BeachArena.it
 
@@ -621,12 +657,8 @@ const slides = [
       <div className="pad">
         <Tag>Macchine e canali</Tag>
         <h2>Dove gira, da dove si entra</h2>
-        <div className="grid">
-          <Card title="Il PC principale" kind="w"><p>Qui stanno i file dei progetti e qui lavora l'agente. Le sessioni si seguono e si guidano anche dal telefono, con il controllo remoto.</p></Card>
-          <Card title="Mac mini, sempre acceso"><p>A casa, lavora quando il PC è spento: costruisce le app, fa girare gli assistenti, tiene il browser per i lavori automatici.</p></Card>
-          <Card title="VPS e rete privata" kind="i"><p>I servizi pubblici stanno su server in affitto. Le macchine si parlano su una rete privata, con ssh.</p></Card>
-          <Card title="Chrome numerati e posta" kind="i"><p>Un browser per profilo, con un numero fisso. Uno script Google salva gli allegati della posta su Drive, e l'agente li legge da lì.</p></Card>
-        </div>
+        <div className="big"><SchemaMacchine /></div>
+        <p className="legend">Giallo: dove si lavora. Linee tratteggiate: la rete privata che collega le macchine.</p>
       </div>
     ),
     notes: `Il centro è il PC principale: lì ci sono fisicamente i file e lì si apre la sessione. Il resto la sostiene: il Mac mini fa il lavoro che deve continuare a PC spento, i VPS tengono i servizi pubblici, la rete privata e ssh collegano tutto. Con il controllo remoto la stessa sessione si segue dal telefono (si vede nell'argomento 1). Le slide non danno dettagli di rete: nomi delle macchine, indirizzi e alias restano fuori. Gli allegati passano da Drive perché un allegato scaricato dentro la conversazione la riempie (caso di studio dell'helpdesk, argomento 13).`
