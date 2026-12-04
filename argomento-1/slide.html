@@ -582,6 +582,9 @@ const SimLink = () => (
 const RICHIESTA_AGENTE = RICHIESTA_PC.split(' I dati sono questi:')[0] + ' I dati sono nel file elenco-pc.csv di questa cartella.';
 const ELENCO_CSV = RICHIESTA_PC.split('\n\n')[1];
 
+/* Domanda al chatbot con Drive (slide «La scala · file su Drive»). */
+const DOMANDA_DRIVE = String.raw`Hai salvato su Drive lo script e l'elenco dei PC. Ora lancia lo script sul mio PC e dimmi che cosa è uscito.`;
+
 /* Esito da riportare all'agente: testo della prova del 26/11/2026 (Claude Code 2.1.332, Opus 5.5), dati inventati. */
 const RICHIESTA_ESITO = String.raw`Ho provato lo script su elenco-pc-date-sbagliate.csv, dove una data è scritta come 28/08/2026 invece di 2026-08-28. Questo è l'esito:
 
@@ -1274,6 +1277,31 @@ notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modali
       </div>
     ),
     notes: "Tre domande per ogni gradino: chi agisce, dove, chi controlla. Per il gradino 2 un esempio visto nel corso collegato (prova del 23/11/2026): un chatbot con le app collegate ha creato bozze direttamente in Gmail e ha chiesto «Vuoi inviarlo subito?»: la risposta spetta a chi usa lo strumento. Per il gradino 3, nella demo il controllo era il piano letto prima e il risultato provato dopo. Per il gradino 4 il controllo è nelle mani di chi guida: si impara negli argomenti 2, 3 e 6 (permessi, Git, test). La tabella è una semplificazione: i prodotti reali mescolano i gradini."
+  },
+  {
+    block: B + 'La scala · file su Drive',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal chatbot all'agente</Tag>
+        <h2>«Ma Gemini mi crea i file su Drive»</h2>
+        <p>Un chatbot con le app collegate può salvare un file su Drive e, se il PC sincronizza Drive, il file arriva lì (in che formato: da verificare a schermo). Per distinguere chatbot e agente conta chi chiude il ciclo: chi esegue, legge l'esito e decide la mossa dopo.</p>
+        <div className="cols">
+          <Card title="Chatbot con Drive · gradino 2" kind="i"><ul>
+            <li>Scrive il file e lo consegna</li>
+            <li>Non vede che cosa succede quando lo usi sul tuo PC</li>
+            <li>Se qualcosa non va, l'errore glielo porti tu</li>
+          </ul></Card>
+          <Card title="Agente nella cartella · gradino 4"><ul>
+            <li>Scrive lo script e lo esegue, con il tuo permesso, dove deve funzionare</li>
+            <li>Legge l'esito e l'errore, corregge, rilancia</li>
+            <li>Vede l'ambiente in cui il file gira: versioni installate, altri file, esito dei comandi</li>
+          </ul></Card>
+        </div>
+        <CommandBox kind="text" cmd={DOMANDA_DRIVE} label="Da chiedere al chatbot, dopo che ha salvato lo script su Drive" />
+        <Box type="tip" title="In una riga">Il chatbot con Drive ti consegna un file. L'agente lavora dove quel file deve funzionare.</Box>
+      </div>
+    ),
+    notes: "Nasce da una domanda vera dall'aula: usando Gemini nel Workspace il chatbot produce file che finiscono su Drive e, sincronizzati, arrivano sul PC. Allora che differenza c'è? Conviene dare ragione a metà: il file è vero, e il criterio «dove finisce il file» regge poco (esistono anche agenti che lavorano su una macchina nel cloud, non sul PC, e restano agenti). Il criterio è il ciclo della slide «Il ciclo dell'agente»: chi esegue, chi legge l'esito, chi decide la mossa dopo. Con il chatbot quel giro lo fa la persona, a mano; con l'agente lo fa l'agente, e la persona controlla. Prova dal vivo: si chiede al chatbot lo script dei PC, lo si fa salvare su Drive, poi si incolla la domanda del riquadro. Che cosa risponde, e se esegue il codice nel suo spazio di prova su una copia dei dati, è da verificare a schermo con l'account della scuola: vale ciò che si vede. Seconda prova, se serve: il file con la data scritta male, messo senza dirlo nella cartella dell'agente e nella cartella di Drive del chatbot. L'agente se ne accorge se lancia lo script e legge l'esito; se il chatbot collegato a Drive lo trovi da solo è da verificare a schermo. Il criterio resta il ciclo: il luogo, nella tabella «La scala», è una semplificazione. Nei servizi gratuiti con account personale i contenuti possono essere letti da revisori; per l'account Education le condizioni sono da verificare."
   },
   {
     block: B + 'Dal lavoro di Thomas',
