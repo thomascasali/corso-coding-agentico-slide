@@ -784,6 +784,31 @@ const slides = [
     notes: "Si gioca in plenaria: la sala sceglie a voce («chi A, chi B, chi C?»), poi si rivela. Si dice ad alta voce quante previsioni ha azzeccato la sala. È un esperimento a tavolino, costruito per il corso: un giro possibile in modalità Manual, non la traccia di una prova. Lo si dice alla sala. Le mosse seguono il ciclo della slide precedente: guarda la cartella, legge il file, scrive lo script (con il tuo sì), lo esegue (con il tuo sì), legge l'esito e ci trova un difetto, corregge e rilancia, consegna con la scelta sul PC03. Le cifre vengono dai dati inventati: PC02 a 95 giorni, PC03 a 90 esatti, PC08 a 170, indirizzo 192.0.2.12 doppio. Che in Manual creare un file e lanciare un comando chiedano il permesso è scritto nella documentazione (code.claude.com/docs/en/permission-modes). Gli accenti storti sono un difetto plausibile nel terminale di Windows, scelto per mostrare il giro «correggi e rilancia»: dal vivo può uscire un altro difetto o nessuno. La prova dal vivo viene dopo: vale ciò che si vede lì."
   },
   {
+    block: B + 'E un agente? · file su Drive',
+    content: () => (
+      <div className="pad">
+        <Tag>E un agente, nella stessa situazione?</Tag>
+        <h2>«Ma Gemini mi crea i file su Drive»</h2>
+        <p>Un chatbot con le app collegate può salvare un file su Drive e, se il PC sincronizza Drive, il file arriva lì (in che formato: da verificare a schermo). Per distinguere chatbot e agente conta chi chiude il ciclo: chi esegue, legge l'esito e decide la mossa dopo.</p>
+        <div className="cols">
+          <Card title="Chatbot con Drive" kind="i"><ul>
+            <li>Scrive il file e lo consegna</li>
+            <li>Non vede che cosa succede quando lo usi sul tuo PC</li>
+            <li>Se qualcosa non va, l'errore glielo porti tu</li>
+          </ul></Card>
+          <Card title="Agente nella cartella"><ul>
+            <li>Scrive lo script e lo esegue, con il tuo permesso, dove deve funzionare</li>
+            <li>Legge l'esito e l'errore, corregge, rilancia</li>
+            <li>Vede l'ambiente in cui il file gira: versioni installate, altri file, esito dei comandi</li>
+          </ul></Card>
+        </div>
+        <CommandBox kind="text" cmd={DOMANDA_DRIVE} label="Da chiedere al chatbot, dopo che ha salvato lo script su Drive" />
+        <Box type="tip" title="In una riga">Il chatbot con Drive ti consegna un file. L'agente lavora dove quel file deve funzionare.</Box>
+      </div>
+    ),
+    notes: "Nasce da una domanda vera dall'aula: usando Gemini nel Workspace il chatbot produce file che finiscono su Drive e, sincronizzati, arrivano sul PC. Allora che differenza c'è? Conviene dare ragione a metà: il file è vero, e il criterio «dove finisce il file» regge poco (esistono anche agenti che lavorano su una macchina nel cloud, non sul PC, e restano agenti). Il criterio è il ciclo appena visto, prima nello schema e poi nella simulazione: chi esegue, chi legge l'esito, chi decide la mossa dopo. Con il chatbot quel giro lo fa la persona, a mano; con l'agente lo fa l'agente, e la persona controlla. Prova dal vivo: si chiede al chatbot lo script dei PC, lo si fa salvare su Drive, poi si incolla la domanda del riquadro. Che cosa risponde, e se esegue il codice nel suo spazio di prova su una copia dei dati, è da verificare a schermo con l'account della scuola: vale ciò che si vede. Seconda prova, se serve: il file con la data scritta male, messo senza dirlo nella cartella dell'agente e nella cartella di Drive del chatbot. L'agente se ne accorge se lancia lo script e legge l'esito; se il chatbot collegato a Drive lo trovi da solo è da verificare a schermo. Il criterio resta il ciclo: il luogo, nella tabella «La scala» che arriva più avanti, è una semplificazione; lì il chatbot con Drive sta al gradino 2, l'agente al 4. Nei servizi gratuiti con account personale i contenuti possono essere letti da revisori; per l'account Education le condizioni sono da verificare."
+  },
+  {
     block: B + 'Che cosa abbiamo visto',
     content: () => (
       <div className="pad">
@@ -1277,31 +1302,6 @@ notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modali
       </div>
     ),
     notes: "Tre domande per ogni gradino: chi agisce, dove, chi controlla. Per il gradino 2 un esempio visto nel corso collegato (prova del 23/11/2026): un chatbot con le app collegate ha creato bozze direttamente in Gmail e ha chiesto «Vuoi inviarlo subito?»: la risposta spetta a chi usa lo strumento. Per il gradino 3, nella demo il controllo era il piano letto prima e il risultato provato dopo. Per il gradino 4 il controllo è nelle mani di chi guida: si impara negli argomenti 2, 3 e 6 (permessi, Git, test). La tabella è una semplificazione: i prodotti reali mescolano i gradini."
-  },
-  {
-    block: B + 'La scala · file su Drive',
-    content: () => (
-      <div className="pad">
-        <Tag>Dal chatbot all'agente</Tag>
-        <h2>«Ma Gemini mi crea i file su Drive»</h2>
-        <p>Un chatbot con le app collegate può salvare un file su Drive e, se il PC sincronizza Drive, il file arriva lì (in che formato: da verificare a schermo). Per distinguere chatbot e agente conta chi chiude il ciclo: chi esegue, legge l'esito e decide la mossa dopo.</p>
-        <div className="cols">
-          <Card title="Chatbot con Drive · gradino 2" kind="i"><ul>
-            <li>Scrive il file e lo consegna</li>
-            <li>Non vede che cosa succede quando lo usi sul tuo PC</li>
-            <li>Se qualcosa non va, l'errore glielo porti tu</li>
-          </ul></Card>
-          <Card title="Agente nella cartella · gradino 4"><ul>
-            <li>Scrive lo script e lo esegue, con il tuo permesso, dove deve funzionare</li>
-            <li>Legge l'esito e l'errore, corregge, rilancia</li>
-            <li>Vede l'ambiente in cui il file gira: versioni installate, altri file, esito dei comandi</li>
-          </ul></Card>
-        </div>
-        <CommandBox kind="text" cmd={DOMANDA_DRIVE} label="Da chiedere al chatbot, dopo che ha salvato lo script su Drive" />
-        <Box type="tip" title="In una riga">Il chatbot con Drive ti consegna un file. L'agente lavora dove quel file deve funzionare.</Box>
-      </div>
-    ),
-    notes: "Nasce da una domanda vera dall'aula: usando Gemini nel Workspace il chatbot produce file che finiscono su Drive e, sincronizzati, arrivano sul PC. Allora che differenza c'è? Conviene dare ragione a metà: il file è vero, e il criterio «dove finisce il file» regge poco (esistono anche agenti che lavorano su una macchina nel cloud, non sul PC, e restano agenti). Il criterio è il ciclo della slide «Il ciclo dell'agente»: chi esegue, chi legge l'esito, chi decide la mossa dopo. Con il chatbot quel giro lo fa la persona, a mano; con l'agente lo fa l'agente, e la persona controlla. Prova dal vivo: si chiede al chatbot lo script dei PC, lo si fa salvare su Drive, poi si incolla la domanda del riquadro. Che cosa risponde, e se esegue il codice nel suo spazio di prova su una copia dei dati, è da verificare a schermo con l'account della scuola: vale ciò che si vede. Seconda prova, se serve: il file con la data scritta male, messo senza dirlo nella cartella dell'agente e nella cartella di Drive del chatbot. L'agente se ne accorge se lancia lo script e legge l'esito; se il chatbot collegato a Drive lo trovi da solo è da verificare a schermo. Il criterio resta il ciclo: il luogo, nella tabella «La scala», è una semplificazione. Nei servizi gratuiti con account personale i contenuti possono essere letti da revisori; per l'account Education le condizioni sono da verificare."
   },
   {
     block: B + 'Dal lavoro di Thomas',
