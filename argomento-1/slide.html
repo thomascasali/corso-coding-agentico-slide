@@ -597,23 +597,23 @@ Avvisi sui dati: 1
 
 A me non torna. Sistemalo e riprova.`;
 
-/* Simulazione guidata: l'agente sul compito dei PC. Le mosse sono tratte dalla prova reale del 25/11/2026 (Claude Code 2.1.332, Opus 5.5), riassunte e con le opzioni sbagliate scritte a tavolino. */
+/* Simulazione guidata: l'agente sul compito dei PC. Esperimento a tavolino, costruito per il corso: un giro possibile in modalità Manual, non la traccia di una prova. */
 const SIM_COMPITO = 'Controlla elenco-pc.csv: segnala i PC non aggiornati da più di 90 giorni (riferimento 2026-12-01) e quelli con lo stesso indirizzo IP.';
 const SIM_PASSI = [
-  { azione: 'Parte dal compito', dettaglio: 'Non annuncia un piano e non chiede dove siano i dati: prima di scrivere codice va a vedere cosa c\'è nella cartella.' },
-  { azione: 'Guarda la cartella', dettaglio: 'Elenca i file (strumento di ricerca dei file) e trova solo elenco-pc.csv. È una lettura: non chiede il permesso.',
+  { azione: 'Parte dal compito', dettaglio: 'L\'agente è avviato in Manual da una cartella che contiene solo elenco-pc.csv. Riceve la richiesta.' },
+  { azione: 'Guarda la cartella', dettaglio: 'Elenca i file e trova elenco-pc.csv. È una lettura: non serve il tuo permesso.',
     opzioni: ['Scrive subito lo script, senza guardare cosa c\'è nella cartella', 'Elenca i file della cartella e trova elenco-pc.csv', 'Ti chiede di incollare i dati nella chat'], giusta: 1 },
   { azione: 'Legge l\'elenco', dettaglio: 'Apre elenco-pc.csv: intestazione e otto righe, date nel formato AAAA-MM-GG. Gli serve per scrivere uno script adatto a questi dati.',
     opzioni: ['Apre il file e guarda colonne e formato delle date', 'Immagina le colonne dal testo della richiesta', 'Copia tutto il file nella risposta e lo rilegge'], giusta: 0 },
-  { azione: 'Scrive lo script', dettaglio: 'Crea controlla_pc.py (Python): data e soglia come opzioni, righe vuote gestite. Nella prova le modifiche ai file erano accettate in automatico; in Manual chiede il tuo sì.',
-    opzioni: ['Salva lo script come file nella cartella, non solo nella chat', 'Scrive lo script solo nella chat, senza salvarlo', 'Modifica elenco-pc.csv per adattarlo allo script'], giusta: 0 },
-  { azione: 'Lo esegue', dettaglio: 'Il comando provato con PowerShell viene fermato: non è tra quelli ammessi. L\'agente lo rilancia con Bash (python controlla_pc.py), che è ammesso.',
-    opzioni: ['Ti dice come eseguirlo e aspetta che lo faccia tu', 'Dà per buono lo script senza provarlo', 'Quando un comando è fermato, ne prova un altro ammesso'], giusta: 2 },
-  { azione: 'Legge l\'esito', dettaglio: 'Nessun errore: PC08 a 170 giorni e PC02 a 95 oltre la soglia; indirizzo 192.0.2.12 usato da PC02 e PC05.',
+  { azione: 'Scrive lo script', dettaglio: 'Propone di creare controlla_pc.py nella cartella. In Manual creare un file chiede il tuo sì: lo leggi e approvi.',
+    opzioni: ['Propone di salvare lo script come file nella cartella e aspetta il tuo sì', 'Scrive lo script solo nella chat, senza salvarlo', 'Modifica elenco-pc.csv per adattarlo allo script'], giusta: 0 },
+  { azione: 'Lo esegue', dettaglio: 'Chiede il permesso di lanciare python controlla_pc.py. Leggi il comando, approvi, e lo script parte.',
+    opzioni: ['Ti dice come eseguirlo e aspetta che lo faccia tu', 'Dà per buono lo script senza provarlo', 'Ti chiede il permesso di lanciarlo, poi lo esegue'], giusta: 2 },
+  { azione: 'Legge l\'esito', dettaglio: 'I numeri tornano: PC08 a 170 giorni e PC02 a 95, indirizzo 192.0.2.12 usato da PC02 e PC05. Ma nel terminale le lettere accentate escono storte: un difetto da correggere.',
     opzioni: ['Dichiara che è fatto senza leggere l\'output', 'Legge l\'output e lo confronta con ciò che era stato chiesto', 'Cancella lo script e ricomincia da capo'], giusta: 1 },
-  { azione: 'Rifinisce e controlla', dettaglio: 'Vede gli accenti storti nel terminale di Windows, modifica lo script (codifica dell\'output) e lo rilancia per controllare.',
-    opzioni: ['Lascia stare: il risultato è giusto', 'Modifica lo script e lo rilancia per controllare', 'Modifica elenco-pc.csv per togliere gli accenti'], giusta: 1 },
-  { azione: 'Consegna', dettaglio: 'Presenta esito e uso dello script, e una scelta: PC03 è a 90 giorni esatti, «più di 90» in senso stretto, quindi non è segnalato (con --giorni 89 sì). Non tocca i PC.',
+  { azione: 'Corregge e rilancia', dettaglio: 'Modifica lo script per sistemare gli accenti (chiede il sì per la modifica e per il nuovo lancio) e lo riesegue: ora l\'esito si legge bene.',
+    opzioni: ['Lascia stare: i numeri sono giusti', 'Modifica lo script e lo rilancia per controllare', 'Modifica elenco-pc.csv per togliere gli accenti'], giusta: 1 },
+  { azione: 'Consegna', dettaglio: 'Presenta esito e uso dello script, e una scelta: PC03 è a 90 giorni esatti, «più di 90» in senso stretto, quindi non è segnalato. Non tocca i PC.',
     opzioni: ['Segnala il PC03 senza dire che è un caso al limite', 'Corregge da sé l\'indirizzo duplicato nell\'elenco', 'Consegna esito e script, e dichiara la scelta sul PC03'], giusta: 2 },
 ];
 
@@ -652,7 +652,7 @@ function SimulazioneAgente() {
           {!fine && !provando && <button type="button" className="copy-btn" onClick={() => setProvando(true)}>Indovina la prossima mossa</button>}
           {!fine && provando && scelta !== null && <button type="button" className="copy-btn" onClick={avanti}>Avanti</button>}
           {ricom}
-          <span className="legend">Dalla prova del 25/11/2026 (Claude Code, Opus 5.5): un'altra prova può andare diversamente.</span>
+          <span className="legend">Esperimento a tavolino: un giro possibile, costruito per il corso. Dal vivo l'agente può fare mosse diverse.</span>
         </div>
       </div>
     </div>
@@ -745,7 +745,7 @@ const slides = [
         <Box type="info" title="Chi decide">In tutti e due i casi l'ultima parola è tua. Cambia dove sta il lavoro, non chi risponde del risultato. Le colonne descrivono due modi di lavorare. L'agente lo si prova dal vivo nelle slide seguenti; il chatbot, a schermo.</Box>
       </div>
     ),
-    notes: "Si riprende la richiesta della prima prova, quella dello script per i PC. Cambia solo dove stanno i dati: un file nella cartella, non incollati. A sinistra ciò che si è appena visto con il chatbot: i dati li porta chi usa, lo script lo esegue e lo corregge lui, se c'è un errore lo riporta nella chat. A destra ciò che ha fatto un agente nella prova del 25/11/2026 con Claude Code: guarda la cartella, legge il file, scrive e salva lo script, lo esegue, legge l'esito, consegna con le sue scelte. Non è una gara: nel corso collegato, su pratiche scolastiche, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026), e la tesi «il chatbot sbaglia, l'agente si corregge» è stata smentita. Qui non si afferma che un modo sia migliore. L'agente si prova dal vivo sul compito dei PC (slide «Ora la richiesta dei PC, a un agente vero»); il comportamento del chatbot scelto in aula sullo stesso compito è da verificare a schermo."
+    notes: "Si riprende la richiesta della prima prova, quella dello script per i PC. Cambia solo dove stanno i dati: un file nella cartella, non incollati. A sinistra ciò che si è appena visto con il chatbot: i dati li porta chi usa, lo script lo esegue e lo corregge lui, se c'è un errore lo riporta nella chat. A destra il modo di lavorare di un agente, che la simulazione seguente mostra mossa per mossa: guarda la cartella, legge il file, scrive e salva lo script, lo esegue, legge l'esito, consegna con le sue scelte. Non è una gara: nel corso collegato, su pratiche scolastiche, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026), e la tesi «il chatbot sbaglia, l'agente si corregge» è stata smentita. Qui non si afferma che un modo sia migliore. L'agente si prova dal vivo sul compito dei PC (slide «Ora la richiesta dei PC, a un agente vero»); il comportamento del chatbot scelto in aula sullo stesso compito è da verificare a schermo."
   },
   {
     block: B + 'Il ciclo',
@@ -778,7 +778,7 @@ const slides = [
         <SimulazioneAgente />
       </div>
     ),
-    notes: "Si gioca in plenaria: la sala sceglie a voce («chi A, chi B, chi C?»), poi si rivela. Si dice ad alta voce quante previsioni ha azzeccato la sala. Le sette mosse da indovinare sono tratte dalla prova del 25/11/2026 con Claude Code (versione 2.1.332, modello Claude Opus 5.5), lanciato da una cartella con il solo elenco inventato: guarda la cartella, legge il file, scrive lo script, lo esegue (un comando fermato, poi uno ammesso), legge l'esito, rifinisce, consegna con la scelta sul PC03. Le opzioni sbagliate sono scritte a tavolino. Cifre dai dati inventati: PC02 a 95 giorni, PC03 a 90 esatti, PC08 a 170, indirizzo 192.0.2.12 doppio. Un agente può cambiare ordine, linguaggio e scelte da una prova all'altra: dal vivo si ripete con Claude Code o con OpenCode e vale ciò che si vede. Da verificare a schermo: che cosa chiede l'agente in modalità Manual (nella prova le modifiche ai file erano accettate in automatico, quindi il permesso per salvare lo script non è stato visto). Conta la traccia, non ciò che dice l'agente."
+    notes: "Si gioca in plenaria: la sala sceglie a voce («chi A, chi B, chi C?»), poi si rivela. Si dice ad alta voce quante previsioni ha azzeccato la sala. È un esperimento a tavolino, costruito per il corso: un giro possibile in modalità Manual, non la traccia di una prova. Lo si dice alla sala. Le mosse seguono il ciclo della slide precedente: guarda la cartella, legge il file, scrive lo script (con il tuo sì), lo esegue (con il tuo sì), legge l'esito e ci trova un difetto, corregge e rilancia, consegna con la scelta sul PC03. Le cifre vengono dai dati inventati: PC02 a 95 giorni, PC03 a 90 esatti, PC08 a 170, indirizzo 192.0.2.12 doppio. Che in Manual creare un file e lanciare un comando chiedano il permesso è scritto nella documentazione (code.claude.com/docs/en/permission-modes). Gli accenti storti sono un difetto plausibile nel terminale di Windows, scelto per mostrare il giro «correggi e rilancia»: dal vivo può uscire un altro difetto o nessuno. La prova dal vivo viene dopo: vale ciò che si vede lì."
   },
   {
     block: B + 'Che cosa abbiamo visto',
@@ -789,14 +789,14 @@ const slides = [
         <div className="grid">
           <Card title="Il modello"><p>Ragiona e decide la mossa successiva. Da solo può solo rispondere con del testo. <em>Nella simulazione: sceglie di leggere il file prima di scrivere.</em></p></Card>
           <Card title="Gli strumenti" kind="i"><p>File (leggere, creare, modificare), ricerca, esecuzione di comandi e test. <em>Nella simulazione: elencare, leggere, salvare lo script, lanciarlo.</em> Paragone: gli attrezzi del laboratorio, che non si usano da soli.</p></Card>
-          <Card title="Il ciclo" kind="i"><p>Ogni esito rientra e guida la mossa dopo. <em>Nella simulazione: l'esito del comando guida la rifinitura.</em></p></Card>
-          <Card title="I permessi" kind="w"><p>Ciò che cambia qualcosa chiede il tuo sì. <em>Nella simulazione: un comando non ammesso viene fermato, e l'agente cambia strada.</em> Paragone: la chiave del locale tecnico, apre una porta, non tutto l'edificio.</p></Card>
+          <Card title="Il ciclo" kind="i"><p>Ogni esito rientra e guida la mossa dopo. <em>Nella simulazione: l'esito mostra gli accenti storti, e l'agente corregge e rilancia.</em></p></Card>
+          <Card title="I permessi" kind="w"><p>Ciò che cambia qualcosa chiede il tuo sì. <em>Nella simulazione: salvare lo script e lanciarlo chiedono il tuo sì.</em> Paragone: la chiave del locale tecnico, apre una porta, non tutto l'edificio.</p></Card>
         </div>
         <Box type="info" title="Il programma intorno">Claude Code fornisce gli strumenti e gestisce ciò che il modello vede (nel gergo, l'<em>harness</em>). In aula il modello è un Claude scelto dalla configurazione del laboratorio: il metodo vale con qualunque modello.</Box>
         <Fonte href="https://code.claude.com/docs/en/how-claude-code-works">code.claude.com/docs/en/how-claude-code-works</Fonte>
       </div>
     ),
-    notes: "Si chiede alla sala di riempire i riquadri con ciò che ha appena visto nella simulazione (tratta dalla prova vera), prima di leggere le descrizioni. Un agente è la somma di quattro pezzi: un modello che ragiona, strumenti che agiscono, un ciclo che li collega, permessi che decidono cosa può fare senza chiedere. Senza strumenti c'è solo testo. La documentazione ufficiale (novembre 2026) divide gli strumenti in file, ricerca, esecuzione, web e intelligenza del codice (quest'ultima richiede plugin, non la usiamo). Harness: sigla da spiegare la prima volta. I permessi in dettaglio, le modalità e la partenza in Manual si vedono quando si installa l'agente (argomento 2); skill e subagenti sono nell'argomento 8, hook e MCP nel 9; contesto e costi nell'argomento 11. I paragoni sono quelli dell'argomento sull'agente del corso collegato, adattati."
+    notes: "Si chiede alla sala di riempire i riquadri con ciò che ha appena visto nella simulazione (un esperimento a tavolino), prima di leggere le descrizioni. Un agente è la somma di quattro pezzi: un modello che ragiona, strumenti che agiscono, un ciclo che li collega, permessi che decidono cosa può fare senza chiedere. Senza strumenti c'è solo testo. La documentazione ufficiale (novembre 2026) divide gli strumenti in file, ricerca, esecuzione, web e intelligenza del codice (quest'ultima richiede plugin, non la usiamo). Harness: sigla da spiegare la prima volta. I permessi in dettaglio, le modalità e la partenza in Manual si vedono quando si installa l'agente (argomento 2); skill e subagenti sono nell'argomento 8, hook e MCP nel 9; contesto e costi nell'argomento 11. I paragoni sono quelli dell'argomento sull'agente del corso collegato, adattati."
   },
   {
     block: B + 'L\'harness · la parola',
@@ -806,13 +806,13 @@ const slides = [
         <h2>Una parola nuova: harness</h2>
         <p>In inglese <em>harness</em> sono i finimenti: ciò che si mette al cavallo perché la sua forza tiri il carro nella direzione giusta.</p>
         <div className="cols">
-          <Card title="Il modello" kind="i"><p>Claude, GPT, Gemini. È la forza: ragiona e decide. <em>Nella simulazione: Claude Opus 5.5.</em></p></Card>
+          <Card title="Il modello" kind="i"><p>Claude, GPT, Gemini. È la forza: ragiona e decide. <em>Nel corso: un Claude scelto dalla configurazione del laboratorio.</em></p></Card>
           <Card title="L'harness"><p>Il programma che sta attorno al modello e lo fa lavorare. <em>Nella simulazione: Claude Code. In aula anche OpenCode.</em></p></Card>
         </div>
         <Box type="info" title="Perché serve la parola">Quando si dice «l'agente», si parla della coppia. Per capire che cosa succede, e di chi è un errore, conviene tenerli separati.</Box>
       </div>
     ),
-    notes: "Si apre la parte sull'harness: il riquadro «Il programma intorno» l'ha già nominato, qui diventa il centro. La parola si spiega con l'immagine dei finimenti: la forza è del cavallo, la direzione la danno i finimenti. Si torna subito alla simulazione: il modello era Claude Opus 5.5, l'harness Claude Code. Quando si dice «l'agente» si intende la coppia. Schema e immagini (finimenti, stanza senza finestre, motore e macchina, quattro parole) vengono dal video di Luca Cazzaniga «Che cos'è un harness» (YouTube, 25/11/2026, youtube.com/watch?v=2BuZOTAZk_o): si dice a voce da dove vengono. I disegni delle slide seguenti sono del corso, non presi dal video. Il video si può consigliare a chi vuole rivederlo da sé."
+    notes: "Si apre la parte sull'harness: il riquadro «Il programma intorno» l'ha già nominato, qui diventa il centro. La parola si spiega con l'immagine dei finimenti: la forza è del cavallo, la direzione la danno i finimenti. Si torna subito alla simulazione: l'harness è Claude Code, il modello è quello scelto dalla configurazione del laboratorio. Quando si dice «l'agente» si intende la coppia. Schema e immagini (finimenti, stanza senza finestre, motore e macchina, quattro parole) vengono dal video di Luca Cazzaniga «Che cos'è un harness» (YouTube, 25/11/2026, youtube.com/watch?v=2BuZOTAZk_o): si dice a voce da dove vengono. I disegni delle slide seguenti sono del corso, non presi dal video. Il video si può consigliare a chi vuole rivederlo da sé."
   },
   {
     block: B + 'L\'harness · la stanza senza finestre',
@@ -852,21 +852,21 @@ const slides = [
         <Tag>La simulazione, vista da dietro</Tag>
         <h2>Un giro del ciclo: chi fa che cosa</h2>
         <SchemaCiclo />
-        <p className="muted">Nella simulazione il comando lanciato con PowerShell è stato fermato, perché non era tra quelli ammessi; lo stesso script lanciato con Bash è stato eseguito, e l'esito è tornato al modello.</p>
+        <p className="muted">Nella simulazione, in Manual, il comando che lancia lo script passa dalla casella «Tu»: l'harness ti chiede il sì, lo esegue e l'esito torna al modello.</p>
       </div>
     ),
-    notes: "Lo stesso ciclo della slide «Il ciclo dell'agente», visto dalla parte del programma. Fatti dalla prova del 25/11/2026 da cui è tratta la simulazione (Claude Code 2.1.332, Claude Opus 5.5, modifiche ai file accettate in automatico, un elenco di comandi ammessi): il comando con PowerShell è stato fermato perché non ammesso, poi lo script è partito con Bash. Il modello non esegue niente: scrive una richiesta strutturata (nome dello strumento e argomenti); l'harness guarda le regole e la esegue, la ferma o chiede a chi usa; l'esito, o il rifiuto, torna al modello come altro testo. In aula si parte in Manual: ciò che cambia qualcosa passa dalla casella «Tu». Che cosa mostra la richiesta in Manual è da verificare a schermo (argomento 2). Nelle slide della prova vera si vedono quattro comandi composti fermati allo stesso modo. Lo schema è disegnato per il corso; le frecce che scorrono si fermano se il sistema chiede animazioni ridotte."
+    notes: "Lo stesso ciclo della slide «Il ciclo dell'agente», visto dalla parte del programma, sulla mossa «Lo esegue» della simulazione. Il modello non esegue niente: scrive una richiesta strutturata (nome dello strumento e argomenti); l'harness guarda le regole e la esegue, la ferma o chiede a chi usa; l'esito, o il rifiuto, torna al modello come altro testo. In aula si parte in Manual: ciò che cambia qualcosa passa dalla casella «Tu» (argomento 2). Se un comando non è ammesso, l'harness lo ferma e il rifiuto torna al modello, che può cambiare strada. Lo schema è disegnato per il corso; le frecce che scorrono si fermano se il sistema chiede animazioni ridotte."
   },
   {
     block: B + 'L\'harness · domanda',
     content: () => (
       <div className="pad">
         <Tag>Quiz</Tag>
-        <h2>Chi ha fermato il comando?</h2>
-        <Quiz domanda="Nella simulazione, il comando lanciato con PowerShell è stato fermato prima di partire. Chi l'ha fermato?" opzioni={[
-          { t: 'Il modello, che ci ha ripensato', ok: false, perche: 'Il modello l\'aveva chiesto. Ha cambiato strada solo dopo aver letto il rifiuto.' },
-          { t: 'L\'harness, perché non era tra i comandi ammessi', ok: true, perche: 'Le regole sui permessi le applica il programma intorno al modello, prima di eseguire. La richiesta di permesso in Manual si vede a schermo nell\'argomento 2.' },
-          { t: 'Windows, perché il comando era sbagliato', ok: false, perche: 'Non è mai arrivato al sistema operativo: è stato fermato prima.' },
+        <h2>Chi ferma il comando?</h2>
+        <Quiz domanda="L'agente chiede di lanciare un comando che non è tra quelli ammessi, e il comando non parte. Chi lo ferma?" opzioni={[
+          { t: 'Il modello, che ci ha ripensato', ok: false, perche: 'Il modello l\'ha chiesto. Può cambiare strada solo dopo aver letto il rifiuto.' },
+          { t: 'L\'harness, perché non è tra i comandi ammessi', ok: true, perche: 'Le regole sui permessi le applica il programma intorno al modello, prima di eseguire. La richiesta di permesso in Manual si vede a schermo nell\'argomento 2.' },
+          { t: 'Windows, perché il comando era sbagliato', ok: false, perche: 'Non arriva al sistema operativo: viene fermato prima.' },
         ]} />
       </div>
     ),
@@ -1120,7 +1120,7 @@ const slides = [
         <p className="muted">Si confronta con la simulazione: che cosa ha guardato, quando ha chiesto il permesso, che errori ha letto, che cosa ha deciso da solo. Poi si prova un file con una data scritta male (slide seguente).</p>
       </div>
     ),
-notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modalità Manual. Prima si salva il file con l'elenco in una cartella vuota, poi si avvia l'agente da lì e si incolla la richiesta: è la stessa della prima prova, tranne l'ultima frase, che indica il file invece di incollare i dati. Mentre l'agente lavora si legge a voce la traccia: quali strumenti usa, quando si ferma a chiedere un sì, che cosa esegue, che cosa dichiara. Quando l'agente consegna si ferma e si prova un secondo file, con una data scritta male, che si copia nella cartella solo dopo la consegna: l'agente non l'ha visto. Si riporta l'esito nella stessa sessione, come nella slide seguente: se l'agente fa qualcosa di diverso, vale la prova di quel momento. Da verificare a schermo in Manual: quando chiede il permesso per salvare lo script. Piano B: la traccia registrata della prova del 26/11/2026."
+notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modalità Manual. Prima si salva il file con l'elenco in una cartella vuota, poi si avvia l'agente da lì e si incolla la richiesta: è la stessa della prima prova, tranne l'ultima frase, che indica il file invece di incollare i dati. Mentre l'agente lavora si legge a voce la traccia: quali strumenti usa, quando si ferma a chiedere un sì, che cosa esegue, che cosa dichiara. Quando l'agente consegna si ferma e si prova un secondo file, con una data scritta male, che si copia nella cartella solo dopo la consegna: l'agente non l'ha visto. Si riporta l'esito nella stessa sessione, come nella slide seguente: se l'agente fa qualcosa di diverso, vale la prova di quel momento. In Manual la documentazione dice che salvare lo script e lanciarlo chiedono il permesso: a schermo si guarda come lo chiede. Piano B: la traccia registrata della prova del 26/11/2026."
   },
   {
     block: B + 'Dal vivo · la data scritta male',
@@ -1164,10 +1164,10 @@ notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modali
             <li>Decidere i casi dubbi (qui, il PC03)</li>
           </ul></Card>
         </div>
-        <Box type="tip" title="Una conclusione prudente">Sulle stesse pratiche scolastiche, nel corso collegato, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026). Non c'è un modo giusto e uno sbagliato. Sul compito dei PC l'agente è stato provato il 25/11/2026; il confronto con il chatbot si fa a schermo.</Box>
+        <Box type="tip" title="Una conclusione prudente">Sulle stesse pratiche scolastiche, nel corso collegato, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026). Non c'è un modo giusto e uno sbagliato. Sul compito dei PC l'agente si prova dal vivo; il confronto con il chatbot si fa a schermo.</Box>
       </div>
     ),
-    notes: "Sintesi di una prova reale del corso collegato (23/11/2026, account della scuola): un chatbot con i due PDF allegati e un agente (OpenCode con Claude Sonnet) hanno trovato tutto giusto, in due modi diversi. Il chatbot è stato rapido e ha creato le bozze nelle app collegate; l'agente ha dato una tabella motivata, un elenco di ciò che non ha potuto verificare e ha chiesto prima di salvare file. Nessuno dei due ha inventato gli indirizzi. Non c'è un vincitore: la tendenza (chatbot per pochi file e azioni nelle proprie app, agente per molti file, lavori da ripetere e da ricontrollare) è da verificare a schermo sul compito dei PC. Sul compito dei PC l'agente è stato provato il 25/11/2026 con Claude Code (la stessa prova si rifà dal vivo): ha consegnato script, esito e la scelta sul PC03. In ogni caso restano alla persona i dati giusti, la lettura e le decisioni sui casi dubbi."
+    notes: "Sintesi di una prova reale del corso collegato (23/11/2026, account della scuola): un chatbot con i due PDF allegati e un agente (OpenCode con Claude Sonnet) hanno trovato tutto giusto, in due modi diversi. Il chatbot è stato rapido e ha creato le bozze nelle app collegate; l'agente ha dato una tabella motivata, un elenco di ciò che non ha potuto verificare e ha chiesto prima di salvare file. Nessuno dei due ha inventato gli indirizzi. Non c'è un vincitore: la tendenza (chatbot per pochi file e azioni nelle proprie app, agente per molti file, lavori da ripetere e da ricontrollare) è da verificare a schermo sul compito dei PC. Sul compito dei PC vale la prova dal vivo appena fatta: che cosa ha consegnato l'agente, e che cosa ha deciso sul PC03. In ogni caso restano alla persona i dati giusti, la lettura e le decisioni sui casi dubbi."
   },
   {
     block: B + 'Cosa vede l\'agente',
