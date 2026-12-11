@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000c0a'/%3E%3Cpath d='M6 7l5 5-5 5' fill='none' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 17h5' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>/* modalità revisione: solo in locale, vedi scripts/revisione.js */ (function () { if (location.protocol !== 'file:') return; var s = document.createElement('script'); s.src = '../scripts/revisione.js'; document.head.appendChild(s); })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argomento 1 · Dal chatbot all'agente · Coding agentico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<style>
+/* @tema-inizio (blocco comune a tutti gli argomenti: si modifica SOLO in modello/slide.html e si ricopia, vedi modello/LEGGIMI.md) */
+  /* Tema della locandina. Contrasti misurati (WCAG) su --bg / --panel / --panel-2:
+     text 17,6 / 15,2 / 13,6; muted 11,1 / 9,6 / 8,6; accent 13,3 / 11,4 / 10,3;
+     accent-2 14,4 / 12,4 / 11,2; danger 8,8 / 7,5 / 6,8; info >= 9;
+     border (bordi, minimo 3:1) 5,0 / 4,3 / 3,8. */
+  :root {
+    --bg: #000c0a;
+    --panel: #06201a;
+    --panel-2: #0a2a22;
+    --text: #e6f5ec;
+    --muted: #a9c9b8;
+    --accent: #74e9b4;
+    --accent-2: #ffd866;   /* avvisi */
+    --danger: #ff8a8a;
+    --info: #8cd0ff;
+    --border: #2f8f68;
+    --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --cond: 'Barlow Condensed', 'Arial Narrow', 'Barlow', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --fs-xs: clamp(16px, 0.2vw + 14px, 17px);
+    --fs-sm: clamp(17px, 0.6vw + 13px, 20px);
+    --fs-body: clamp(18px, 0.6vw + 13px, 22px);
+    --fs-lead: clamp(20px, 1vw + 14px, 26px);
+    --fs-h2: clamp(28px, 1.6vw + 14px, 38px);
+    --fs-h1: clamp(38px, 4.4vw + 16px, 72px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+  #root { min-height: 100vh; }
+  h1, h2, h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
+  h1 { font-size: var(--fs-h1); }
+  h2 { font-size: var(--fs-h2); margin-bottom: 10px; }
+  p, li { font-size: var(--fs-body); color: var(--muted); }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 26px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--text); font-weight: 600; }
+  code, pre { font-family: var(--mono); }
+  code { color: var(--accent); font-size: 0.88em; overflow-wrap: anywhere; }
+  .nw { white-space: nowrap; }
+  .pad { padding: 12px 26px; }
+  .center { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(62vh / var(--zoom, 1)); padding: 20px 30px; }
+  .center p { max-width: 62ch; }
+  .tag { display: inline-block; font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--border); border-radius: 20px; padding: 2px 14px; margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: var(--fs-sm); }
+  .legend { color: var(--muted); font-size: var(--fs-sm); }
+  /* griglie */
+  .grid { display: grid; gap: 14px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .cols { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .cols > * { min-width: 0; }
+  .twocol { column-count: 2; column-gap: 28px; }
+  .twocol li { break-inside: avoid; font-size: var(--fs-sm); }
+  /* card e statistiche */
+  .card { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 16px; }
+  .card.w { border-left-color: var(--accent-2); } .card.i { border-left-color: var(--text); } .card.d { border-left-color: var(--danger); }
+  .card h4 { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 4px; }
+  .card.w h4 { color: var(--accent-2); } .card.i h4 { color: var(--text); } .card.d h4 { color: var(--danger); }
+  .card p, .card li { font-size: var(--fs-sm); margin-bottom: 4px; }
+  .card ul, .card ol { padding-left: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; }
+  .stat b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-h2); color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: var(--fs-sm); color: var(--muted); line-height: 1.25; display: block; }
+  /* box: warn (predefinito), info, danger, tip. Il tipo si legge anche dal simbolo, non solo dal colore. */
+  .box { background: var(--panel-2); border: 1px solid var(--border); border-left: 5px solid var(--accent-2); border-radius: 0 8px 8px 0; padding: 8px 16px; margin: 12px 0 0; }
+  .box strong.t { font-family: var(--cond); color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--fs-sm); display: block; margin-bottom: 2px; }
+  .box strong.t::before { content: '\25B2\00a0'; }
+  .box.info { border-left-color: var(--info); } .box.info strong.t { color: var(--info); } .box.info strong.t::before { content: '\2139\00a0'; }
+  .box.danger { border-left-color: var(--danger); } .box.danger strong.t { color: var(--danger); } .box.danger strong.t::before { content: '\2715\00a0'; }
+  .box.tip { border-left-color: var(--accent); } .box.tip strong.t { color: var(--accent); } .box.tip strong.t::before { content: '\2605\00a0'; }
+  .box p { font-size: var(--fs-sm); margin-bottom: 0; }
+  .box p + p { margin-top: 6px; }
+  /* codice */
+  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: var(--fs-xs); color: var(--text); line-height: 1.5; margin: 10px 0; }
+  /* tabelle: a schede sotto i 900 px (componente DT) */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border); font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  th { font-family: var(--cond); color: var(--accent); background: var(--panel-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+  td:first-child { color: var(--text); font-weight: 600; }
+  /* elenchi speciali */
+  .steps { list-style: none; padding: 0; }
+  .steps li { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 6px 12px; margin-bottom: 8px; font-size: var(--fs-sm); color: var(--muted); }
+  .steps li.w { border-left-color: var(--accent-2); } .steps li.i { border-left-color: var(--text); }
+  .steps b { color: var(--text); }
+  .timeline { list-style: none; padding: 0; border-left: 2px solid var(--border); margin-left: 8px; }
+  .timeline li { position: relative; padding: 0 0 8px 22px; margin: 0; font-size: var(--fs-sm); line-height: 1.35; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline time { font-family: var(--mono); font-size: 0.85em; color: var(--accent); font-weight: 700; margin-right: 10px; }
+  .terms { display: grid; gap: 8px 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .terms div { border-left: 3px solid var(--border); padding-left: 12px; }
+  .terms dt { font-family: var(--cond); font-weight: 600; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .terms dd { font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  /* diagramma a riquadri HTML (componente Flow): 4 per riga, impilati su schermi stretti */
+  .rowlabel { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 6px 0; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 34px; }
+  .node { position: relative; background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 6px 12px; }
+  .node b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .node span { display: block; font-size: var(--fs-sm); color: var(--text); line-height: 1.25; }
+  .node.w { border-color: var(--accent-2); } .node.w b { color: var(--accent-2); }
+  .node.i { border-color: var(--text); } .node.i b { color: var(--text); }
+  .node:not(:nth-child(4n))::after { content: '\2192'; position: absolute; right: -28px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 26px; line-height: 1; }
+  .node:last-child::after { content: none !important; }
+  .join { text-align: center; color: var(--accent); font-size: var(--fs-sm); margin: 6px 0 0; }
+  .svgwrap svg { width: 100%; height: auto; display: block; }
+  .svt { font-family: var(--sans); }
+  .only-mob { display: none; }
+  /* attivita' al PC (ActivityBadge) */
+  .activity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-sm); color: var(--text); background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 8px 14px; margin-top: 10px; text-decoration: none; }
+  .activity:hover { background: var(--panel-2); }
+  .activity .k { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+  .activity .l { text-decoration: underline; text-underline-offset: 3px; }
+  /* quiz a scelta multipla */
+  .quiz .q { font-size: var(--fs-lead); color: var(--text); margin-bottom: 10px; }
+  .quiz .opts { display: grid; gap: 8px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: var(--fs-body); color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .lt { font-family: var(--cond); font-weight: 700; color: var(--accent); min-width: 1.2em; }
+  .opt.ok { border: 2px solid var(--accent); background: var(--panel-2); }
+  .opt.ko { border: 2px dashed var(--danger); }
+  .quiz .fb { min-height: 3.6em; margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
+  .quiz .fb strong { color: var(--accent); }
+  .quiz .fb.ko strong { color: var(--danger); }
+  /* effetto unico: cursore lampeggiante (solo slide titolo) */
+  .cursor { display: inline-block; width: 0.5em; height: 0.85em; background: var(--accent); vertical-align: -0.05em; margin-left: 6px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* link, focus, barre, note */
+  .text-link { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .text-link:hover { color: var(--text); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .bar { position: fixed; left: 0; right: 0; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px; z-index: 100; }
+  .top-bar { top: 0; height: 56px; border-bottom: 1px solid var(--border); }
+  .bottom-bar { bottom: 0; min-height: 60px; border-top: 1px solid var(--border); }
+  .blocklabel { color: var(--accent); font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .counter { color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+  .notes-panel { position: fixed; left: 0; right: 0; bottom: 60px; max-height: 42vh; overflow-y: auto; background: var(--bg); border-top: 2px solid var(--accent); padding: 14px 26px; z-index: 90; font-size: var(--fs-sm); color: var(--muted); }
+  .notes-panel strong { color: var(--accent); }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; color: var(--text); cursor: pointer; padding: 0; }
+  .icon-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .icon-btn:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+  .icon-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .group { display: flex; align-items: center; gap: 8px; }
+  @media (max-width: 900px) {
+    .pad { padding: 12px 14px; }
+    .bar { padding: 0 12px; }
+    .cols, .g2 { grid-template-columns: 1fr; } .g3 { grid-template-columns: 1fr 1fr; }
+    .twocol { column-count: 1; }
+    .only-desk { display: none; } .only-mob { display: block; }
+    .terms { grid-template-columns: 1fr; }
+    .blocklabel { font-size: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.1; }
+    /* tabelle a schede (classe dt, attributo data-l = etichetta di colonna) */
+    .dt thead { display: none; }
+    .dt, .dt tbody, .dt tr, .dt td { display: block; width: 100%; }
+    .dt tr { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--panel); margin-bottom: 10px; padding: 6px 10px; }
+    .dt td { border: 0; padding: 3px 0; }
+    .dt td:first-child { color: var(--accent); }
+    .dt td::before { content: attr(data-l); display: block; font-family: var(--cond); font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .dt td:first-child::before { display: none; }
+    pre { font-size: 14px; }
+  }
+  @media (max-width: 600px) {
+    .flow { grid-template-columns: 1fr; gap: 28px; }
+    .node:not(:nth-child(4n))::after { content: '\2193'; right: auto; left: 50%; top: auto; bottom: -27px; transform: translateX(-50%); }
+    .node:nth-child(4n)::after { content: none; }
+    .node:nth-child(4):not(:last-child)::after { content: none; }
+    .g3 { grid-template-columns: 1fr; }
+  }
+  /* CommandBox: riquadro con tasto Copia (contrasti: testo 15,2 su --panel; tasto --bg su --accent 13,3) */
+  .cmdbox { margin: 8px 0; }
+  .cmdbox-label { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 4px; }
+  .cmdbox-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .cmdbox-pre { flex: 1 1 260px; min-width: 0; margin: 0; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+  .cmdbox-pre.tall { max-height: calc(44vh / var(--zoom, 1)); overflow: auto; }
+  .cmdbox-pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-btn { flex: 0 0 auto; min-height: 44px; min-width: 96px; padding: 0 16px; background: var(--accent); color: var(--bg); border: 1px solid var(--accent); border-radius: 8px; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+  .copy-btn:hover { background: var(--text); border-color: var(--text); }
+  .copy-btn.ok { background: var(--text); border-color: var(--text); }
+  @media (max-width: 480px) { .copy-btn { width: 100%; } }
+  @media (max-width: 480px) { .top-bar .hide-s { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* @tema-fine */
+  /* Schemi SVG di questo argomento: due disegni, largo sopra i 900 px e stretto sotto */
+  .sch { margin: 10px 0 4px; }
+  .sch svg { display: block; width: 100%; height: auto; max-height: calc(40vh / var(--zoom, 1)); }
+  .sch .sch-tall { display: none; max-width: 420px; margin: 0 auto; max-height: none; }
+  @media (max-width: 900px) { .sch .sch-wide { display: none; } .sch .sch-tall { display: block; } }
+  .sch .bx { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
+  .sch .bx.i { stroke: var(--text); } .sch .bx.w { stroke: var(--accent-2); } .sch .bx.b { stroke: var(--info); }
+  .sch .roomf { fill: var(--panel-2); }
+  .sch .wall { fill: none; stroke: var(--border); stroke-width: 4; }
+  .sch text { font-family: var(--sans); fill: var(--text); }
+  .sch .h { font-family: var(--cond); font-weight: 700; font-size: 20px; letter-spacing: 0.05em; fill: var(--accent); }
+  .sch .h.i { fill: var(--text); } .sch .h.w { fill: var(--accent-2); } .sch .h.b { fill: var(--info); }
+  .sch .s { font-size: 16px; }
+  .sch .lab { font-size: 15px; fill: var(--muted); }
+  .sch .ar { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .sch .ar.i { stroke: var(--info); }
+  .sch .ar.dash { stroke-dasharray: 7 6; }
+  .sch .ar.flow { stroke-dasharray: 9 6; animation: sch-flow 1.4s linear infinite; }
+  @keyframes sch-flow { to { stroke-dashoffset: -30; } }
+  .sch marker path { fill: var(--accent); } .sch marker.i path { fill: var(--info); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+/* @componenti-inizio (blocco comune: si modifica solo in modello/slide.html) */
+
+const Tag = ({ children }) => <div className="tag">{children}</div>;
+
+/* type: 'warn' (predefinito), 'info', 'danger', 'tip' */
+const Box = ({ type = 'warn', title, children }) => (
+  <div className={'box ' + type}><strong className="t">{title}</strong><p>{children}</p></div>
+);
+
+const Stat = ({ big, label }) => <div className="stat"><b>{big}</b><span>{label}</span></div>;
+
+/* kind: '' (accento), 'w' (avviso), 'i' (neutra), 'd' (pericolo) */
+const Card = ({ title, kind = '', children }) => (
+  <div className={'card ' + kind}><h4>{title}</h4>{children}</div>
+);
+
+/* Tabella che sotto i 900 px diventa un elenco di schede (data-l = etichetta di colonna) */
+const DT = ({ cols, rows }) => (
+  <table className="dt">
+    <thead><tr>{cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} data-l={cols[j]}>{c}</td>)}</tr>)}</tbody>
+  </table>
+);
+
+/* Diagramma a riquadri HTML: nodes = [[titolo, sottotitolo, tipo], ...], tipo '' | 'w' | 'i'.
+   Fino a 4 riquadri per riga; su schermi stretti si impilano con una freccia in basso. */
+const Flow = ({ label, nodes }) => (
+  <div>
+    {label && <div className="rowlabel">{label}</div>}
+    <div className="flow">
+      {nodes.map(([t, s, k], i) => <div key={i} className={'node ' + (k || '')}><b>{t}</b><span>{s}</span></div>)}
+    </div>
+  </div>
+);
+
+/* Attivita' al PC: apre la scheda in materiali/<cartella>/<file> (cartella generata da scripts/genera-materiali.py). */
+const ActivityBadge = ({ dir, file, label }) => (
+  <a className="activity" href={'../materiali/' + dir + '/' + file} target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>
+    <span className="k">Attività al PC</span>
+    <span className="l">{label}</span>
+    <span aria-hidden="true">&#8599;</span>
+  </a>
+);
+
+/* Quiz a scelta multipla: opzioni = [{ t: testo, ok: true|false, perche: spiegazione se scelta }].
+   Le risposte attese delle esercitazioni restano riservate al docente: qui solo domande di comprensione. */
+function Quiz({ domanda, opzioni }) {
+  const [sel, setSel] = useState(null);
+  const done = sel !== null;
+  const ok = done && opzioni[sel].ok;
+  return (
+    <div className="quiz">
+      <p className="q">{domanda}</p>
+      <div className="opts" role="group" aria-label="Risposte possibili">
+        {opzioni.map((o, i) => (
+          <button key={i} className={'opt' + (done && o.ok ? ' ok' : '') + (sel === i && !o.ok ? ' ko' : '')} onClick={() => setSel(i)} aria-pressed={sel === i}>
+            <span className="lt">{'ABCD'[i]}</span><span>{o.t}</span>
+          </button>
+        ))}
+      </div>
+      <div className={'fb' + (done && !ok ? ' ko' : '')} aria-live="polite">
+        {done && <><strong>{ok ? 'Corretto. ' : 'Non proprio. '}</strong>{opzioni[sel].perche}</>}
+      </div>
+    </div>
+  );
+}
+
+/* Slide titolo. prima = "Prima di questo argomento conviene aver visto" */
+const Apertura = ({ n, titolo, sottotitolo, caso, prima }) => (
+  <div className="center">
+    <p className="muted" style={{ letterSpacing: 3, textTransform: 'uppercase' }}>Coding agentico · Argomento {n}</p>
+    <h1 style={{ margin: '12px 0 14px' }}><span aria-hidden="true">&gt; </span>{titolo}<span className="cursor" aria-hidden="true"></span></h1>
+    <p style={{ fontSize: 'var(--fs-lead)', color: 'var(--text)' }}>{sottotitolo}</p>
+    {caso && <p className="muted" style={{ marginTop: 14 }}>{caso}</p>}
+    {prima && <p className="muted">Prima di questo argomento conviene aver visto: {prima}</p>}
+  </div>
+);
+
+/* Ultima slide. punti = elenco da portare a casa, dopo = "Dopo questo argomento" */
+const Chiusura = ({ punti, dopo }) => (
+  <div className="pad">
+    <Tag>Chiusura</Tag>
+    <h2>Cosa portare a casa</h2>
+    <ul>{punti.map((p, i) => <li key={i}>{p}</li>)}</ul>
+    {dopo && <Box type="info" title="Dopo questo argomento">{dopo}</Box>}
+    <p className="muted" style={{ marginTop: 10 }}><a className="text-link" href="../index.html" onClick={e => e.stopPropagation()}>Torna all'indice del corso</a></p>
+  </div>
+);
+
+/* Riquadro di comando con tasto Copia. kind="text" per testi da incollare (font normale, vanno a capo). */
+function CommandBox({ cmd, label, tall, kind }) {
+  const [state, setState] = React.useState('idle');
+  const timer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const finish = s => { setState(s); clearTimeout(timer.current); timer.current = setTimeout(() => setState('idle'), s === 'ok' ? 1500 : 2500); };
+  const fallback = txt => {
+    let done = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      done = document.execCommand('copy');
+      ta.remove();
+    } catch (err) { done = false; }
+    finish(done ? 'ok' : 'fail');
+  };
+  const copy = e => {
+    e.stopPropagation();
+    const txt = cmd.trimEnd();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(() => finish('ok'), () => fallback(txt));
+    } else { fallback(txt); }
+  };
+  const caption = state === 'ok' ? 'Copiato' : (state === 'fail' ? 'Selezionate e copiate a mano' : 'Copia');
+  return (
+    <div className="cmdbox" data-cmdbox="1" onClick={e => e.stopPropagation()}>
+      {label && <div className="cmdbox-label">{label}</div>}
+      <div className="cmdbox-row">
+        <pre tabIndex={0} aria-label={label || 'Comando'} className={tall ? 'cmdbox-pre tall' : 'cmdbox-pre'} style={kind === 'text' ? { fontFamily: 'var(--sans)' } : undefined}>{cmd}</pre>
+        <button type="button" data-own-keys="1" onClick={copy} className={state === 'ok' ? 'copy-btn ok' : 'copy-btn'} aria-label={'Copia: ' + (label || cmd.slice(0, 40))}>{caption}</button>
+      </div>
+    </div>
+  );
+}
+
+/* @componenti-fine */
+
+/* ---------- schemi SVG di questo argomento (disegnati per il corso) ---------- */
+const SDefs = ({ m }) => (
+  <defs>
+    <marker id={m} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" /></marker>
+    <marker id={m + 'i'} className="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" /></marker>
+  </defs>
+);
+const SBox = ({ x, y, w, h, k = '', t, l = [] }) => (
+  <g>
+    <rect className={'bx ' + k} x={x} y={y} width={w} height={h} rx="8" />
+    {t && <text className={'h ' + k} x={x + w / 2} y={y + 27} textAnchor="middle">{t}</text>}
+    {l.map((r, i) => <text key={i} className="s" x={x + w / 2} y={y + (t ? 50 : 26) + i * 21} textAnchor="middle">{r}</text>)}
+  </g>
+);
+const SAr = ({ d, m, k = '', two, dash, flow }) => (
+  <path className={'ar ' + k + (dash ? ' dash' : '') + (flow ? ' flow' : '')} d={d}
+    markerEnd={'url(#' + m + k + ')'} markerStart={two ? 'url(#' + m + k + ')' : undefined} />
+);
+const STx = ({ x, y, c = 'lab', a = 'middle', children }) => <text className={c} x={x} y={y} textAnchor={a}>{children}</text>;
+const Schema = ({ id, label, wide, tall }) => (
+  <figure className="sch" role="img" aria-label={label}>
+    <svg className="sch-wide" viewBox={wide.vb} aria-hidden="true" focusable="false"><SDefs m={id + 'w'} />{wide.draw(id + 'w')}</svg>
+    <svg className="sch-tall" viewBox={tall.vb} aria-hidden="true" focusable="false"><SDefs m={id + 't'} />{tall.draw(id + 't')}</svg>
+  </figure>
+);
+
+const SchemaStanza = () => <Schema id="stanza"
+  label="Schema: il modello sta in una stanza senza finestre. Entra solo testo, da sotto la porta: la tua richiesta, i file che qualcuno gli passa, l'esito dei comandi. Esce solo testo: una risposta per te, oppure una richiesta di azione, come leggere elenco-pc.csv."
+  wide={{ vb: '0 0 960 300', draw: m => <>
+    <STx x={20} y={42} c="h" a="start">ENTRA</STx>
+    <STx x={20} y={68} c="s" a="start">la tua richiesta</STx>
+    <STx x={20} y={90} c="s" a="start">i file che qualcuno gli passa</STx>
+    <STx x={20} y={112} c="s" a="start">l'esito dei comandi lanciati</STx>
+    <STx x={20} y={190} c="h b" a="start">ESCE</STx>
+    <STx x={20} y={216} c="s" a="start">una risposta per te</STx>
+    <STx x={20} y={238} c="s" a="start">oppure una richiesta di azione:</STx>
+    <STx x={20} y={260} c="s" a="start">«leggi elenco-pc.csv»</STx>
+    <rect className="roomf" x={420} y={20} width={530} height={260} />
+    <path className="wall" d="M420,128 V20 H950 V280 H420 V172" />
+    <STx x={685} y={56}>nessuna finestra: vede solo ciò che passa sotto la porta</STx>
+    <SBox x={600} y={100} w={280} h={120} t="MODELLO" l={['ragiona e sa molte cose', 'non vede il tuo PC', 'non apre file, non lancia comandi']} />
+    <SAr m={m} d="M300,140 H598" />
+    <SAr m={m} k="i" d="M598,162 H300" />
+  </> }}
+  tall={{ vb: '0 0 380 520', draw: m => <>
+    <STx x={10} y={26} c="h" a="start">ENTRA</STx>
+    <STx x={10} y={50} c="s" a="start">la tua richiesta</STx>
+    <STx x={10} y={71} c="s" a="start">i file che qualcuno gli passa</STx>
+    <STx x={10} y={92} c="s" a="start">l'esito dei comandi lanciati</STx>
+    <STx x={10} y={130} c="h b" a="start">ESCE</STx>
+    <STx x={10} y={154} c="s" a="start">una risposta per te</STx>
+    <STx x={10} y={175} c="s" a="start">oppure una richiesta di azione:</STx>
+    <STx x={10} y={196} c="s" a="start">«leggi elenco-pc.csv»</STx>
+    <rect className="roomf" x={10} y={240} width={360} height={275} />
+    <path className="wall" d="M160,240 H10 V515 H370 V240 H220" />
+    <STx x={190} y={278}>nessuna finestra</STx>
+    <SBox x={45} y={330} w={290} h={120} t="MODELLO" l={['ragiona e sa molte cose', 'non vede il tuo PC', 'non apre file, non lancia comandi']} />
+    <SAr m={m} d="M178,206 V328" />
+    <SAr m={m} k="i" d="M204,328 V206" />
+  </> }} />;
+
+const SchemaCiclo = () => <Schema id="ciclo"
+  label="Schema di un giro del ciclo: il modello scrive una richiesta, per esempio lancia questo comando; l'harness guarda le regole; se il comando è ammesso lo esegue sul computer, se la regola dice di chiedere chiede a te; l'esito, o il rifiuto, torna al modello. Si ripete finché il modello non scrive che ha finito."
+  wide={{ vb: '0 0 960 330', draw: m => <>
+    <STx x={480} y={50}>un giro dopo l'altro, finché il modello non scrive «ho finito»</STx>
+    <SBox x={10} y={100} w={220} h={110} t="MODELLO" l={['scrive una richiesta:', '«lancia questo comando»']} />
+    <SBox x={370} y={100} w={220} h={110} t="HARNESS" l={['guarda le regole:', 'è ammesso?']} />
+    <SBox x={730} y={100} w={220} h={110} k="i" t="COMPUTER" l={['esegue il comando', 'sul PC']} />
+    <SBox x={370} y={255} w={220} h={70} k="w" t="TU" l={['rispondi sì o no']} />
+    <SAr m={m} flow d="M230,130 H368" /><STx x={299} y={120}>richiesta</STx>
+    <SAr m={m} flow d="M590,130 H728" /><STx x={659} y={120}>se ammessa</STx>
+    <SAr m={m} k="i" flow d="M730,180 H592" /><STx x={660} y={202}>esito</STx>
+    <SAr m={m} k="i" flow d="M370,180 H232" /><STx x={300} y={202}>esito o rifiuto</STx>
+    <SAr m={m} two dash d="M480,212 V253" /><STx x={492} y={240} a="start">se la regola dice «chiedi»</STx>
+  </> }}
+  tall={{ vb: '0 0 380 510', draw: m => <>
+    <SBox x={70} y={0} w={180} h={96} t="MODELLO" l={['scrive una richiesta', '«lancia il comando»']} />
+    <SBox x={70} y={170} w={180} h={96} t="HARNESS" l={['guarda le regole', 'è ammesso?']} />
+    <SBox x={70} y={340} w={180} h={96} k="i" t="COMPUTER" l={['esegue il comando', 'sul PC']} />
+    <SBox x={290} y={170} w={90} h={96} k="w" t="TU" l={['sì o no']} />
+    <SAr m={m} flow d="M110,96 V168" /><STx x={102} y={137} a="end">richiesta</STx>
+    <SAr m={m} flow d="M110,266 V338" /><STx x={102} y={307} a="end">se ammessa</STx>
+    <SAr m={m} k="i" flow d="M210,340 V268" /><STx x={218} y={307} a="start">esito</STx>
+    <SAr m={m} k="i" flow d="M210,170 V98" /><STx x={218} y={137} a="start">esito o rifiuto</STx>
+    <SAr m={m} two dash d="M250,218 H288" />
+    <STx x={190} y={475}>un giro dopo l'altro, finché il</STx>
+    <STx x={190} y={497}>modello non scrive «ho finito»</STx>
+  </> }} />;
+
+const SchemaPorte = () => <Schema id="porte"
+  label="Schema: tre porte, il terminale, l'app desktop e il cellulare o il browser, portano allo stesso Claude Code, con lo stesso harness e le stesse regole. Claude Code lavora sul tuo PC, dove restano file e comandi; solo le sessioni web di claude.ai/code girano nel cloud di Anthropic."
+  wide={{ vb: '0 0 960 340', draw: m => <>
+    <SBox x={10} y={10} w={240} h={96} k="b" t="TERMINALE" l={['claude, dalla cartella']} />
+    <SBox x={10} y={122} w={240} h={96} k="b" t="APP DESKTOP" l={['Claude, scheda Code']} />
+    <SBox x={10} y={234} w={240} h={100} k="b" t="CELLULARE O BROWSER" l={['app Claude, claude.ai/code', 'controllo remoto']} />
+    <SBox x={360} y={110} w={240} h={120} t="CLAUDE CODE" l={['lo stesso harness', 'le stesse regole']} />
+    <SBox x={710} y={40} w={240} h={110} k="w" t="IL TUO PC" l={['file e comandi', 'restano qui']} />
+    <SBox x={710} y={200} w={240} h={110} k="i" t="CLOUD DI ANTHROPIC" l={['solo per le sessioni web', 'su claude.ai/code']} />
+    <SAr m={m} k="i" d="M250,58 L358,140" />
+    <SAr m={m} k="i" d="M250,170 H358" />
+    <SAr m={m} k="i" d="M250,284 L358,200" />
+    <SAr m={m} d="M600,150 L708,100" />
+    <SAr m={m} dash d="M600,190 L708,250" />
+  </> }}
+  tall={{ vb: '0 0 380 595', draw: m => <>
+    <SBox x={10} y={0} w={360} h={80} k="b" t="TERMINALE" l={['claude, dalla cartella']} />
+    <SBox x={10} y={92} w={360} h={80} k="b" t="APP DESKTOP" l={['Claude, scheda Code']} />
+    <SBox x={10} y={184} w={360} h={100} k="b" t="CELLULARE O BROWSER" l={['app Claude, claude.ai/code', 'controllo remoto']} />
+    <SAr m={m} k="i" d="M190,286 V328" />
+    <SBox x={60} y={330} w={260} h={110} t="CLAUDE CODE" l={['lo stesso harness', 'le stesse regole']} />
+    <SAr m={m} d="M150,440 L95,478" />
+    <SAr m={m} dash d="M230,440 L285,478" />
+    <SBox x={0} y={480} w={180} h={110} k="w" t="IL TUO PC" l={['file e comandi', 'restano qui']} />
+    <SBox x={200} y={480} w={180} h={110} k="i" t="CLOUD ANTHROPIC" l={['solo sessioni web', 'su claude.ai/code']} />
+  </> }} />;
+
+const SchemaLab = () => <Schema id="lab"
+  label="Schema del laboratorio: la porta è il terminale, con claude o opencode; porta la richiesta all'assistente, Claude Code oppure OpenCode, con i suoi permessi; l'assistente scambia testo con il cervello, un modello Claude raggiunto attraverso il proxy del corso, e agisce sul computer, il PC del laboratorio, nella cartella del lavoro."
+  wide={{ vb: '0 0 960 300', draw: m => <>
+    <SBox x={10} y={95} w={200} h={110} k="b" t="PORTA" l={['il terminale:', 'claude, opencode']} />
+    <SAr m={m} k="i" d="M210,150 H286" /><STx x={248} y={138}>richiesta</STx>
+    <SBox x={290} y={80} w={280} h={140} t="ASSISTENTE (HARNESS)" l={['Claude Code', 'oppure OpenCode', 'con i suoi permessi']} />
+    <SBox x={690} y={10} w={260} h={110} k="i" t="CERVELLO (MODELLO)" l={['un modello Claude,', 'attraverso il proxy']} />
+    <SBox x={690} y={180} w={260} h={110} k="w" t="COMPUTER" l={['il PC del laboratorio,', 'la cartella del lavoro']} />
+    <SAr m={m} two d="M572,115 L688,72" /><STx x={606} y={74}>testo</STx>
+    <SAr m={m} two d="M572,185 L688,232" /><STx x={600} y={242}>azioni, esiti</STx>
+  </> }}
+  tall={{ vb: '0 0 380 430', draw: m => <>
+    <SBox x={150} y={0} w={230} h={96} k="i" t="CERVELLO (MODELLO)" l={['un modello Claude,', 'attraverso il proxy']} />
+    <SAr m={m} two d="M265,98 V138" /><STx x={275} y={123} a="start">testo</STx>
+    <SBox x={0} y={150} w={110} h={120} k="b" t="PORTA" l={['terminale', 'claude,', 'opencode']} />
+    <SAr m={m} k="i" d="M110,210 H148" />
+    <SBox x={150} y={140} w={230} h={140} t="ASSISTENTE (HARNESS)" l={['Claude Code', 'oppure OpenCode', 'con i suoi permessi']} />
+    <SAr m={m} two d="M265,282 V322" /><STx x={275} y={307} a="start">azioni, esiti</STx>
+    <SBox x={150} y={324} w={230} h={100} k="w" t="COMPUTER" l={['il PC del laboratorio,', 'la cartella del lavoro']} />
+  </> }} />;
+
+const SchemaPassaggio = () => <Schema id="passaggio"
+  label="Schema del passaggio: primo, provare un'idea in Google AI Studio, nel browser e nel cloud di Google, con un prototipo in Build mode; il codice esce in ZIP o su GitHub e arriva in una cartella sul PC; secondo, far crescere il progetto con un agente in locale che ci lavora: Antigravity per Google, in aula Claude Code o OpenCode."
+  wide={{ vb: '0 0 960 200', draw: m => <>
+    <STx x={130} y={34} c="h b">1 · PROVARE UN'IDEA</STx>
+    <STx x={830} y={34} c="h">2 · FAR CRESCERE IL PROGETTO</STx>
+    <SBox x={10} y={60} w={240} h={130} k="b" t="GOOGLE AI STUDIO" l={['nel browser,', 'nel cloud di Google', 'Build mode: un prototipo']} />
+    <SAr m={m} d="M250,125 H358" /><STx x={304} y={113}>ZIP o GitHub</STx>
+    <SBox x={360} y={60} w={240} h={130} k="w" t="UNA CARTELLA SUL PC" l={['il codice esce', 'dal cloud']} />
+    <SAr m={m} two d="M600,125 H708" /><STx x={654} y={113}>ci lavora</STx>
+    <SBox x={710} y={60} w={240} h={130} t="UN AGENTE IN LOCALE" l={['Antigravity, per Google', 'in aula: Claude Code', 'o OpenCode']} />
+  </> }}
+  tall={{ vb: '0 0 380 500', draw: m => <>
+    <STx x={190} y={22} c="h b">1 · PROVARE UN'IDEA</STx>
+    <SBox x={40} y={34} w={300} h={110} k="b" t="GOOGLE AI STUDIO" l={['nel browser,', 'nel cloud di Google', 'Build mode: un prototipo']} />
+    <SAr m={m} d="M190,144 V198" /><STx x={200} y={177} a="start">ZIP o GitHub</STx>
+    <SBox x={40} y={200} w={300} h={90} k="w" t="UNA CARTELLA SUL PC" l={['il codice esce', 'dal cloud']} />
+    <SAr m={m} two d="M190,292 V344" /><STx x={200} y={323} a="start">ci lavora</STx>
+    <SBox x={40} y={346} w={300} h={110} t="UN AGENTE IN LOCALE" l={['Antigravity, per Google', 'in aula: Claude Code', 'o OpenCode']} />
+    <STx x={190} y={486} c="h">2 · FAR CRESCERE IL PROGETTO</STx>
+  </> }} />;
+
+/* ---------- le slide di questo argomento ---------- */
+/* Intestazione di ogni slide: "Argomento N — nome · sezione" (compare in alto e nel titolo della scheda). */
+const B = 'Argomento 1 — Dal chatbot all\'agente · ';
+
+/* Riga di fonte con data: ogni affermazione su Claude Code porta la data di consultazione. */
+const Fonte = ({ href, children }) => (
+  <p className="legend" style={{ marginTop: 8 }}>Fonte: <a className="text-link" href={href} target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>{children}</a>, documentazione di Claude Code, consultata a novembre 2026.</p>
+);
+
+/* Fonti di Google AI Studio: pagine della documentazione lette il 17/11/2026. */
+const FonteGoogle = () => (
+  <p className="legend" style={{ marginTop: 8 }}>Fonti: documentazione di Google AI Studio, letta il 17/11/2026:{' '}
+    <a className="text-link" href="https://aistudio.google.com/docs/aistudio-build-mode" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Build mode</a>,{' '}
+    <a className="text-link" href="https://aistudio.google.com/docs/aistudio-deploying" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Publish</a>,{' '}
+    <a className="text-link" href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>termini</a>.</p>
+);
+
+/* La richiesta tecnica che tutti fanno a un chatbot: dati inventati, indirizzi nell'intervallo riservato alla documentazione. */
+const RICHIESTA_PC = String.raw`Scrivi uno script che controlla l'elenco dei PC di un laboratorio. Per ogni PC ho nome, indirizzo IP, sistema operativo e data dell'ultimo aggiornamento. Segnalami i PC non aggiornati da più di 90 giorni e quelli con lo stesso indirizzo IP, prendendo come data di riferimento il 2026-12-01. I dati sono questi:
+
+nome,ip,sistema,ultimo_aggiornamento
+LAB1-PC01,192.0.2.11,Windows 11,2026-11-20
+LAB1-PC02,192.0.2.12,Windows 11,2026-08-28
+LAB1-PC03,192.0.2.13,Windows 10,2026-09-02
+LAB1-PC04,192.0.2.14,Windows 11,2026-11-25
+LAB1-PC05,192.0.2.12,Windows 11,2026-11-18
+LAB1-PC06,192.0.2.16,Ubuntu 24.04,2026-10-30
+LAB1-PC07,192.0.2.17,Windows 11,2026-12-01
+LAB1-PC08,192.0.2.18,Windows 10,2026-06-14`;
+
+/* Passo 1 della demo: il gioco, senza piano. */
+const RICHIESTA_GIOCO = String.raw`Crea un gioco in una sola pagina, in stile arcade. Un labirinto visto dall'alto, un personaggio che si muove con le frecce e raccoglie dei punti sparsi nei corridoi, e due inseguitori che lo rincorrono. Se un inseguitore lo tocca, perde una vita (ne ha tre). Quando ha raccolto tutti i punti, si passa al livello successivo, con inseguitori un po' più veloci. Mostra punteggio e vite. Usa solo forme semplici disegnate con il codice: niente immagini esterne, e nessun nome, personaggio o musica di giochi già esistenti.`;
+
+/* Passo 2 della demo: la dashboard dei laboratori, con la regola del piano. I dati sono quelli della palestra (dati/dati.json). */
+const RICHIESTA_DASHBOARD = String.raw`Voglio una dashboard dei laboratori di una scuola, in una sola pagina. Serve ai docenti per vedere a colpo d'occhio chi usa quale laboratorio e quando. I dati sono inventati e sono questi:
+
+Orario: dal lunedì al venerdì, dalle 08:00 alle 18:00. Giorni di chiusura: 2026-12-08, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-31.
+
+Laboratori: LAB-INF1 "Laboratorio Informatica 1", 24 posti; LAB-INF2 "Laboratorio Informatica 2", 20 posti; LAB-RETI "Laboratorio Reti", 18 posti; LAB-ELET "Laboratorio Elettronica", 16 posti.
+
+Docenti: d01 Giulia Prova (giulia.prova@demo.invalid); d02 Mario Esempio (mario.esempio@demo.invalid); d03 Elena Finta (elena.finta@demo.invalid); d04 Paolo Demo (paolo.demo@demo.invalid).
+
+Classi: 2B-SIS "2B Sistemi", 19 studenti; 3A-INF "3A Informatica", 22; 3B-ELE "3B Elettronica", 15; 3C-INF "3C Informatica", 24; 4A-INF "4A Informatica", 25.
+
+Prenotazioni:
+P-0001 LAB-INF1, d01, 3A-INF, 2026-10-12, 08:00-10:00, attiva
+P-0002 LAB-INF2, d02, 3C-INF, 2026-10-14, 10:00-12:00, attiva
+P-0003 LAB-INF1, d01, 3A-INF, 2026-11-12, 09:00-11:00, attiva
+P-0004 LAB-INF1, d03, 2B-SIS, 2026-11-12, 11:00-13:00, attiva
+P-0005 LAB-RETI, d02, 3C-INF, 2026-11-16, 14:00-16:00, attiva
+P-0006 LAB-ELET, d04, 3B-ELE, 2026-11-17, 08:00-10:00, annullata
+P-0007 LAB-INF2, d03, 2B-SIS, 2026-11-18, 10:00-12:00, attiva
+P-0008 LAB-INF1, d02, 3C-INF, 2026-12-03, 14:00-17:00, attiva
+
+La dashboard deve mostrare la settimana di ogni laboratorio, partendo da quella del 16 novembre 2026 con le frecce per le settimane vicine, e mettere in evidenza i problemi: classi che non entrano in un laboratorio, prenotazioni che si sovrappongono, prenotazioni in giorni di chiusura.
+
+Non costruire ancora niente. Prima scrivimi un piano: quali viste farai, quali regole userai per dire che due prenotazioni si sovrappongono e che una classe non entra, come tratterai le prenotazioni annullate, che cosa NON farai (per esempio niente accesso, niente servizi esterni, niente intelligenza artificiale dentro l'app, nessun dato reale), e quali domande hai per me. Poi aspetta la mia risposta.`;
+
+const CORREZIONE_PIANO = String.raw`Tre correzioni. Due prenotazioni che si toccano, una che finisce alle 11:00 e una che comincia alle 11:00, non si sovrappongono. Le prenotazioni annullate si vedono barrate ma non contano per le sovrapposizioni. Una classe di 24 studenti entra in un laboratorio da 24 posti. La dashboard è solo da leggere: niente pulsanti per prenotare o annullare.`;
+
+const VIA_DASHBOARD = String.raw`Va bene, con queste correzioni. Costruisci la dashboard e, finito, dimmi in poche righe che cosa hai fatto e che cosa non hai potuto verificare.`;
+
+/* Collegamento alla simulazione (pagina propria dell'argomento, nella stessa cartella). */
+const SimLink = () => (
+  <a className="activity" href="simulazione-agente.html" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>
+    <span className="k">Simulazione</span>
+    <span className="l">Simulazione sulla palestra: indovina la mossa dell'agente</span>
+    <span aria-hidden="true">&#8599;</span>
+  </a>
+);
+
+/* La stessa richiesta per l'agente: identica alla prima prova, cambia solo dove stanno i dati (un file nella cartella). */
+const RICHIESTA_AGENTE = RICHIESTA_PC.split(' I dati sono questi:')[0] + ' I dati sono nel file elenco-pc.csv di questa cartella.';
+const ELENCO_CSV = RICHIESTA_PC.split('\n\n')[1];
+
+/* Domanda al chatbot con Drive (slide «La scala · file su Drive»). */
+const DOMANDA_DRIVE = String.raw`Hai salvato su Drive lo script e l'elenco dei PC. Ora lancia lo script sul mio PC e dimmi che cosa è uscito.`;
+
+/* Esito da riportare all'agente: testo della prova del 26/11/2026 (Claude Code 2.1.332, Opus 5.5), dati inventati. */
+const RICHIESTA_ESITO = String.raw`Ho provato lo script su elenco-pc-date-sbagliate.csv, dove una data è scritta come 28/08/2026 invece di 2026-08-28. Questo è l'esito:
+
+Data di riferimento: 2026-12-01 - soglia: più di 90 giorni
+PC letti: 5
+
+PC non aggiornati da più di 90 giorni: 0
+
+Indirizzi IP duplicati: 0
+
+Avvisi sui dati: 1
+  - riga 3 (LAB2-PC02): data non valida '28/08/2026'
+
+A me non torna. Sistemalo e riprova.`;
+
+/* Simulazione guidata: l'agente sul compito dei PC. Esperimento a tavolino, costruito per il corso: un giro possibile in modalità Manual, non la traccia di una prova. */
+const SIM_COMPITO = 'Controlla elenco-pc.csv: segnala i PC non aggiornati da più di 90 giorni (riferimento 2026-12-01) e quelli con lo stesso indirizzo IP.';
+const SIM_PASSI = [
+  { azione: 'Parte dal compito', dettaglio: 'L\'agente è avviato in Manual da una cartella che contiene solo elenco-pc.csv. Riceve la richiesta.' },
+  { azione: 'Guarda la cartella', dettaglio: 'Elenca i file e trova elenco-pc.csv. È una lettura: non serve il tuo permesso.',
+    opzioni: ['Scrive subito lo script, senza guardare cosa c\'è nella cartella', 'Elenca i file della cartella e trova elenco-pc.csv', 'Ti chiede di incollare i dati nella chat'], giusta: 1 },
+  { azione: 'Legge l\'elenco', dettaglio: 'Apre elenco-pc.csv: intestazione e otto righe, date nel formato AAAA-MM-GG. Gli serve per scrivere uno script adatto a questi dati.',
+    opzioni: ['Apre il file e guarda colonne e formato delle date', 'Immagina le colonne dal testo della richiesta', 'Copia tutto il file nella risposta e lo rilegge'], giusta: 0 },
+  { azione: 'Scrive lo script', dettaglio: 'Propone di creare controlla_pc.py nella cartella. In Manual creare un file chiede il tuo sì: lo leggi e approvi.',
+    opzioni: ['Propone di salvare lo script come file nella cartella e aspetta il tuo sì', 'Scrive lo script solo nella chat, senza salvarlo', 'Modifica elenco-pc.csv per adattarlo allo script'], giusta: 0 },
+  { azione: 'Lo esegue', dettaglio: 'Chiede il permesso di lanciare python controlla_pc.py. Leggi il comando, approvi, e lo script parte.',
+    opzioni: ['Ti dice come eseguirlo e aspetta che lo faccia tu', 'Dà per buono lo script senza provarlo', 'Ti chiede il permesso di lanciarlo, poi lo esegue'], giusta: 2 },
+  { azione: 'Legge l\'esito', dettaglio: 'I numeri tornano: PC08 a 170 giorni e PC02 a 95, indirizzo 192.0.2.12 usato da PC02 e PC05. Ma nel terminale le lettere accentate escono storte: un difetto da correggere.',
+    opzioni: ['Dichiara che è fatto senza leggere l\'output', 'Legge l\'output e lo confronta con ciò che era stato chiesto', 'Cancella lo script e ricomincia da capo'], giusta: 1 },
+  { azione: 'Corregge e rilancia', dettaglio: 'Modifica lo script per sistemare gli accenti (chiede il sì per la modifica e per il nuovo lancio) e lo riesegue: ora l\'esito si legge bene.',
+    opzioni: ['Lascia stare: i numeri sono giusti', 'Modifica lo script e lo rilancia per controllare', 'Modifica elenco-pc.csv per togliere gli accenti'], giusta: 1 },
+  { azione: 'Consegna', dettaglio: 'Presenta esito e uso dello script, e una scelta: PC03 è a 90 giorni esatti, «più di 90» in senso stretto, quindi non è segnalato. Non tocca i PC.',
+    opzioni: ['Segnala il PC03 senza dire che è un caso al limite', 'Corregge da sé l\'indirizzo duplicato nell\'elenco', 'Consegna esito e script, e dichiara la scelta sul PC03'], giusta: 2 },
+];
+
+function SimulazioneAgente() {
+  const [passo, setPasso] = useState(0);
+  const [provando, setProvando] = useState(false);
+  const [scelta, setScelta] = useState(null);
+  const [giuste, setGiuste] = useState(0);
+  const [tentate, setTentate] = useState(0);
+  const fine = passo >= SIM_PASSI.length - 1;
+  const prossimo = fine ? null : SIM_PASSI[passo + 1];
+  const scegli = i => { if (scelta !== null) return; setScelta(i); setTentate(t => t + 1); if (i === prossimo.giusta) setGiuste(g => g + 1); };
+  const avanti = () => { setPasso(p => p + 1); setProvando(false); setScelta(null); };
+  const ricomincia = () => { setPasso(0); setProvando(false); setScelta(null); setGiuste(0); setTentate(0); };
+  const ricom = <button type="button" className="icon-btn" style={{ width: 'auto', padding: '0 14px', fontFamily: 'var(--sans)', fontSize: 'var(--fs-xs)' }} onClick={ricomincia}>Ricomincia</button>;
+  return (
+    <div>
+      <p><strong>Chatbot, il giro già fatto:</strong> tu incolli la richiesta con i dati, lui scrive lo script, tu lo salvi, lo lanci e riporti nella chat l'eventuale errore. Se il chatbot esegue anche il codice che scrive: da verificare a schermo.</p>
+      <div className="card" style={{ marginTop: 8 }}>
+        <h4>Agente · previsioni giuste {giuste}/{tentate}</h4>
+        <p><strong>Compito:</strong> {SIM_COMPITO}</p>
+        <ol className="steps" aria-live="polite">
+          <li className="i"><b>Mossa {passo + 1} di {SIM_PASSI.length} · {SIM_PASSI[passo].azione}.</b> {SIM_PASSI[passo].dettaglio}</li>
+        </ol>
+        {!fine && provando && (
+          <div className="opts" role="group" aria-label="Cosa fa adesso l'agente? Mosse possibili" style={{ display: 'grid', gap: 8 }}>
+            {prossimo.opzioni.map((o, i) => (
+              <button key={i} type="button" className={'opt' + (scelta !== null && i === prossimo.giusta ? ' ok' : '') + (scelta === i && i !== prossimo.giusta ? ' ko' : '')} onClick={() => scegli(i)} aria-pressed={scelta === i}>
+                <span className="lt">{'ABC'[i]}</span><span>{o}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {fine && <p><strong>Consegnato.</strong> Restano a te due decisioni: PC03 va segnalato? I due PC con lo stesso indirizzo sono un errore dell'elenco?</p>}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginTop: 8 }}>
+          {!fine && !provando && <button type="button" className="copy-btn" onClick={() => setProvando(true)}>Indovina la prossima mossa</button>}
+          {!fine && provando && scelta !== null && <button type="button" className="copy-btn" onClick={avanti}>Avanti</button>}
+          {ricom}
+          <span className="legend">Esperimento a tavolino: un giro possibile, costruito per il corso. Dal vivo l'agente può fare mosse diverse.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const slides = [
+  {
+    block: B + 'Apertura',
+    content: () => (
+      <Apertura n="1" titolo="Dal chatbot all'agente"
+        sottotitolo="Dalla stessa richiesta fatta a un chatbot a un agente che lavora nella tua cartella: chi agisce, dove, e chi controlla."
+        caso="Si comincia provando, prima di qualunque spiegazione." />
+    ),
+    notes: "Si parte da una prova, non da una definizione. Prima tutti fanno la stessa richiesta tecnica a un chatbot e confrontano le risposte; poi la stessa situazione vista con un agente (due colonne, ciclo, simulazione «indovina la mossa»); poi la parte sull'harness, il programma intorno al modello, con le porte per entrarci (terminale, app desktop, cellulare); poi un costruttore di app agentico, Google AI Studio, con due prove (un gioco senza piano, una dashboard con piano) e il passaggio dal browser al PC; poi la prova dal vivo con un agente in locale, nella porta del laboratorio; poi la scala che va dal chatbot all'agente, con qualche esempio dal lavoro di Thomas; infine la prima esercitazione con l'agente installato. Ogni affermazione sulle funzioni degli strumenti riporta la data (novembre 2026) e, dove c'è, il link alla documentazione ufficiale: nomi e comandi cambiano in fretta. Il modello dietro l'agente in aula è un Claude, scelto dalla configurazione del proxy del laboratorio: il metodo vale con qualunque modello."
+  },
+  {
+    block: B + 'Prima provate',
+    content: () => (
+      <div className="pad">
+        <Tag>Prima provate</Tag>
+        <h2>La stessa richiesta, a tutti</h2>
+        <p>Aprite un chatbot a scelta, in una chat nuova, e incollate <strong>tutti la stessa richiesta</strong>, parola per parola. Non correggete niente. Per ora non eseguite lo script.</p>
+        <CommandBox kind="text" tall cmd={RICHIESTA_PC} label="Richiesta da incollare (dati inventati: i PC e gli indirizzi non esistono)" />
+      </div>
+    ),
+    notes: "Chi parla fa incollare questa richiesta a tutti, nello stesso momento, in una chat nuova di un chatbot a scelta. Nessuno corregge e nessuno esegue lo script: lo scopo è avere risposte diverse da confrontare. I dati sono inventati e gli indirizzi sono nell'intervallo riservato alla documentazione. Due casi sono scelti apposta: il PC03 è fermo a esattamente 90 giorni dalla data di riferimento (più di 90 vuol dire che non va segnalato, ma non tutti lo leggono così) e due PC hanno lo stesso indirizzo. Nei servizi gratuiti i contenuti possono essere letti da revisori: per questo i dati sono inventati. Quale chatbot usare dipende da ciò che è disponibile sui PC del laboratorio: da verificare a schermo."
+  },
+  {
+    block: B + 'Prima provate',
+    content: () => (
+      <div className="pad">
+        <Tag>Prima provate</Tag>
+        <h2>Mettete le risposte una accanto all'altra</h2>
+        <div className="grid">
+          <Card title="Il linguaggio"><p>Python, JavaScript, PowerShell? Chi ha scelto, e perché?</p></Card>
+          <Card title="Dove stanno i dati" kind="i"><p>Dentro il codice, in un file CSV da leggere, o chiesti all'utente?</p></Card>
+          <Card title="Il caso al limite" kind="w"><p>Il PC03 è fermo a 90 giorni esatti. Viene segnalato o no? Lo dice?</p></Card>
+          <Card title="Cosa dichiara"><p>Dice di aver eseguito lo script? Mostra un risultato? Chiede qualcosa o assume?</p></Card>
+        </div>
+        <p style={{ marginTop: 10 }}>Poi eseguite lo script, se il linguaggio è installato: l'elenco dei PC segnalati è lo stesso per tutti?</p>
+      </div>
+    ),
+    notes: "Chi parla fa leggere a voce alta due o tre risposte e mette in fila le differenze: linguaggio, dove stanno i dati, come è trattato il PC03, che cosa dice di aver fatto. Non si dà ancora la spiegazione. Alla domanda finale ci si aspetta risposte diverse anche sull'elenco: due PC sono sicuramente da segnalare per l'aggiornamento (PC02 e PC08) e due per l'indirizzo (PC02 e PC05); il PC03 dipende da come si legge «più di 90». Da verificare a schermo, con il chatbot che si userà in aula, se esegue il codice che scrive: molti non lo fanno, alcuni sì."
+  },
+  {
+    block: B + 'Prima provate',
+    content: () => (
+      <div className="pad">
+        <Tag>Prima provate</Tag>
+        <h2>Perché le risposte sono diverse</h2>
+        <div className="cols">
+          <Card title="Il modello scrive testo">
+            <p>A ogni passo sceglie la continuazione più plausibile tra quelle possibili. La richiesta lasciava aperte molte scelte (linguaggio, formato, limite dei 90 giorni), e ogni risposta ne fa di diverse.</p>
+          </Card>
+          <Card title="La scrivania" kind="i">
+            <p>Il modello vede solo ciò che sta sulla scrivania: la tua richiesta, gli allegati, la conversazione. Non vede il tuo PC, i tuoi file, né l'esito di uno script che nessuno ha eseguito.</p>
+          </Card>
+        </div>
+        <Box type="info" title="Da portarsi dietro">Quello che sta sulla scrivania si chiama contesto. Tutto ciò che segue riguarda chi decide che cosa metterci, e chi controlla ciò che ne esce.</Box>
+      </div>
+    ),
+    notes: "Spiegazione breve, con le parole del corso collegato: il modello prevede il testo successivo, per questo risposte diverse alla stessa richiesta; la scrivania è il contesto. Non entrare nei dettagli dei token e della finestra di contesto: se ne parla nell'argomento 13. Un chatbot con strumenti di esecuzione può fare di più di quanto scritto qui: è proprio il tema della scala che arriva dopo."
+  },
+  {
+    block: B + 'E un agente?',
+    content: () => (
+      <div className="pad">
+        <Tag>E un agente, nella stessa situazione?</Tag>
+        <h2>La stessa richiesta, in due modi</h2>
+        <p>Torniamo allo script per i PC del laboratorio. Cambia una cosa sola: l'elenco non è incollato nella richiesta, sta in un file, <code>elenco-pc.csv</code>, nella cartella di lavoro.</p>
+        <div className="cols">
+          <Card title="Chatbot: lavora con te" kind="i">
+            <ul>
+              <li>I dati li porti tu: incolli o allegi</li>
+              <li>Scrive lo script e spiega come usarlo</li>
+              <li>Lo salvi e lo lanci tu; se c'è un errore lo riporti nella chat</li>
+              <li>Consegna testo da leggere e da provare</li>
+            </ul>
+          </Card>
+          <Card title="Agente: lavora da sé, nella cartella">
+            <ul>
+              <li>La cartella la guarda lui: trova e apre <code>elenco-pc.csv</code></li>
+              <li>Scrive lo script e lo salva; per i comandi serve un permesso</li>
+              <li>Lo esegue e legge l'esito: se qualcosa non torna, riparte da lì</li>
+              <li>Consegna script, esito e le scelte che ha fatto</li>
+            </ul>
+          </Card>
+        </div>
+        <Box type="info" title="Chi decide">In tutti e due i casi l'ultima parola è tua. Cambia dove sta il lavoro, non chi risponde del risultato. Le colonne descrivono due modi di lavorare. L'agente lo si prova dal vivo nelle slide seguenti; il chatbot, a schermo.</Box>
+      </div>
+    ),
+    notes: "Si riprende la richiesta della prima prova, quella dello script per i PC. Cambia solo dove stanno i dati: un file nella cartella, non incollati. A sinistra ciò che si è appena visto con il chatbot: i dati li porta chi usa, lo script lo esegue e lo corregge lui, se c'è un errore lo riporta nella chat. A destra il modo di lavorare di un agente, che la simulazione seguente mostra mossa per mossa: guarda la cartella, legge il file, scrive e salva lo script, lo esegue, legge l'esito, consegna con le sue scelte. Non è una gara: nel corso collegato, su pratiche scolastiche, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026), e la tesi «il chatbot sbaglia, l'agente si corregge» è stata smentita. Qui non si afferma che un modo sia migliore. L'agente si prova dal vivo sul compito dei PC (slide «Ora la richiesta dei PC, a un agente vero»); il comportamento del chatbot scelto in aula sullo stesso compito è da verificare a schermo."
+  },
+  {
+    block: B + 'Il ciclo',
+    content: () => (
+      <div className="pad">
+        <Tag>Il ciclo</Tag>
+        <h2>Il ciclo dell'agente</h2>
+        <div role="group" aria-label="Il ciclo: osserva, pianifica, agisce, verifica, poi si ripete">
+          <Flow nodes={[
+            ['1 Osserva', 'legge file, cerca, guarda l\'output dei comandi'],
+            ['2 Pianifica', 'decide la mossa successiva'],
+            ['3 Agisce', 'modifica un file o esegue un comando', 'w'],
+            ['4 Verifica', 'lancia i test, legge gli errori', 'i'],
+          ]} />
+          <p className="join" aria-hidden="true">&#8634; se qualcosa non torna, si riparte dal punto 1</p>
+        </div>
+        <Box type="tip" title="L'ultimo passaggio non è suo">Quando il ciclo si chiude l'agente consegna. Poi decide una persona: anche quando si è controllato da solo.</Box>
+        <p className="muted">La documentazione ufficiale lo racconta in tre fasi (raccogliere contesto, agire, verificare); qui separiamo il piano per vederlo meglio. Puoi interromperlo in ogni punto con <code>Esc</code>.</p>
+        <Fonte href="https://code.claude.com/docs/en/how-claude-code-works">code.claude.com/docs/en/how-claude-code-works</Fonte>
+      </div>
+    ),
+    notes: "Anteprima della simulazione che segue: le stesse mosse si vedranno una alla volta, con la possibilità di indovinarle. Il ciclo è il cuore dell'argomento. Esempio dalla documentazione: «correggi i test che falliscono» diventa eseguire i test, leggere l'errore, cercare i file, leggerli, modificare, rieseguire. Ogni passo informa il successivo: è ciò che distingue un agente da uno script, perché la mossa dopo dipende da ciò che è appena successo. La persona è nel ciclo: può fermare con Esc e correggere la rotta. Insistere già qui sull'ultima riga: la decisione finale resta a una persona."
+  },
+  {
+    block: B + 'Simulazione',
+    content: () => (
+      <div className="pad">
+        <Tag>Simulazione</Tag>
+        <h2>Indovina la mossa dell'agente</h2>
+        <SimulazioneAgente />
+      </div>
+    ),
+    notes: "Si gioca in plenaria: la sala sceglie a voce («chi A, chi B, chi C?»), poi si rivela. Si dice ad alta voce quante previsioni ha azzeccato la sala. È un esperimento a tavolino, costruito per il corso: un giro possibile in modalità Manual, non la traccia di una prova. Lo si dice alla sala. Le mosse seguono il ciclo della slide precedente: guarda la cartella, legge il file, scrive lo script (con il tuo sì), lo esegue (con il tuo sì), legge l'esito e ci trova un difetto, corregge e rilancia, consegna con la scelta sul PC03. Le cifre vengono dai dati inventati: PC02 a 95 giorni, PC03 a 90 esatti, PC08 a 170, indirizzo 192.0.2.12 doppio. Che in Manual creare un file e lanciare un comando chiedano il permesso è scritto nella documentazione (code.claude.com/docs/en/permission-modes). Gli accenti storti sono un difetto plausibile nel terminale di Windows, scelto per mostrare il giro «correggi e rilancia»: dal vivo può uscire un altro difetto o nessuno. La prova dal vivo viene dopo: vale ciò che si vede lì."
+  },
+  {
+    block: B + 'E un agente? · file su Drive',
+    content: () => (
+      <div className="pad">
+        <Tag>E un agente, nella stessa situazione?</Tag>
+        <h2>«Ma Gemini mi crea i file su Drive»</h2>
+        <p>Un chatbot con le app collegate può salvare un file su Drive e, se il PC sincronizza Drive, il file arriva lì (in che formato: da verificare a schermo). Per distinguere chatbot e agente conta chi chiude il ciclo: chi esegue, legge l'esito e decide la mossa dopo.</p>
+        <div className="cols">
+          <Card title="Chatbot con Drive" kind="i"><ul>
+            <li>Scrive il file e lo consegna</li>
+            <li>Non vede che cosa succede quando lo usi sul tuo PC</li>
+            <li>Se qualcosa non va, l'errore glielo porti tu</li>
+          </ul></Card>
+          <Card title="Agente nella cartella"><ul>
+            <li>Scrive lo script e lo esegue, con il tuo permesso, dove deve funzionare</li>
+            <li>Legge l'esito e l'errore, corregge, rilancia</li>
+            <li>Vede l'ambiente in cui il file gira: versioni installate, altri file, esito dei comandi</li>
+          </ul></Card>
+        </div>
+        <CommandBox kind="text" cmd={DOMANDA_DRIVE} label="Da chiedere al chatbot, dopo che ha salvato lo script su Drive" />
+        <Box type="tip" title="In una riga">Il chatbot con Drive ti consegna un file. L'agente lavora dove quel file deve funzionare.</Box>
+      </div>
+    ),
+    notes: "Nasce da una domanda vera dall'aula: usando Gemini nel Workspace il chatbot produce file che finiscono su Drive e, sincronizzati, arrivano sul PC. Allora che differenza c'è? Conviene dare ragione a metà: il file è vero, e il criterio «dove finisce il file» regge poco (esistono anche agenti che lavorano su una macchina nel cloud, non sul PC, e restano agenti). Il criterio è il ciclo appena visto, prima nello schema e poi nella simulazione: chi esegue, chi legge l'esito, chi decide la mossa dopo. Con il chatbot quel giro lo fa la persona, a mano; con l'agente lo fa l'agente, e la persona controlla. Prova dal vivo: si chiede al chatbot lo script dei PC, lo si fa salvare su Drive, poi si incolla la domanda del riquadro. Che cosa risponde, e se esegue il codice nel suo spazio di prova su una copia dei dati, è da verificare a schermo con l'account della scuola: vale ciò che si vede. Seconda prova, se serve: il file con la data scritta male, messo senza dirlo nella cartella dell'agente e nella cartella di Drive del chatbot. L'agente se ne accorge se lancia lo script e legge l'esito; se il chatbot collegato a Drive lo trovi da solo è da verificare a schermo. Il criterio resta il ciclo: il luogo, nella tabella «La scala» che arriva più avanti, è una semplificazione; lì il chatbot con Drive sta al gradino 2, l'agente al 4. Nei servizi gratuiti con account personale i contenuti possono essere letti da revisori; per l'account Education le condizioni sono da verificare."
+  },
+  {
+    block: B + 'Che cosa abbiamo visto',
+    content: () => (
+      <div className="pad">
+        <Tag>Che cos'è un agente</Tag>
+        <h2>Modello + strumenti + ciclo + permessi</h2>
+        <div className="grid">
+          <Card title="Il modello"><p>Ragiona e decide la mossa successiva. Da solo può solo rispondere con del testo. <em>Nella simulazione: sceglie di leggere il file prima di scrivere.</em></p></Card>
+          <Card title="Gli strumenti" kind="i"><p>File (leggere, creare, modificare), ricerca, esecuzione di comandi e test. <em>Nella simulazione: elencare, leggere, salvare lo script, lanciarlo.</em> Paragone: gli attrezzi del laboratorio, che non si usano da soli.</p></Card>
+          <Card title="Il ciclo" kind="i"><p>Ogni esito rientra e guida la mossa dopo. <em>Nella simulazione: l'esito mostra gli accenti storti, e l'agente corregge e rilancia.</em></p></Card>
+          <Card title="I permessi" kind="w"><p>Ciò che cambia qualcosa chiede il tuo sì. <em>Nella simulazione: salvare lo script e lanciarlo chiedono il tuo sì.</em> Paragone: la chiave del locale tecnico, apre una porta, non tutto l'edificio.</p></Card>
+        </div>
+        <Box type="info" title="Il programma intorno">Claude Code fornisce gli strumenti e gestisce ciò che il modello vede (nel gergo, l'<em>harness</em>). In aula il modello è un Claude scelto dalla configurazione del laboratorio: il metodo vale con qualunque modello.</Box>
+        <Fonte href="https://code.claude.com/docs/en/how-claude-code-works">code.claude.com/docs/en/how-claude-code-works</Fonte>
+      </div>
+    ),
+    notes: "Si chiede alla sala di riempire i riquadri con ciò che ha appena visto nella simulazione (un esperimento a tavolino), prima di leggere le descrizioni. Un agente è la somma di quattro pezzi: un modello che ragiona, strumenti che agiscono, un ciclo che li collega, permessi che decidono cosa può fare senza chiedere. Senza strumenti c'è solo testo. La documentazione ufficiale (novembre 2026) divide gli strumenti in file, ricerca, esecuzione, web e intelligenza del codice (quest'ultima richiede plugin, non la usiamo). Harness: sigla da spiegare la prima volta. I permessi in dettaglio, le modalità e la partenza in Manual si vedono quando si installa l'agente (argomento 2); skill e subagenti sono nell'argomento 10, hook e MCP nell'11; contesto e costi nell'argomento 13. I paragoni sono quelli dell'argomento sull'agente del corso collegato, adattati."
+  },
+  {
+    block: B + 'L\'harness · la parola',
+    content: () => (
+      <div className="pad">
+        <Tag>Il programma intorno al modello</Tag>
+        <h2>Una parola nuova: harness</h2>
+        <p>In inglese <em>harness</em> sono i finimenti: ciò che si mette al cavallo perché la sua forza tiri il carro nella direzione giusta.</p>
+        <div className="cols">
+          <Card title="Il modello" kind="i"><p>Claude, GPT, Gemini. È la forza: ragiona e decide. <em>Nel corso: un Claude scelto dalla configurazione del laboratorio.</em></p></Card>
+          <Card title="L'harness"><p>Il programma che sta attorno al modello e lo fa lavorare. <em>Nella simulazione: Claude Code. In aula anche OpenCode.</em></p></Card>
+        </div>
+        <Box type="info" title="Perché serve la parola">Quando si dice «l'agente», si parla della coppia. Per capire che cosa succede, e di chi è un errore, conviene tenerli separati.</Box>
+      </div>
+    ),
+    notes: "Si apre la parte sull'harness: il riquadro «Il programma intorno» l'ha già nominato, qui diventa il centro. La parola si spiega con l'immagine dei finimenti: la forza è del cavallo, la direzione la danno i finimenti. Si torna subito alla simulazione: l'harness è Claude Code, il modello è quello scelto dalla configurazione del laboratorio. Quando si dice «l'agente» si intende la coppia. Schema e immagini (finimenti, stanza senza finestre, motore e macchina, quattro parole) vengono dal video di Luca Cazzaniga «Che cos'è un harness» (YouTube, 25/11/2026, youtube.com/watch?v=2BuZOTAZk_o): si dice a voce da dove vengono. I disegni delle slide seguenti sono del corso, non presi dal video. Il video si può consigliare a chi vuole rivederlo da sé."
+  },
+  {
+    block: B + 'L\'harness · la stanza senza finestre',
+    content: () => (
+      <div className="pad">
+        <Tag>Il modello, da solo</Tag>
+        <h2>Un esperto in una stanza senza finestre</h2>
+        <p>Ragiona bene e sa molte cose. Ma non vede il tuo PC, non apre file, non lancia comandi. Riceve testo da sotto la porta e risponde con altro testo.</p>
+        <SchemaStanza />
+        <Box type="tip" title="È il chatbot della prima prova">Se il chatbot non esegue codice, salvarlo, lanciarlo e riportare l'errore tocca a te: le mani sei tu.</Box>
+      </div>
+    ),
+    notes: "Immagine della stanza senza finestre, dal video citato. Il punto tecnico: il modello produce solo testo. Quando «usa uno strumento», in realtà scrive una richiesta strutturata (nome dello strumento e argomenti); a eseguirla è il programma intorno, che poi gli rimanda l'esito come altro testo. Si collega alla prima prova con il chatbot: lì le mani erano quelle di chi usava la chat. Con un agente le mani sono dell'harness. Lo schema si legge da sinistra: tutto ciò che entra e tutto ciò che esce è testo, e passa dalla stessa porta."
+  },
+  {
+    block: B + 'L\'harness · cervello e mani',
+    content: () => (
+      <div className="pad">
+        <Tag>Fuori dalla stanza</Tag>
+        <h2>Il modello decide, l'harness fa</h2>
+        <div className="grid">
+          <Card title="Passa" kind="i"><p>Porta al modello la richiesta, i file letti, l'esito dei comandi: decide che cosa il modello vede a ogni giro.</p></Card>
+          <Card title="Esegue"><p>Legge e scrive file, lancia comandi, cerca sul web, si collega ad altri servizi (molti con MCP, argomento 11). Le azioni le fa lui, non il modello.</p></Card>
+          <Card title="Controlla" kind="w"><p>Prima di agire guarda le regole: se l'azione è ammessa procede, se no si ferma o chiede a te.</p></Card>
+          <Card title="Ricorda" kind="i"><p>Il modello non ricorda: all'avvio l'harness carica le tue istruzioni (<code>CLAUDE.md</code>, <code>AGENTS.md</code>) e riassume quando il contesto si riempie.</p></Card>
+        </div>
+        <Box type="info" title="Il motore e la macchina">Il modello è il motore. L'harness è il resto della macchina: telaio, volante, freni. Senza il resto, il motore gira a vuoto.</Box>
+        <Fonte href="https://code.claude.com/docs/en/how-claude-code-works">code.claude.com/docs/en/how-claude-code-works</Fonte>
+      </div>
+    ),
+    notes: "Quattro lavori dell'harness, ognuno con un argomento del corso: passa (il contesto, argomento 13), esegue (gli strumenti, argomenti 10 e 11), controlla (permessi e modalità, argomento 2; hook, argomento 11), ricorda (istruzioni persistenti, argomento 7; compattazione, argomento 13). La slide «Che cosa abbiamo visto» divideva l'agente in pezzi; questa dice chi fa che cosa. Il paragone del motore è del video citato. MCP, Model Context Protocol: protocollo aperto per collegare un agente a strumenti e dati esterni (argomento 11). Ogni attrezzo in più è una cosa in più da regolare con i permessi (argomento 9). Un riassunto del contesto perde dettagli: ciò che conta va scritto nelle istruzioni."
+  },
+  {
+    block: B + 'L\'harness · il ciclo visto da dietro',
+    content: () => (
+      <div className="pad">
+        <Tag>La simulazione, vista da dietro</Tag>
+        <h2>Un giro del ciclo: chi fa che cosa</h2>
+        <SchemaCiclo />
+        <p className="muted">Nella simulazione, in Manual, il comando che lancia lo script passa dalla casella «Tu»: l'harness ti chiede il sì, lo esegue e l'esito torna al modello.</p>
+      </div>
+    ),
+    notes: "Lo stesso ciclo della slide «Il ciclo dell'agente», visto dalla parte del programma, sulla mossa «Lo esegue» della simulazione. Il modello non esegue niente: scrive una richiesta strutturata (nome dello strumento e argomenti); l'harness guarda le regole e la esegue, la ferma o chiede a chi usa; l'esito, o il rifiuto, torna al modello come altro testo. In aula si parte in Manual: ciò che cambia qualcosa passa dalla casella «Tu» (argomento 2). Se un comando non è ammesso, l'harness lo ferma e il rifiuto torna al modello, che può cambiare strada. Lo schema è disegnato per il corso; le frecce che scorrono si fermano se il sistema chiede animazioni ridotte."
+  },
+  {
+    block: B + 'L\'harness · domanda',
+    content: () => (
+      <div className="pad">
+        <Tag>Quiz</Tag>
+        <h2>Chi ferma il comando?</h2>
+        <Quiz domanda="L'agente chiede di lanciare un comando che non è tra quelli ammessi, e il comando non parte. Chi lo ferma?" opzioni={[
+          { t: 'Il modello, che ci ha ripensato', ok: false, perche: 'Il modello l\'ha chiesto. Può cambiare strada solo dopo aver letto il rifiuto.' },
+          { t: 'L\'harness, perché non è tra i comandi ammessi', ok: true, perche: 'Le regole sui permessi le applica il programma intorno al modello, prima di eseguire. La richiesta di permesso in Manual si vede a schermo nell\'argomento 2.' },
+          { t: 'Windows, perché il comando era sbagliato', ok: false, perche: 'Non arriva al sistema operativo: viene fermato prima.' },
+        ]} />
+      </div>
+    ),
+    notes: "Domanda veloce in plenaria. La conseguenza pratica: i permessi non dipendono dalla buona volontà del modello, sono regole del programma. Per questo si leggono e si impostano (argomento 2), e in laboratorio la partenza in Manual è imposta da un file di impostazioni gestite, che il modello non può cambiare."
+  },
+  {
+    block: B + 'L\'harness · tre porte',
+    content: () => (
+      <div className="pad">
+        <Tag>Le porte</Tag>
+        <h2>Tre porte, lo stesso assistente</h2>
+        <SchemaPorte />
+        <Box type="info" title="L'app non è l'harness">Claude Desktop è l'edificio: dentro ci sono la chat, Cowork (per il lavoro d'ufficio) e la scheda Code, dove lavora lo stesso Claude Code del terminale. Dal cellulare, con il controllo remoto, si guida una sessione che gira sul tuo PC. Cambia il modo di entrare, non chi lavora.</Box>
+        <Fonte href="https://code.claude.com/docs/en/overview">code.claude.com/docs/en/overview</Fonte>
+      </div>
+    ),
+    notes: "Fatti dalla documentazione di Claude Code (overview e how-claude-code-works) e dalla pagina di Cowork (claude.com/docs/cowork/overview), riletti il 27/11/2026. La finestra con i pulsanti serve alla persona per vedere che cosa succede; il lavoro lo fa l'harness, che la finestra ci sia o no. Con una sessione web (claude.ai/code, senza controllo remoto) il computer cambia: i file stanno su una macchina cloud di Anthropic, non sul PC. Con il controllo remoto, invece, il cellulare o il browser guidano una sessione che gira sul PC (documentazione remote-control, riletta il 28/11/2026). In aula si usa la porta del terminale, perché passa dal proxy del corso."
+  },
+  {
+    block: B + 'L\'harness · tre porte, dal vivo',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal vivo</Tag>
+        <h2>Lo stesso Claude Code, da tre schermi</h2>
+        <ol>
+          <li><strong>Terminale.</strong> Dalla cartella della palestra si scrive <code>claude</code> e si fa una richiesta piccola.</li>
+          <li><strong>App desktop.</strong> Scheda Code, stessa cartella: stessi strumenti e stesse regole, in una finestra con i pulsanti.</li>
+          <li><strong>Cellulare.</strong> Nella sessione si scrive <code>/remote-control</code>; dall'app Claude sul telefono si segue il lavoro e si risponde. File e comandi restano sul PC.</li>
+        </ol>
+        <Box type="warn" title="Il controllo remoto, non in laboratorio">Vuole un abbonamento claude.ai: non funziona con una chiave API né attraverso un proxy come quello del corso. Il testo della sessione è conservato sui server di Anthropic.</Box>
+        <p className="legend" style={{ marginTop: 8 }}>Fonti, rilette il 28/11/2026: <a className="text-link" href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Remote Control</a>, <a className="text-link" href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>app desktop</a>.</p>
+      </div>
+    ),
+    notes: "Demo di chi parla, sul proprio PC e con il proprio account: i partecipanti guardano. Si usa la palestra, con i suoi dati inventati, e la stessa richiesta piccola sulle tre porte, per far vedere che cambia lo schermo e non chi lavora. Fatti dalla documentazione di Claude Code riletta il 28/11/2026 (pagine remote-control e desktop): Remote Control collega l'app Claude per iOS e Android, o claude.ai/code nel browser, a una sessione che gira sul computer, che deve restare acceso con Claude Code in esecuzione; si avvia con /remote-control (o /rc) dentro una sessione, anche nella scheda Code dell'app desktop, oppure con claude remote-control dal terminale. È disponibile con i piani Pro, Max, Ultra, Team ed Enterprise (su Team ed Enterprise lo attiva un amministratore); non funziona con chiavi API né con ANTHROPIC_BASE_URL rivolto a un gateway o a un proxy: per questo non si usa con il proxy del corso. File, comandi e server MCP restano sul computer; il testo della sessione è conservato sui server di Anthropic, quindi niente dati veri. Da verificare a schermo prima della demo: come si proietta il telefono (duplicazione dello schermo) e se l'app desktop possa passare dal proxy del corso, che la documentazione tratta in una pagina a parte non ancora letta. Piano B: schermate ripulite della stessa demo."
+  },
+  {
+    block: B + 'L\'harness · la mappa',
+    content: () => (
+      <div className="pad">
+        <Tag>I nomi veri</Tag>
+        <h2>I nomi</h2>
+        <DT cols={['Chi', 'Harness', 'Porte', 'Modello di casa']} rows={[
+          ['Anthropic', 'Claude Code', 'web, app desktop, terminale (claude)', 'Claude: Opus, Sonnet, Haiku'],
+          ['OpenAI', 'Codex', 'cloud, app Codex, terminale (codex), editor', 'GPT'],
+          ['Google', 'Antigravity', 'app desktop, estensioni per editor, terminale (agy)', 'Gemini, ma anche Claude'],
+          ['Open source', 'OpenCode, Cline, Goose, OpenHands', 'terminale, editor, app (varia)', 'quello che scegli'],
+        ]} />
+        <Box type="warn" title="Open source non vuol dire gratis">Il programma è libero, il modello si paga a parte, di solito a consumo. In aula lo paga il corso, con un budget per ogni chiave.</Box>
+        <p className="legend" style={{ marginTop: 8 }}>Fonti, rilette il 27/11/2026: <a className="text-link" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Claude Code</a>, <a className="text-link" href="https://openai.com/index/introducing-the-codex-app/" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Codex</a>, <a className="text-link" href="https://www.antigravity.google/blog/introducing-google-antigravity-2" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Antigravity 2.0</a>, <a className="text-link" href="https://antigravity.google/docs/models.md" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>modelli di Antigravity</a>.</p>
+      </div>
+    ),
+    notes: "Fonti rilette il 27/11/2026. Claude Code: code.claude.com/docs/en/overview e model-config. Codex: openai.com/index/introducing-upgrades-to-codex e introducing-the-codex-app (app desktop separata da ChatGPT). Antigravity 2.0: annuncio del 19/5/2026 su antigravity.google/blog, comando agy da antigravity.google/docs/cli/install, elenco modelli (Gemini, Claude, GPT-OSS) da antigravity.google/docs/models.md: l'elenco cambia, controllarlo prima di dirlo. Antigravity nel corso non si usa: è qui solo per la mappa. Open source: repository pubblici di OpenCode (licenza MIT), Cline (Apache 2.0), Goose (Apache 2.0, oggi sotto la Agentic AI Foundation), OpenHands (MIT), tutti usabili con modelli di fornitori diversi. Che il modello si paghi a parte è una conseguenza: il programma porta il modello che gli dai. I nomi cambiano in fretta: prima di nominarli si ricontrollano le fonti, che portano la data."
+  },
+  {
+    block: B + 'L\'harness · stesso modello',
+    content: () => (
+      <div className="pad">
+        <Tag>Perché ti interessa</Tag>
+        <h2>Stesso modello, harness diversi, risultati diversi</h2>
+        <div className="cols">
+          <Card title="Lo stesso motore su due macchine" kind="i"><p>Il modello è lo stesso, ma cambiano gli strumenti, le regole, ciò che gli viene passato a ogni giro. Il lavoro può uscire diverso.</p></Card>
+          <Card title="Costruiti insieme"><p>I fornitori preparano il loro modello per il loro harness. Google lo scrive per Gemini e Antigravity, OpenAI per i modelli Codex.</p></Card>
+        </div>
+        <Box type="info" title="Le classifiche misurano la coppia">Terminal-Bench mette alla prova gli agenti su compiti veri al terminale: ogni riga è un modello dentro un harness. Le posizioni cambiano spesso.</Box>
+        <p className="muted">In aula ci sono due harness sullo stesso modello Claude: Claude Code e OpenCode. Il confronto si può provare.</p>
+        <p className="legend" style={{ marginTop: 8 }}>Fonti, rilette il 27/11/2026: <a className="text-link" href="https://www.antigravity.google/blog/introducing-google-antigravity-2" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Antigravity 2.0</a>, <a className="text-link" href="https://openai.com/index/introducing-upgrades-to-codex/" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Codex</a>, <a className="text-link" href="https://www.tbench.ai/leaderboard" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Terminal-Bench</a>.</p>
+      </div>
+    ),
+    notes: "Fonti rilette il 27/11/2026. Google, annuncio di Antigravity 2.0: prodotto, harness e modello «co-optimized and co-developed», con l'harness usato nell'addestramento e nella valutazione di Gemini. OpenAI, introducing-upgrades-to-codex: GPT-5-Codex ottimizzato per il lavoro agentico dentro Codex. Classifica: tbench.ai/leaderboard, con colonne separate per modello e agente; la versione della classifica cambia, controllarla prima di nominarla. Il confronto tra Claude Code e OpenCode sullo stesso modello si può fare dopo l'installazione (argomento 2) e nell'approfondimento su OpenCode (argomento 12): vale ciò che si vede quel giorno."
+  },
+  {
+    block: B + 'L\'harness · nel laboratorio',
+    content: () => (
+      <div className="pad">
+        <Tag>Quattro parole per leggere qualunque agente</Tag>
+        <h2>Porta, assistente, cervello, computer: nel nostro laboratorio</h2>
+        <p className="muted">Davanti a un programma nuovo: quale porta, quale harness, quale modello, e su quale computer finiscono i file?</p>
+        <SchemaLab />
+        <Box type="info" title="E AI Studio?">Stesso schema, altri pezzi: la porta è il browser, l'assistente è quello di Google, il cervello è Gemini, e il lavoro sta nel cloud di Google, finché non lo scarichi o lo mandi su GitHub.</Box>
+      </div>
+    ),
+    notes: "Prima di commentare lo schema si chiede alla sala di dire i quattro pezzi. Che cosa sia il proxy e come si usa la chiave si vede quando si installa l'agente (argomento 2); OpenCode è approfondito nell'argomento 12. Il riquadro su AI Studio prepara le slide seguenti: si guarda quale porta, quale assistente e dove finisce il lavoro."
+  },
+  {
+    block: B + 'L\'harness · tre abitudini',
+    content: () => (
+      <div className="pad">
+        <Tag>Da portare via</Tag>
+        <h2>Tre abitudini</h2>
+        <ol>
+          <li><strong>Riconosci i pezzi prima di fidarti.</strong> Porta, harness, modello, computer.</li>
+          <li><strong>Guarda i permessi.</strong> Sono le regole dell'harness: decidono che cosa può fare sul tuo computer senza chiederti niente.</li>
+          <li><strong>Se un lavoro non viene, non dare subito la colpa al modello.</strong> A volte il problema sono le mani: istruzioni, strumenti, contesto. Prova lo stesso compito con un altro harness, o con istruzioni migliori.</li>
+        </ol>
+      </div>
+    ),
+    notes: "Chiude la parte sull'harness. Le tre abitudini riprendono quelle proposte nel video citato all'inizio di questa parte, adattate all'aula. La terza è il ponte verso il resto del corso: istruzioni (argomento 7), strumenti (argomenti 10 e 11), contesto (argomento 13) sono tutte cose dell'harness, e si possono migliorare senza cambiare modello."
+  },
+  {
+    block: B + 'Google AI Studio',
+    content: () => (
+      <div className="pad">
+        <Tag>Google AI Studio</Tag>
+        <h2>Un costruttore di app: Build mode</h2>
+        <div className="cols">
+          <Card title="Cosa fa">
+            <ul>
+              <li>Descrivi l'app in un prompt: viene generata, con un'anteprima da provare</li>
+              <li>Web app o app Android</li>
+              <li>Le app sono private di default</li>
+              <li>L'harness c'è, ma è di Google: gira nel cloud e non lo regoli tu</li>
+            </ul>
+          </Card>
+          <Card title="Cosa vedrete" kind="i">
+            <ul>
+              <li>Un gioco chiesto in una riga, senza piano</li>
+              <li>Una dashboard dei laboratori, chiesta con un piano da leggere prima</li>
+            </ul>
+          </Card>
+        </div>
+        <p className="muted" style={{ marginTop: 10 }}>Che tipo di codice generi Build mode (si dice React e TypeScript): da verificare a schermo.</p>
+        <FonteGoogle />
+      </div>
+    ),
+    notes: "Due prove dal vivo con lo stesso strumento, senza screenshot nelle slide: ciò che si vede lo si vede sul proiettore, dai dati inventati della palestra. Fonti: documentazione di Google AI Studio letta il 17/11/2026. La pagina dice che l'app viene generata da un prompt e che è privata di default. Che il codice generato sia React e TypeScript è riportato da fonti secondarie e non è stato verificato: si dice solo dopo averlo visto. Se Build mode non è disponibile per l'account, si passa alla registrazione preparata."
+  },
+  {
+    block: B + 'Google AI Studio',
+    content: () => (
+      <div className="pad">
+        <Tag>Prima le avvertenze</Tag>
+        <h2>Cosa non si fa con AI Studio</h2>
+        <div className="grid">
+          <Card title="Servizi gratuiti" kind="w"><p>I contenuti si usano per migliorare i prodotti e possono essere letti da revisori umani. I termini dicono di non inviare informazioni sensibili o personali. Qui i dati sono inventati.</p></Card>
+          <Card title="Publish" kind="d"><p>Crea un indirizzo pubblico, aperto a chiunque lo abbia, e l'app usa la chiave dell'autore. In aula non si preme.</p></Card>
+          <Card title="Account scolastico" kind="w"><p>Quali condizioni valgano per un account Education non è chiaro nella documentazione: da verificare. Lo Starter Tier non è disponibile con Workspace, Education compresi.</p></Card>
+        </div>
+        <FonteGoogle />
+      </div>
+    ),
+    notes: "Si dicono a voce prima di cominciare. Servizi gratuiti: contenuti usati per migliorare i prodotti e leggibili da revisori umani, dati scollegati dall'account; i termini dicono di non inviare informazioni sensibili, riservate o personali. Publish: indirizzo pubblico per chiunque; dopo la pubblicazione l'app usa la chiave dell'autore per tutti gli utenti; condividere non è la stessa cosa, ma chi riceve vede il codice e può farne copie. Account Education: la documentazione non nomina Education per Build mode; l'accesso di default c'è in tutte le edizioni Workspace, ma non per gli utenti sotto i 18 anni con Workspace for Education. Starter Tier: non per Workspace, Education compresi, servirebbe un account di fatturazione. Tutto riletto il 17/11/2026: ricontrollare prima di dirlo."
+  },
+  {
+    block: B + 'Il gioco, senza piano',
+    content: () => (
+      <div className="pad">
+        <Tag>Prova 1 · senza piano</Tag>
+        <h2>Un gioco, chiesto in una riga</h2>
+        <CommandBox kind="text" tall cmd={RICHIESTA_GIOCO} label="Richiesta da incollare in Build mode" />
+        <ul>
+          <li>Nessun piano: si lascia partire e si prova subito.</li>
+          <li>Se c'è un difetto, si chiede la correzione in una riga. Se non va, si butta e si rifà.</li>
+        </ul>
+      </div>
+    ),
+    notes: "Chi parla incolla la richiesta e lascia partire, senza chiedere un piano. Mentre lo strumento lavora legge a voce alta ciò che scrive di sé: file creati, passi fatti. Poi prova il gioco davanti alla sala. Se c'è un difetto (un inseguitore che attraversa i muri) è materiale buono: una correzione in una riga. Frase chiave: qui andare veloci costa poco, se non va si butta e si rifà. Il codice non si legge. Se lo strumento non risponde, si passa alla registrazione di riserva."
+  },
+  {
+    block: B + 'La dashboard, con piano',
+    content: () => (
+      <div className="pad">
+        <Tag>Prova 2 · con piano</Tag>
+        <h2>La dashboard dei laboratori</h2>
+        <p>Dati inventati, gli stessi della palestra. L'ultimo capoverso chiede un piano e poi di aspettare.</p>
+        <CommandBox kind="text" tall cmd={RICHIESTA_DASHBOARD} label="Richiesta 1: da incollare in Build mode" />
+      </div>
+    ),
+    notes: "La richiesta contiene i dati, la vista voluta e la regola che conta: non costruire ancora niente, scrivere prima un piano (viste, regole, annullate, cosa non farà, domande) e aspettare. I dati sono quelli del file dei dati della palestra: laboratori, docenti, classi, prenotazioni, giorni di chiusura. Da verificare a schermo: che Build mode scriva il piano senza costruire; se costruisce subito, si ripete la richiesta con «Non costruire ancora niente, scrivi solo il piano», ed è già una lezione. Nessuno screenshot dell'account nelle slide."
+  },
+  {
+    block: B + 'La dashboard, con piano',
+    content: () => (
+      <div className="pad">
+        <Tag>Prova 2 · con piano</Tag>
+        <h2>Si legge il piano e lo si corregge</h2>
+        <ol className="steps">
+          <li><b>Si legge insieme.</b> Quali viste? Che regola ha scelto per le sovrapposizioni? Che cosa fa delle annullate? Che cosa non farà? Quali regole ha inventato?</li>
+          <li><b>Si corregge il piano, non il codice.</b></li>
+        </ol>
+        <CommandBox kind="text" cmd={CORREZIONE_PIANO} label="La correzione" />
+        <CommandBox kind="text" cmd={VIA_DASHBOARD} label="Poi il via" />
+      </div>
+    ),
+    notes: "Il piano scritto dallo strumento cambia da una prova all'altra: si legge davanti alla sala e si adatta la correzione. Le tre regole sono quelle della palestra e il modello le sbaglia spesso, soprattutto sulle sovrapposizioni (estremi che si toccano) e sulle annullate. A lavoro finito si guarda: la classe 4A-INF (25 studenti) non entra in nessun laboratorio, la dashboard lo dice? La prenotazione annullata è barrata? Le due prenotazioni che si toccano alle 11:00 non sono segnalate come conflitto? Se il prototipo ne sbaglia una è materiale buono: nel prototipo nessuno lo controlla, nell'app vera lo controlla un test. Da verificare a schermo: che la pagina non chiami il modello per «analizzare» le prenotazioni."
+  },
+  {
+    block: B + 'Con piano, senza piano',
+    content: () => (
+      <div className="pad">
+        <Tag>Dalle due prove</Tag>
+        <h2>Con piano, senza piano</h2>
+        <div className="cols">
+          <Card title="Senza piano" kind="w">
+            <ul>
+              <li>Una richiesta, e il lavoro parte subito</li>
+              <li>Le scelte le fa lo strumento e le scopri a lavoro fatto</li>
+              <li>Correggere vuol dire rifare</li>
+            </ul>
+          </Card>
+          <Card title="Con piano" kind="i">
+            <ul>
+              <li>Le scelte stanno scritte prima</li>
+              <li>Le correggi con una frase, prima che costino</li>
+              <li>L'esecuzione parte dopo il tuo sì</li>
+            </ul>
+          </Card>
+        </div>
+        <Box type="info" title="Il prototipo e il piano">Il prototipo dice che cosa vogliamo e si può buttare. Il piano, corretto in aula, si conserva: è l'idea da cui parte il lavoro vero.</Box>
+      </div>
+    ),
+    notes: "Chi parla richiama le due prove con le sue parole: un gioco chiesto in una riga, una dashboard chiesta con un piano da leggere. Non serve rientrare nei dettagli di ciò che è successo a schermo: il punto è la differenza tra scoprire le scelte dopo e leggerle prima. Il prototipo non si tiene; il piano si salva in un file, e dopo l'installazione dell'agente (argomento 2) lo si ritrova nella palestra, l'app vera. Il piano torna nell'argomento 6, dove si impara a leggerlo e a trasformarlo in una specifica."
+  },
+  {
+    block: B + 'AI Studio e Antigravity',
+    content: () => (
+      <div className="pad">
+        <Tag>Due strumenti Google, due momenti</Tag>
+        <h2>Che differenza c'è tra AI Studio e Antigravity</h2>
+        <DT cols={['', 'Google AI Studio', 'Google Antigravity']} rows={[
+          ['Dove gira', 'Nel browser', 'Sul tuo PC: app desktop, terminale (agy), estensioni per gli editor'],
+          ['A che cosa serve', 'Prototipi rapidi da un prompt (Build mode), da scaricare in ZIP o mandare su GitHub', 'Lavorare su un progetto vero: cartelle, terminale, Git, modifiche su più file; anche agenti remoti'],
+          ['Modelli', 'Modelli di Google (Gemini)', 'Gemini, e anche altri (per esempio Claude)'],
+          ['Come si paga', 'Gratis nel browser, con limiti; oltre, a consumo con la fatturazione Google Cloud', 'Piani Free, Plus, Pro, Ultra con quote, più crediti extra; oppure a consumo con un progetto Google Cloud. Niente chiave propria'],
+        ]} />
+        <p className="legend" style={{ marginTop: 8 }}>Fonti Google, rilette il 27/11/2026: <a className="text-link" href="https://aistudio.google.com/docs/aistudio-build-mode" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>Build mode</a>, <a className="text-link" href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>prezzi di AI Studio</a>, <a className="text-link" href="https://antigravity.google/docs/overview" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>panoramica di Antigravity</a>, <a className="text-link" href="https://antigravity.google/docs/plans" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>piani</a>, <a className="text-link" href="https://antigravity.google/docs/workspace/" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>account Workspace</a>.</p>
+      </div>
+    ),
+    notes: "Si mette dopo le due prove con AI Studio perché risponde alla domanda che di solito arriva: e Google, per il lavoro vero, che cosa usa? Fatti dalla documentazione Google riletta il 27/11/2026. AI Studio: la pagina dei prezzi elenca solo modelli Gemini; gratis nel browser in tutte le regioni disponibili; il livello gratuito ha limiti di frequenza e i contenuti sono usati per migliorare i prodotti, il livello a pagamento no (pagina dei prezzi); a pagamento si collega un account Cloud Billing. Build mode esporta in ZIP o sincronizza con GitHub, e la pagina dice che i componenti dell'agente di Antigravity ne sono il motore. Antigravity: app, CLI agy, estensioni per gli editor e SDK; lavora su progetti locali e ha anche agenti remoti. Piani Free, Plus, Pro, Ultra con quote; i crediti AI sono extra; non supporta una chiave propria (bring your own key); esiste anche una modalità a consumo con un progetto Google Cloud. Account Workspace: quota iniziale limitata, senza piani né crediti; per gli account Education non è chiaro: da verificare prima di proporlo ai colleghi. L'elenco dei modelli di Antigravity cambia spesso: per questo si citano le famiglie. Il passaggio dal prototipo al progetto è nella slide seguente."
+  },
+  {
+    block: B + 'AI Studio e Antigravity · il passaggio',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal prototipo al progetto</Tag>
+        <h2>Il passaggio: dal browser al PC</h2>
+        <SchemaPassaggio />
+        <Box type="info" title="Il consiglio del corso">Si parte in AI Studio per provare un'idea; quando il progetto cresce, il codice esce (ZIP o GitHub) e passa a un agente che lavora in una cartella del PC. Build mode usa i componenti dell'agente di Antigravity. In aula il secondo passo si fa con Claude Code o OpenCode.</Box>
+      </div>
+    ),
+    notes: "Che convenga partire da AI Studio e poi passare a un agente in locale è il consiglio del corso, non di Google. Fatti dalla documentazione Google riletta il 27/11/2026 (fonti nella slide precedente): Build mode esporta in ZIP o sincronizza con GitHub, e la pagina dice che i componenti dell'agente di Antigravity ne sono il motore. Antigravity nel corso non si usa: il passaggio dal prototipo al progetto si fa con la palestra e Claude Code o OpenCode. Lo schema è disegnato per il corso."
+  },
+  {
+    block: B + 'Ora con un agente vero',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal vivo · porta: il terminale</Tag>
+        <h2>Ora la richiesta dei PC, a un agente vero</h2>
+        <p>Cartella vuota con dentro solo l'elenco; si avvia Claude Code (o OpenCode) da lì, in Manual, e si incolla la richiesta.</p>
+        <CommandBox kind="text" tall cmd={ELENCO_CSV} label="Contenuto di elenco-pc.csv (dati inventati)" />
+        <CommandBox kind="text" tall cmd={RICHIESTA_AGENTE} label="Richiesta all'agente" />
+        <p className="muted">Si confronta con la simulazione: che cosa ha guardato, quando ha chiesto il permesso, che errori ha letto, che cosa ha deciso da solo. Poi si prova un file con una data scritta male (slide seguente).</p>
+      </div>
+    ),
+notes: "Prova dal vivo, fatta da chi parla con Claude Code o OpenCode, in modalità Manual. Prima si salva il file con l'elenco in una cartella vuota, poi si avvia l'agente da lì e si incolla la richiesta: è la stessa della prima prova, tranne l'ultima frase, che indica il file invece di incollare i dati. Mentre l'agente lavora si legge a voce la traccia: quali strumenti usa, quando si ferma a chiedere un sì, che cosa esegue, che cosa dichiara. Quando l'agente consegna si ferma e si prova un secondo file, con una data scritta male, che si copia nella cartella solo dopo la consegna: l'agente non l'ha visto. Si riporta l'esito nella stessa sessione, come nella slide seguente: se l'agente fa qualcosa di diverso, vale la prova di quel momento. In Manual la documentazione dice che salvare lo script e lanciarlo chiedono il permesso: a schermo si guarda come lo chiede. Piano B: la traccia registrata della prova del 26/11/2026."
+  },
+  {
+    block: B + 'Dal vivo · la data scritta male',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal vivo · dopo la consegna</Tag>
+        <h2>Provi un caso che l'agente non ha visto</h2>
+        <div className="cols">
+          <ol className="steps">
+            <li><b>1 Copi nella cartella un file con una data scritta male:</b> <code>28/08/2026</code> invece di <code>2026-08-28</code>.</li>
+            <li><b>2 Lanci tu lo script su quel file</b> e leggi l'esito riga per riga: quanti PC ha letto? Sono tutti?</li>
+            <li className="w"><b>3 Se non torna, lo dici all'agente</b> nella stessa sessione, con l'esito incollato.</li>
+          </ol>
+          <CommandBox kind="text" tall cmd={RICHIESTA_ESITO} label="Che cosa scrivi all'agente (esito d'esempio)" />
+        </div>
+        <Box type="tip" title="Alla prossima consegna">Chiedi all'agente che cosa ha provato e che cosa no. Meglio ancora: i casi da provare li scrivi tu nella richiesta, prima (argomenti 6 e 8).</Box>
+      </div>
+    ),
+    notes: "Il secondo tempo della demo dal vivo. Dopo la consegna si copia nella cartella il file con la data scritta male, che l'agente non ha visto, e si lancia lo script. Nelle prove del 26/11/2026 lo script non si rompeva: scartava la riga e la segnalava in fondo, e in alto diceva che non c'era niente da aggiornare, con 5 PC letti su 6. Si legge a voce «PC letti» e si chiede alla sala quanti erano nel file. Poi si incolla l'esito nella stessa sessione e si guarda la correzione: che cosa rilegge, che cosa prova, che cosa dichiara. Dal vivo vale ciò che si vede; l'esito nel riquadro è quello della prova registrata, da adattare a ciò che è uscito. Il ciclo si chiude perché una persona ha provato un caso e riportato l'esito: da qui il consiglio del riquadro."
+  },
+  {
+    block: B + 'Due modi, stesso lavoro',
+    content: () => (
+      <div className="pad">
+        <Tag>Chatbot e agente</Tag>
+        <h2>Due modi di fare lo stesso lavoro</h2>
+        <div className="grid">
+          <Card title="Chatbot" kind="i"><ul>
+            <li>Veloce per un compito piccolo e chiuso</li>
+            <li>Il lavoro passa da te a ogni giro: dati, esecuzione, errori</li>
+            <li>Conviene per pochi file e per azioni nelle proprie app</li>
+          </ul></Card>
+          <Card title="Agente"><ul>
+            <li>Va a prendere i file, prova, corregge sul proprio errore</li>
+            <li>Dichiara le scelte fatte (qui, il PC03); i comandi non ammessi li ferma il permesso</li>
+            <li>Conviene per molti file, lavori da ripetere, da ricontrollare</li>
+          </ul></Card>
+          <Card title="Resta alla persona" kind="w"><ul>
+            <li>Dare i dati giusti</li>
+            <li>Leggere ciò che è stato scritto e provato</li>
+            <li>Decidere i casi dubbi (qui, il PC03)</li>
+          </ul></Card>
+        </div>
+        <Box type="tip" title="Una conclusione prudente">Sulle stesse pratiche scolastiche, nel corso collegato, un chatbot con i file allegati e un agente hanno trovato gli stessi problemi (prova del 23/11/2026). Non c'è un modo giusto e uno sbagliato. Sul compito dei PC l'agente si prova dal vivo; il confronto con il chatbot si fa a schermo.</Box>
+      </div>
+    ),
+    notes: "Sintesi di una prova reale del corso collegato (23/11/2026, account della scuola): un chatbot con i due PDF allegati e un agente (OpenCode con Claude Sonnet) hanno trovato tutto giusto, in due modi diversi. Il chatbot è stato rapido e ha creato le bozze nelle app collegate; l'agente ha dato una tabella motivata, un elenco di ciò che non ha potuto verificare e ha chiesto prima di salvare file. Nessuno dei due ha inventato gli indirizzi. Non c'è un vincitore: la tendenza (chatbot per pochi file e azioni nelle proprie app, agente per molti file, lavori da ripetere e da ricontrollare) è da verificare a schermo sul compito dei PC. Sul compito dei PC vale la prova dal vivo appena fatta: che cosa ha consegnato l'agente, e che cosa ha deciso sul PC03. In ogni caso restano alla persona i dati giusti, la lettura e le decisioni sui casi dubbi."
+  },
+  {
+    block: B + 'Cosa vede l\'agente',
+    content: () => (
+      <div className="pad">
+        <Tag>Contesto</Tag>
+        <h2>La scrivania dell'agente</h2>
+        <div className="cols">
+          <Card title="Vede">
+            <ul>
+              <li>I file che legge o che gli indichi</li>
+              <li>L'output dei comandi che esegue</li>
+              <li>Le istruzioni di progetto (<code>CLAUDE.md</code>, oppure <code>AGENTS.md</code>)</li>
+              <li>La conversazione e lo stato di git</li>
+            </ul>
+          </Card>
+          <Card title="Non vede" kind="w">
+            <ul>
+              <li>I file che non ha letto</li>
+              <li>Ciò che hai in mente e non hai scritto</li>
+              <li>Le sessioni precedenti: ognuna parte da zero</li>
+              <li>Ciò che sta fuori dal terminale</li>
+            </ul>
+          </Card>
+        </div>
+        <p className="muted" style={{ marginTop: 10 }}>Ciò che sta sulla scrivania, per l'agente, è vero: se un'istruzione è sbagliata la segue (argomento 7). Come tenerla in ordine e quanto costa: argomento 13.</p>
+        <Fonte href="https://code.claude.com/docs/en/how-claude-code-works">code.claude.com/docs/en/how-claude-code-works</Fonte>
+      </div>
+    ),
+    notes: "Stessa scrivania della prima prova, ma più grande: l'agente la riempie da solo, leggendo file e lanciando comandi. Secondo la documentazione (novembre 2026) Claude Code accede ai file del progetto, al terminale, allo stato di git e alle istruzioni di progetto; i file fuori dalla cartella solo con permesso. Le sessioni sono indipendenti: ciò che deve valere sempre va nelle istruzioni di progetto, tema dell'argomento 7. La gestione del contesto (comandi per vederlo, compattarlo, svuotarlo) e i costi sono nell'argomento 13."
+  },
+  {
+    block: B + 'Domanda 1',
+    content: () => (
+      <div className="pad">
+        <Tag>Quiz</Tag>
+        <h2>Una domanda per voi</h2>
+        <Quiz domanda="L'agente conclude: «Ho eseguito i test, passano tutti». Che cosa lo dimostra davvero?" opzioni={[
+          { t: 'La frase stessa, scritta con sicurezza', ok: false, perche: 'È un racconto del modello, non una prova.' },
+          { t: 'Nella traccia, una chiamata che esegue i test con il loro output', ok: true, perche: 'La traccia delle chiamate agli strumenti è ciò che è accaduto davvero. Si legge, o si rilancia il comando.' },
+          { t: 'Il fatto che il codice sembri corretto', ok: false, perche: 'Un codice può sembrare giusto ed essere sbagliato: l\'impressione non sostituisce la prova.' },
+        ]} />
+      </div>
+    ),
+    notes: "Richiama l'esempio dei dieci agenti: la differenza tra ciò che l'agente dice e ciò che ha fatto si controlla nella traccia. Quando il lavoro è su Git si controlla anche nelle differenze (argomento 5); nella prima esercitazione, senza Git, si confrontano la traccia, i file, i numeri dei test e l'impronta del file dei dati."
+  },
+  {
+    block: B + 'Tu sei nel ciclo',
+    content: () => (
+      <div className="pad">
+        <Tag>Controllo</Tag>
+        <h2>Il piano, e tu dentro il ciclo</h2>
+        <div role="group" aria-label="Modalità piano: esplora, propone, tu decidi, poi esegue">
+          <Flow nodes={[
+            ['1 Esplora', 'legge, non modifica'],
+            ['2 Propone', 'scrive il piano'],
+            ['3 Decidi tu', 'approvi, correggi o rifiuti', 'w'],
+            ['4 Esegue', 'solo dopo il tuo sì', 'i'],
+          ]} />
+        </div>
+        <ul>
+          <li>Si entra in modalità piano con <code>Shift+Tab</code> o con <code>/plan</code>. Un piano si legge come un diff: quali file tocca, che cosa non tocca, come verifica.</li>
+          <li><code>Esc</code> ferma l'agente in ogni momento; <code>Esc</code> due volte riporta i file a uno stato precedente. I checkpoint non sostituiscono Git (argomento 5).</li>
+          <li>In aula l'agente parte in Manual: ogni azione che cambia qualcosa chiede il tuo sì, e va letta per intero prima di rispondere.</li>
+        </ul>
+        <Fonte href="https://code.claude.com/docs/en/permission-modes">code.claude.com/docs/en/permission-modes</Fonte>
+      </div>
+    ),
+    notes: "Un accenno, non il tema dell'argomento. Il piano mette la decisione prima del lavoro: secondo la documentazione (novembre 2026) in modalità piano l'agente legge e propone, e le modifiche restano bloccate finché non si approva. Esc ferma, Esc due volte torna indietro (checkpoint: solo i file, non rete né rilasci). Sul PC del laboratorio la partenza in Manual è imposta da un file di impostazioni gestite. Le modalità di permesso, il «non chiedere più», come si legge una richiesta di permesso e le prime richieste vere si vedono quando si installa l'agente (argomento 2) e nella prima esercitazione; il piano torna nell'argomento 6."
+  },
+  {
+    block: B + 'La scala',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal chatbot all'agente</Tag>
+        <h2>Una scala a quattro gradini</h2>
+        <div role="group" aria-label="La scala: chatbot, chatbot con canvas e app collegate, costruttore di app, agente nella cartella">
+          <Flow nodes={[
+            ['1 Chatbot', 'scrive testo nella chat'],
+            ['2 Chatbot con canvas e app collegate', 'area di lavoro accanto alla chat, azioni nelle app'],
+            ['3 Costruttore di app', 'genera un\'app con anteprima (AI Studio)', 'w'],
+            ['4 Agente nella tua cartella', 'Claude Code, OpenCode', 'i'],
+          ]} />
+        </div>
+        <p style={{ marginTop: 12 }}>Al gradino 2 stanno anche le <strong>skill di Gemini</strong>: istruzioni riusabili che richiami con <code>@</code> in qualsiasi chat e che Gemini può attivare anche da solo (per gli account Education dal 13/10/2026; i Gem creati nell'app migrano in automatico dal 1/6/2027 o dopo).</p>
+        <p className="muted" style={{ marginTop: 12 }}>Non è un confine netto: è una scala che si sale un gradino alla volta, e i prodotti reali stanno a cavallo.</p>
+        <p className="legend">Funzioni dei chatbot descritte come nella ricerca del corso collegato (settembre 2026): nomi e disponibilità cambiano per prodotto, da riverificare.</p>
+      </div>
+    ),
+    notes: "Riprende la scala del corso collegato (dal chatbot all'agente), adattata. Gradino 1: la prova iniziale con il chatbot. Gradino 2: alcuni chatbot hanno un'area di lavoro accanto alla chat (canvas) e app collegate (posta, calendario, Drive): possono fare azioni fuori dalla chat. Qui stanno anche le skill di Gemini: istruzioni riusabili richiamate con @ in ogni chat, che Gemini può attivare da solo; per gli account Education dal 13/10/2026, e i Gem creati nell'app migrano in automatico dal 1/6/2027 o dopo (fonte: guida Google «Gemini Gems and Skills Transition Guide», 2026, https://services.google.com/fh/files/misc/gemini_gems_skills_transition_guide.pdf, consultata il 26/11/2026; date da riverificare). Gradino 3: AI Studio, visto nelle due prove. Gradino 4: l'agente nella cartella, appena visto dal vivo (e prima nella simulazione), che si installa nell'argomento 2. I nomi dei prodotti cambiano in fretta: la ricerca è di settembre 2026 e va riverificata prima di citarla. Il messaggio: più si sale, più cose si fanno senza chiedere ogni volta, e più contano permessi e controllo."
+  },
+  {
+    block: B + 'La scala',
+    content: () => (
+      <div className="pad">
+        <Tag>Dal chatbot all'agente</Tag>
+        <h2>Chi agisce, dove, chi controlla</h2>
+        <DT cols={['Gradino', 'Chi agisce', 'Dove', 'Chi controlla']} rows={[
+          ['1 Chatbot', 'Il modello: scrive testo', 'Nella chat', 'Tu: copi, incolli, provi'],
+          ['2 Con canvas e app collegate', 'Il modello, anche con azioni nelle app', 'Chat, area di lavoro, app collegate', 'Tu: ogni azione che esce dalla chat chiede una conferma'],
+          ['3 Costruttore di app', 'Il modello scrive il codice di un\'app', 'Nell\'ambiente del servizio, con un\'anteprima', 'Tu: provi l\'app e leggi il piano; il codice di solito non lo leggi'],
+          ['4 Agente nella cartella', 'Il modello con strumenti: legge, modifica, esegue', 'Nella tua cartella, sul tuo PC', 'Tu: permessi, traccia delle azioni, test, differenze'],
+        ]} />
+      </div>
+    ),
+    notes: "Tre domande per ogni gradino: chi agisce, dove, chi controlla. Per il gradino 2 un esempio visto nel corso collegato (prova del 23/11/2026): un chatbot con le app collegate ha creato bozze direttamente in Gmail e ha chiesto «Vuoi inviarlo subito?»: la risposta spetta a chi usa lo strumento. Per il gradino 3, nella demo il controllo era il piano letto prima e il risultato provato dopo. Per il gradino 4 il controllo è nelle mani di chi guida: si impara negli argomenti 2, 5 e 8 (permessi, Git, test). La tabella è una semplificazione: i prodotti reali mescolano i gradini."
+  },
+  {
+    block: B + 'Dal lavoro di Thomas',
+    content: () => (
+      <div className="pad">
+        <Tag>Esempi dal lavoro vero</Tag>
+        <h2>Quattro esempi dal lavoro di Thomas</h2>
+        <div className="grid">
+          <Card title="Prenota Risorse"><p>Online e in uso alla scuola. Uno dei portali nati per digitalizzare per prime le attività che, per un docente, andavano dematerializzate. <em>Argomento D.</em></p></Card>
+          <Card title="Il primo messaggio del Portale Viaggi" kind="i"><p>Scritto il 5 luglio 2026 alle 18:49. Alle 20:00 c'era un sistema completo in locale, con 49 test. Il portale è in fase di test. <em>Argomento D.</em></p></Card>
+          <Card title="Dieci agenti che «funzionavano»" kind="w"><p>Per mesi un gruppo di agenti è sembrato lavorare, ma non era mai partito. <em>Argomento 10.</em></p></Card>
+          <Card title="Memoteca"><p>Un metodo pubblico per far lavorare una squadra di agenti, con un revisore obbligatorio prima di dichiarare finito. <em>Argomento 10.</em></p></Card>
+        </div>
+      </div>
+    ),
+    notes: "Quattro esempi tangibili, solo da fonti documentate; ciascuno ha il suo argomento di approfondimento. Prenota Risorse: stato confermato da Thomas (online e in uso; Portale FSL e Portale Viaggi in fase di test, finché il codice non passa su un server con infrastruttura di rete certificata). Il primo messaggio del Portale Viaggi: orari dal registro della sessione del 5 luglio 2026 (18:49 il messaggio, 20:00 la consegna, 49 test, nove commit); era completo in locale, non in produzione. Il caso dei dieci agenti: nel file di istruzioni dei due agenti principali c'era una barra rovesciata davanti ai tre trattini e gli altri non avevano l'intestazione: per mesi i subagenti non sono stati caricati, e nulla di visibile andava storto. Lezione ripresa più avanti: il racconto di un agente non è la prova, la traccia sì. Memoteca: repository pubblico, versione 0.4.1 del 5/11/2026. Non si citano altri episodi in questo argomento."
+  },
+  {
+    block: B + 'Il filo',
+    content: () => (
+      <div className="pad">
+        <Tag>Il filo del corso</Tag>
+        <h2>Dall'idea all'app vera</h2>
+        <div role="group" aria-label="Il filo: prototipo, piano, palestra, argomenti successivi">
+          <Flow nodes={[
+            ['1 Il prototipo', 'la dashboard di AI Studio dice che cosa vogliamo', 'w'],
+            ['2 Il piano', 'il file docs/idea-dashboard.md'],
+            ['3 La palestra', 'l\'app vera in Node.js, con i test', 'i'],
+            ['4 Gli argomenti', 'ognuno aggiunge un pezzo all\'app'],
+          ]} />
+        </div>
+        <ul>
+          <li>Il prototipo non si tiene. Il piano sì: con l'agente installato lo si confronta con l'app vera e si aggiunge la prima cosa che manca, il filtro per laboratorio.</li>
+          <li>Ogni argomento parte da un punto noto del codice della palestra, e il progetto personale ripete gli stessi passi su un'idea propria.</li>
+        </ul>
+      </div>
+    ),
+    notes: "Il filo che lega la demo al resto del corso. Il prototipo della dashboard è l'idea, non il codice che si terrà: ha dati in memoria e nessun controllo delle regole. Il piano, ripulito, è un file della palestra (docs/idea-dashboard.md). La palestra è l'app vera: Node.js senza dipendenze, riga di comando, regole in un file, test. Precisazione onesta: cresce l'app di riferimento, non il lavoro di ciascuno; chi segue un argomento da solo parte dal punto di partenza giusto. Il lavoro che si accumula davvero, persona per persona, è il progetto personale. Da dire in aula: il prototipo dice che cosa vogliamo; che sia giusto lo dicono i test, e quelli stanno nell'app vera."
+  },
+  {
+    block: B + 'Verso la prima esercitazione',
+    content: () => (
+      <div className="pad">
+        <Tag>Esercitazione</Tag>
+        <h2>Adesso si installa, poi si prova</h2>
+        <ol className="timeline">
+          <li><time>1</time>Si installa l'agente sul PC e lo si collega al server del corso (argomento 2).</li>
+          <li><time>2</time>Si estrae la palestra da uno zip e si avvia l'agente in Manual.</li>
+          <li><time>3</time>Gli si fa confrontare il piano della dashboard con l'app.</li>
+          <li><time>4</time>Gli si chiede prima un piano per il filtro per laboratorio: si legge, si approva o si corregge.</li>
+          <li><time>5</time>Si guardano i permessi che chiede e si controllano a mano il filtro, i test e il file dei dati.</li>
+        </ol>
+        <Box type="tip" title="Copia usa e getta">Si lavora su una cartella estratta da uno zip, senza Git: se qualcosa va storto si estrae di nuovo. Git come rete di sicurezza è un altro argomento.</Box>
+        <SimLink />
+        <ActivityBadge dir="01-chatbot-agente" file="prima-esercitazione.html" label="Prima esercitazione: l'agente legge un piano e aggiunge un filtro alla palestra" />
+        <ActivityBadge dir="01-chatbot-agente" file="palestra-prima-prova.zip" label="La palestra, copia usa e getta (zip)" />
+      </div>
+    ),
+    notes: "Ponte verso l'installazione (argomento 2) e la prima esercitazione. L'esercitazione parte dal piano visto nelle prove con AI Studio: stesso gesto, ora con l'agente installato sul PC e su un'app vera. Gli effetti sul comportamento dell'agente (come presenta il piano, quali permessi chiede, se si accorge che il file di istruzioni nomina un file dei dati che non c'è) vanno verificati a schermo sulla versione installata: nelle schede sono descritti come da verificare. Il modello lo sceglie la configurazione del laboratorio. La simulazione sulla palestra (stessi passi, sul filtro per laboratorio) si può fare prima o dopo, da soli o in plenaria; è scritta a tavolino, non registrata. Per chi finisce prima c'è un'esercitazione di riserva, senza codice, nella pagina dei materiali."
+  },
+  {
+    block: B + 'Chiusura',
+    content: () => (
+      <Chiusura
+        punti={[
+          'La stessa richiesta dà risposte diverse: il modello scrive testo, e vede solo ciò che sta sulla sua scrivania.',
+          'Chatbot e agente fanno lo stesso lavoro in due modi: nessuno dei due ti toglie il controllo.',
+          'Un agente è un modello con strumenti dentro un ciclo, con permessi che decidono cosa fa senza chiedere.',
+          'Piano o niente piano: un compito piccolo si rifà, uno più grande si decide prima. Il prototipo si butta, il piano si tiene.',
+          'La scala: chatbot, chatbot con canvas e app, costruttore di app, agente nella cartella. Per ognuno: chi agisce, dove, chi controlla.',
+          'Il riassunto di un agente non è la prova: lo è la traccia.',
+        ]}
+        dopo="Argomento 2: installare l'agente, poi la prima esercitazione sulla palestra. Argomento 5: Git come rete di sicurezza, per leggere cosa ha cambiato l'agente. Argomento 6: dalla richiesta vaga ai requisiti, con la modalità piano. Argomento 13: contesto e costi." />
+    ),
+    notes: "Ripartire dalla stessa richiesta fatta al chatbot e poi a un agente, poi dal piano, dalla scala e dal filo. Poi l'installazione (argomento 2) e la prima esercitazione. Le funzioni di Claude Code e di AI Studio citate sono quelle della documentazione di novembre 2026 (code.claude.com/docs e aistudio.google.com/docs): prima di ogni uso conviene ricontrollare nomi e comandi."
+  },
+];
+
+/* @shell-inizio (icone e applicazione: comuni a tutti gli argomenti) */
+
+const Svg = ({ children }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+const IconLeft = () => <Svg><polyline points="15 18 9 12 15 6" /></Svg>;
+const IconRight = () => <Svg><polyline points="9 18 15 12 9 6" /></Svg>;
+const IconNotes = () => <Svg><path d="M4 4h16v12H8l-4 4z" /><line x1="8" y1="9" x2="16" y2="9" /><line x1="8" y1="12.5" x2="13" y2="12.5" /></Svg>;
+const IconExpand = () => <Svg><polyline points="9 3 3 3 3 9" /><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><polyline points="15 21 21 21 21 15" /></Svg>;
+const IconCollapse = () => <Svg><polyline points="4 9 9 9 9 4" /><polyline points="20 9 15 9 15 4" /><polyline points="4 15 9 15 9 20" /><polyline points="20 15 15 15 15 20" /></Svg>;
+
+function App() {
+  const hashIndex = () => { const n = parseInt((location.hash || '').replace('#', ''), 10); return n >= 1 && n <= slides.length ? n - 1 : 0; };
+  const [current, setCurrent] = useState(hashIndex);
+  const [notesOn, setNotesOn] = useState(false);
+  const calcZoom = () => (window.innerWidth <= 900 ? 1 : Math.min(2.4, Math.max(1, Math.min(window.innerWidth / 1366, window.innerHeight / 768))));
+  const [zoom, setZoom] = useState(calcZoom);
+  const [isFs, setIsFs] = useState(false);
+  const total = slides.length;
+  const slide = slides[current];
+  const fsOk = typeof document !== 'undefined' && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+  const next = () => setCurrent(c => Math.min(c + 1, total - 1));
+  const prev = () => setCurrent(c => Math.max(c - 1, 0));
+
+  const toggleFs = () => {
+    if (!fsOk) return;
+    try {
+      const active = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!active) { const el = document.documentElement; const r = el.requestFullscreen || el.webkitRequestFullscreen; if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } }
+      else { const x = document.exitFullscreen || document.webkitExitFullscreen; if (x) { const p = x.call(document); if (p && p.catch) p.catch(() => {}); } }
+    } catch (err) { /* alcuni browser non supportano l'API */ }
+  };
+
+  useEffect(() => { document.title = slide.block; try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) {} }, [current]);
+  useEffect(() => {
+    const onResize = () => setZoom(calcZoom());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  useEffect(() => {
+    const h = e => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.target && e.target.closest && e.target.closest('[data-own-keys]') && (e.key === ' ' || e.key === 'Enter')) return; /* elementi con tasti propri (CommandBox) */
+      if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return; /* il pulsante focalizzato fa il suo lavoro (quiz, navigazione) */
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (e.key === 'n' || e.key === 'N') setNotesOn(v => !v);
+      if (e.key === 'f' || e.key === 'F') toggleFs();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+  useEffect(() => {
+    const f = () => setIsFs(!!(document.fullscreenElement || document.webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', f);
+    document.addEventListener('webkitfullscreenchange', f);
+    return () => { document.removeEventListener('fullscreenchange', f); document.removeEventListener('webkitfullscreenchange', f); };
+  }, []);
+
+  return (
+    <div style={{ minHeight: '100vh', position: 'relative' }}>
+      <div className="bar top-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
+          <a href="../index.html" className="text-link" style={{ textDecoration: 'none', fontSize: 'var(--fs-sm)', whiteSpace: 'nowrap' }}>&larr; Indice</a>
+          <span style={{ color: 'var(--border)' }} aria-hidden="true">|</span>
+          <span title={slide.block} className="blocklabel">{slide.block}</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 10 }}>
+          <span className="counter">{current + 1} / {total}</span>
+          <div className="hide-s" role="progressbar" aria-valuemin="1" aria-valuemax={total} aria-valuenow={current + 1} aria-label="Avanzamento" style={{ width: 100, height: 7, background: 'var(--panel-2)', border: '1px solid var(--border)', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: ((current + 1) / total * 100) + '%', background: 'var(--accent)' }} />
+          </div>
+        </div>
+      </div>
+
+      <main style={{ paddingTop: 56, paddingBottom: notesOn ? 'calc(60px + 42vh)' : 68, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <div key={current} className="slide-content" style={{ width: '100%', maxWidth: 1280, margin: 'auto', padding: '0 24px', zoom, '--zoom': zoom }}>
+          {slide.content()}
+        </div>
+      </main>
+
+      {notesOn && (
+        <div className="notes-panel" role="region" aria-label="Note per chi parla">
+          <strong>Note per chi parla</strong> &mdash; {slide.block}
+          <p style={{ marginTop: 8, maxWidth: 'none', fontSize: 'var(--fs-sm)' }}>{slide.notes}</p>
+        </div>
+      )}
+
+      <div className="bar bottom-bar">
+        <div className="group">
+          <button onClick={prev} disabled={current === 0} className="icon-btn" aria-label="Slide precedente" title="Slide precedente"><IconLeft /></button>
+          <button onClick={next} disabled={current === total - 1} className="icon-btn" aria-label="Slide successiva" title="Slide successiva"><IconRight /></button>
+        </div>
+        <div className="group">
+          <button onClick={() => setNotesOn(v => !v)} className={notesOn ? 'icon-btn active' : 'icon-btn'} aria-label="Note per chi parla (N)" title="Note per chi parla (N)" aria-pressed={notesOn}><IconNotes /></button>
+          {fsOk && <button onClick={toggleFs} className={isFs ? 'icon-btn active' : 'icon-btn'} aria-label="Schermo intero (F)" title="Schermo intero (F)" aria-pressed={isFs}>{isFs ? <IconCollapse /> : <IconExpand />}</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+/* @shell-fine */
+</script>
+</body>
+</html>

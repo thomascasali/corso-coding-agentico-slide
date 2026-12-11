@@ -75,24 +75,27 @@ section { margin-bottom: 40px; }
 .note { color: var(--muted); margin-top: 12px; max-width: 42em; }
 ol.topics { list-style: none; border-top: 1px solid var(--border); }
 ol.topics li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  padding: 10px 2px;
+  display: grid;
+  grid-template-columns: 2.9em minmax(0, 1fr);
+  gap: 2px 14px;
+  padding: 12px 2px;
   border-bottom: 1px solid var(--border);
 }
-.num { font-family: var(--mono); font-size: 14px; color: var(--muted); min-width: 2.9em; }
-.title { flex: 1 1 14em; min-width: 0; }
-.state { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.num { font-family: var(--mono); font-size: 14px; color: var(--muted); padding-top: 0.25em; }
+.body { min-width: 0; }
+.t { font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 7px; margin-left: 8px; white-space: nowrap; vertical-align: 0.1em; }
+.desc { color: var(--text); font-size: 16px; line-height: 1.5; margin-top: 2px; }
+.meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.meta a { font-family: var(--body); font-size: 15px; }
 a { color: var(--accent); text-underline-offset: 3px; font-weight: 500; }
 a:hover { color: var(--text); }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.case .state { color: var(--accent); }
 footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--border); padding-top: 16px; }
 @media (max-width: 480px) {
   body { font-size: 17px; padding: 28px 16px 40px; }
-  .num { min-width: 2.9em; }
+  ol.topics li { grid-template-columns: 2.4em minmax(0, 1fr); gap: 2px 10px; }
+  .t { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
@@ -106,36 +109,127 @@ footer { color: var(--muted); font-size: 15px; border-top: 1px solid var(--borde
   <p class="sub">Dall'idea al risultato, con l'aiuto degli agenti di programmazione.</p>
   <p class="school">Per i docenti di informatica e l'ufficio tecnico dell'ITTS "Belluzzi-Da Vinci". Lo tiene Thomas Casali.</p>
 
-  <section aria-labelledby="arg">
-    <h2 id="arg">Gli argomenti</h2>
+  <section aria-labelledby="intro">
+    <h2 id="intro">Introduzione</h2>
     <ol class="topics">
-      <li><span class="num">›</span><span class="title"><a href="introduzione/slide.html">Introduzione: il sistema dietro il corso</a></span><span class="state"></span></li>
-      <li><span class="num">1</span><span class="title"><a href="argomento-1/slide.html">Dal chatbot all'agente</a></span><span class="state"><a href="materiali/argomento-1/index.html">materiali</a></span></li>
-      <li><span class="num">2</span><span class="title"><a href="argomento-2/slide.html">Installare l'agente</a></span><span class="state"><a href="materiali/argomento-2/index.html">materiali</a></span></li>
-      <li><span class="num">2bis</span><span class="title"><a href="https://thomascasali.github.io/presentazione-memoteca/" target="_blank" rel="noopener">Memoteca: il sistema nel dettaglio</a></span><span class="state">slide esterne</span></li>
-      <li><span class="num">2ter</span><span class="title"><a href="argomento-2ter/slide.html">Come si scrive un buon prompt</a></span><span class="state"></span></li>
-      <li><span class="num">3</span><span class="title"><a href="argomento-3/slide.html">Git come rete di sicurezza</a></span><span class="state"><a href="materiali/argomento-3/index.html">materiali</a></span></li>
-      <li><span class="num">4</span><span class="title"><a href="argomento-4/slide.html">Dalla richiesta vaga ai requisiti</a></span><span class="state"><a href="materiali/argomento-4/index.html">materiali</a></span></li>
-      <li><span class="num">5</span><span class="title"><a href="argomento-5/slide.html">Istruzioni persistenti: CLAUDE.md e AGENTS.md</a></span><span class="state"><a href="materiali/argomento-5/index.html">materiali</a></span></li>
-      <li><span class="num">6</span><span class="title"><a href="argomento-6/slide.html">Test e debugging con l'agente</a></span><span class="state"><a href="materiali/argomento-6/index.html">materiali</a></span></li>
-      <li><span class="num">7</span><span class="title"><a href="argomento-7/slide.html">Sicurezza: segreti, dipendenze, prompt injection</a></span><span class="state"><a href="materiali/argomento-7/index.html">materiali</a></span></li>
-      <li><span class="num">8</span><span class="title"><a href="argomento-8/slide.html">Skill e subagenti revisori</a></span><span class="state"><a href="materiali/argomento-8/index.html">materiali</a></span></li>
-      <li><span class="num">9</span><span class="title"><a href="argomento-9/slide.html">Hook e MCP</a></span><span class="state"><a href="materiali/argomento-9/index.html">materiali</a></span></li>
-      <li><span class="num">10</span><span class="title"><a href="argomento-10/slide.html">OpenCode e LiteLLM</a></span><span class="state"><a href="materiali/argomento-10/index.html">materiali</a></span></li>
-      <li><span class="num">11</span><span class="title"><a href="argomento-11/slide.html">Costi e contesto</a></span><span class="state"><a href="materiali/argomento-11/index.html">materiali</a></span></li>
-      <li class="case"><span class="num">12</span><span class="title"><a href="argomento-12/slide.html">Caso di studio: il rilascio mobile in autopilota</a></span><span class="state">caso di studio</span></li>
-      <li class="case"><span class="num">13</span><span class="title"><a href="argomento-13/slide.html">Caso di studio: l'helpdesk email in autopilota</a></span><span class="state">caso di studio</span></li>
-      <li><span class="num">14</span><span class="title"><a href="argomento-14/slide.html">Il racconto: come sono nati il metodo e i portali</a></span><span class="state">facoltativo · <a href="materiali/argomento-14/index.html">materiali</a></span></li>
-      <li><span class="num">15</span><span class="title"><a href="argomento-15/slide.html">Agenti sempre attivi: OpenBot, dots, Muse</a></span><span class="state">approfondimento</span></li>
+      <li><span class="num">›</span><div class="body">
+        <a class="t" href="introduzione/slide.html">Introduzione: il sistema dietro il corso</a>
+        <p class="desc">La mappa del sistema di lavoro del docente: base di conoscenza, agenti, revisore, portali della scuola.</p>
+      </div></li>
     </ol>
-    <p class="note">Ogni argomento si segue anche da solo. Per cominciare: l'argomento 1, poi il 2 per installare gli agenti sul proprio PC; dopo il 2, chi ha installato Memoteca trova nel 2bis le sue slide, e il 2ter spiega come si scrive un buon prompt; l'argomento 14 è facoltativo. I due casi di studio vanno in sequenza: prima il rilascio mobile, poi l'helpdesk. L'argomento 15 conviene dopo l'8 e il 9.</p>
+  </section>
+
+  <section aria-labelledby="percorso">
+    <h2 id="percorso">Il percorso</h2>
+    <ol class="topics">
+      <li><span class="num">1</span><div class="body">
+        <a class="t" href="01-chatbot-agente/slide.html">Dal chatbot all'agente</a>
+        <p class="desc">La stessa richiesta a un chatbot e a un agente, il ciclo dell'agente, l'harness, Google AI Studio e la prima prova dal vivo.</p>
+        <p class="meta"><a href="materiali/01-chatbot-agente/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">2</span><div class="body">
+        <a class="t" href="02-installare/slide.html">Installare l'agente</a>
+        <p class="desc">Claude Code e OpenCode sul PC del laboratorio, collegati al proxy con la chiave personale; permessi e modalità.</p>
+        <p class="meta"><span>conviene dopo il 1</span> <a href="materiali/02-installare/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">3</span><div class="body">
+        <a class="t" href="https://thomascasali.github.io/presentazione-memoteca/" target="_blank" rel="noopener">Memoteca: il sistema nel dettaglio</a> <span class="tag">slide esterne</span>
+        <p class="desc">Memoria condivisa fra progetti, squadra di agenti e revisore obbligatorio, nelle slide pubbliche di Memoteca.</p>
+        <p class="meta"><span>conviene dopo il 2, con Memoteca installata</span></p>
+      </div></li>
+      <li><span class="num">4</span><div class="body">
+        <a class="t" href="04-prompt/slide.html">Come si scrive un buon prompt</a>
+        <p class="desc">Le parti di un buon prompt lette su prompt veri: quando serve uno lungo e quando basta una riga.</p>
+        <p class="meta"><span>conviene dopo il 2</span></p>
+      </div></li>
+      <li><span class="num">5</span><div class="body">
+        <a class="t" href="05-git/slide.html">Git come rete di sicurezza</a>
+        <p class="desc">git status e git diff per leggere cosa ha fatto l'agente prima di accettarlo; commit, ramo di lavoro, ritorno indietro.</p>
+        <p class="meta"><span>conviene dopo il 1</span> <a href="materiali/05-git/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">6</span><div class="body">
+        <a class="t" href="06-requisiti/slide.html">Dalla richiesta vaga ai requisiti</a>
+        <p class="desc">Requisiti e criteri di accettazione; modalità piano per far esplorare il repository e spezzare il lavoro in passi verificabili.</p>
+        <p class="meta"><span>conviene dopo il 1</span> <a href="materiali/06-requisiti/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">7</span><div class="body">
+        <a class="t" href="07-istruzioni/slide.html">Istruzioni persistenti: CLAUDE.md e AGENTS.md</a>
+        <p class="desc">Il contesto utile è quello pertinente, non il più lungo: che cosa scrivere nei file di istruzioni del progetto.</p>
+        <p class="meta"><span>conviene dopo il 1 e il 6</span> <a href="materiali/07-istruzioni/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">8</span><div class="body">
+        <a class="t" href="08-test/slide.html">Test e debugging con l'agente</a>
+        <p class="desc">Un test che fallisce guida la correzione; quando sbaglia il test e quando il codice; l'agente che indebolisce i test.</p>
+        <p class="meta"><span>conviene dopo il 1 e il 5</span> <a href="materiali/08-test/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">9</span><div class="body">
+        <a class="t" href="09-sicurezza/slide.html">Sicurezza: segreti, dipendenze, prompt injection</a>
+        <p class="desc">Segreti nel codice, dipendenze aggiunte senza motivo, comandi distruttivi, istruzioni nascoste in file e pagine.</p>
+        <p class="meta"><span>conviene dopo il 1</span> <a href="materiali/09-sicurezza/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">10</span><div class="body">
+        <a class="t" href="10-skill-subagenti/slide.html">Skill e subagenti revisori</a>
+        <p class="desc">Come funzionano skill e subagenti, e perché due agenti che concordano non dimostrano che il codice è giusto.</p>
+        <p class="meta"><span>conviene dopo il 7</span> <a href="materiali/10-skill-subagenti/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">11</span><div class="body">
+        <a class="t" href="11-hook-mcp/slide.html">Hook e MCP</a>
+        <p class="desc">Gli hook come controlli deterministici agganciati agli eventi; MCP per collegare strumenti e dati, con i permessi che si porta dietro.</p>
+        <p class="meta"><span>conviene dopo il 1 e il 7</span> <a href="materiali/11-hook-mcp/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">12</span><div class="body">
+        <a class="t" href="12-opencode-litellm/slide.html">OpenCode e LiteLLM</a>
+        <p class="desc">Gli stessi concetti in un secondo strumento, il proxy che collega gli agenti ai modelli, un subagente revisore per OpenCode.</p>
+        <p class="meta"><span>conviene dopo il 1, il 7 e il 10</span> <a href="materiali/12-opencode-litellm/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">13</span><div class="body">
+        <a class="t" href="13-costi-contesto/slide.html">Costi e contesto</a>
+        <p class="desc">Token, contesto che si riempie, scelta del modello e stima dei costi di una sessione; l'incidente di Argo Briefing.</p>
+        <p class="meta"><span>conviene dopo il 1</span> <a href="materiali/13-costi-contesto/index.html">materiali</a></p>
+      </div></li>
+    </ol>
+    <p class="note">Gli argomenti dall'1 al 13 sono in ordine di percorso e ognuno si segue anche da solo. Per cominciare: l'1, poi il 2 per installare gli agenti sul proprio PC. «Conviene dopo» è un consiglio, non un obbligo.</p>
+  </section>
+
+  <section aria-labelledby="appr">
+    <h2 id="appr">Approfondimenti</h2>
+    <ol class="topics">
+      <li><span class="num">A</span><div class="body">
+        <a class="t" href="a-rilascio-mobile/slide.html">Caso di studio: il rilascio mobile in autopilota</a>
+        <p class="desc">Una catena di rilascio con cancelli di verifica e gli errori pagati per costruirla.</p>
+        <p class="meta"><span>conviene dopo gli argomenti 10-13</span></p>
+      </div></li>
+      <li><span class="num">B</span><div class="body">
+        <a class="t" href="b-helpdesk/slide.html">Caso di studio: l'helpdesk email in autopilota</a>
+        <p class="desc">Un agente che gira da solo su mail di assistenza, cioè su input non fidati: guardie, prova a secco, privacy.</p>
+        <p class="meta"><span>conviene dopo il 9, l'11 e l'A</span></p>
+      </div></li>
+      <li><span class="num">C</span><div class="body">
+        <a class="t" href="c-agenti-sempre-attivi/slide.html">Agenti sempre attivi: OpenBot, dots, Muse</a>
+        <p class="desc">Gli agenti che restano attivi in background e il metodo per valutare uno strumento nuovo: licenza, permessi, dichiarato contro verificato.</p>
+        <p class="meta"><span>conviene dopo il 10 e l'11</span></p>
+      </div></li>
+      <li><span class="num">D</span><div class="body">
+        <a class="t" href="d-racconto/slide.html">Il racconto: come sono nati il metodo e i portali</a> <span class="tag">facoltativo</span>
+        <p class="desc">Come sono nati il metodo di lavoro con Claude Code e i portali della scuola, dal prompt iniziale in poi.</p>
+        <p class="meta"><a href="materiali/d-racconto/index.html">materiali</a></p>
+      </div></li>
+    </ol>
+    <p class="note">Fuori dal percorso: si scelgono per curiosità o per lavoro. Hanno una lettera e non un numero, così un nuovo approfondimento non cambia quelli già dati.</p>
   </section>
 
   <section aria-labelledby="lab">
-    <h2 id="lab">Il progetto personale</h2>
+    <h2 id="lab">Laboratorio-progetto</h2>
     <ol class="topics">
-      <li><span class="num">P</span><span class="title"><a href="laboratorio-progetto/slide.html">Laboratorio-progetto</a></span><span class="state">laboratorio · <a href="materiali/laboratorio-progetto/index.html">schede</a></span></li>
-      <li><span class="num">D</span><span class="title"><a href="materiali/dispensa/index.html">Dispensa e glossario</a></span><span class="state">tutti gli argomenti</span></li>
+      <li><span class="num">›</span><div class="body">
+        <a class="t" href="laboratorio-progetto/slide.html">Laboratorio-progetto</a>
+        <p class="desc">Ognuno porta il proprio progetto dall'idea al risultato, con revisione a coppie.</p>
+        <p class="meta"><a href="materiali/laboratorio-progetto/index.html">materiali</a></p>
+      </div></li>
+      <li><span class="num">›</span><div class="body">
+        <a class="t" href="materiali/dispensa/index.html">Dispensa e glossario</a>
+        <p class="desc">Una sezione per ogni argomento, con i comandi da copiare, e il glossario dei termini.</p>
+      </div></li>
     </ol>
     <p class="note">Ognuno sviluppa un proprio progetto lungo tutto il corso, partendo dalla scheda del progetto. Tutti i dati e il codice degli esercizi sono inventati.</p>
   </section>

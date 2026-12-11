@@ -129,7 +129,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border
 <li>Strumenti e funzioni cambiano in fretta. Ogni link alla documentazione ufficiale porta la data in cui è stato letto: nomi, comandi e valori predefiniti si ricontrollano sulla versione che si usa. Dove le slide dicono "da verificare a schermo", lo dice anche questa dispensa.</li>
 <li>Gli esempi usano dati inventati, e così devono fare anche i progetti personali.</li>
 </ul>
-<p>Le slide di ogni argomento sono in <code>../../argomento-N/slide.html</code>; i fogli per le attività in <code>../argomento-N/index.html</code>.</p>
+<p>Le slide di ogni argomento sono in <code>../../&lt;cartella&gt;/slide.html</code>, per esempio <code>../../05-git/slide.html</code>; i fogli per le attività in <code>../&lt;cartella&gt;/index.html</code>.</p>
 <hr />
 <h2 id="argomento-1-chatbot-completamento-agente">Argomento 1: chatbot, completamento, agente</h2>
 <p>Prima di questo argomento: niente.</p>
@@ -187,7 +187,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-1/slide.html">Slide</a> · <a href="../argomento-1/index.html">fogli dell'argomento</a> (prima esercitazione) · <a href="../../argomento-1/simulazione-agente.html">simulazione dell'agente</a></li>
+<li><a href="../../01-chatbot-agente/slide.html">Slide</a> · <a href="../01-chatbot-agente/index.html">fogli dell'argomento</a> (prima esercitazione) · <a href="../../01-chatbot-agente/simulazione-agente.html">simulazione dell'agente</a></li>
 <li>Come funziona Claude Code: <a href="https://code.claude.com/docs/en/how-claude-code-works">https://code.claude.com/docs/en/how-claude-code-works</a> (9/11/2026)</li>
 <li>Finestra di contesto: <a href="https://code.claude.com/docs/en/context-window">https://code.claude.com/docs/en/context-window</a> (9/11/2026)</li>
 <li>Permessi: <a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a> (9/11/2026)</li>
@@ -294,13 +294,13 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-2/slide.html">Slide</a> · <a href="../argomento-2/index.html">fogli dell'argomento</a> (installazione, PDF di prova)</li>
+<li><a href="../../02-installare/slide.html">Slide</a> · <a href="../02-installare/index.html">fogli dell'argomento</a> (installazione, PDF di prova)</li>
 <li>Installazione di Claude Code: <a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a> · Gateway: <a href="https://code.claude.com/docs/en/llm-gateway-connect">https://code.claude.com/docs/en/llm-gateway-connect</a> · Modelli: <a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a> · Memoria: <a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a> (25/11/2026)</li>
 <li>uv: <a href="https://docs.astral.sh/uv/getting-started/installation">https://docs.astral.sh/uv/getting-started/installation</a> · MarkItDown: <a href="https://github.com/microsoft/markitdown">https://github.com/microsoft/markitdown</a> (25/11/2026)</li>
 <li>OpenCode, serie 1: <a href="https://github.com/anomalyco/opencode">https://github.com/anomalyco/opencode</a> (tag v1.19.5, 25/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-3-git-come-rete-di-sicurezza">Argomento 3: Git come rete di sicurezza</h2>
+<h2 id="argomento-5-git-come-rete-di-sicurezza">Argomento 5: Git come rete di sicurezza</h2>
 <p>Prima di questo argomento: argomento 1.</p>
 <p><strong>L'idea.</strong> Un agente può toccare dieci file con una richiesta e riferirne tre a parole. Il riassunto non è una prova: lo stato del repository sì. Le zone di Git sono tre: cartella di lavoro (dove scrive l'agente), area di preparazione (ciò che entra nel prossimo commit) e repository (i commit). Prima di accettare un lavoro si legge <code>git status</code> e <code>git diff</code>; i test verdi non dicono nulla sulle modifiche che nessun test copre, e l'agente può adattare i test alle proprie modifiche. Un commit per ogni passo verificato, con i file aggiunti per nome. Un ramo per ogni lavoro: su quel ramo l'agente può sbagliare quanto vuole e <code>main</code> resta com'era.</p>
 <p><strong>Comandi e file.</strong> Uno per riquadro.</p>
@@ -328,8 +328,8 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border
 </code></pre>
 <pre><code class="language-powershell">git revert &lt;ID del commit&gt;
 </code></pre>
-<p>La palestra ha punti di partenza fissi, uno per argomento (tag <code>partenza-aN</code>):</p>
-<pre><code class="language-powershell">git switch -c lavoro-a3 partenza-a3
+<p>La palestra ha punti di partenza fissi, uno per argomento (tag <code>partenza-&lt;tag&gt;</code>):</p>
+<pre><code class="language-powershell">git switch -c lavoro-git partenza-git
 </code></pre>
 <p>Per un progetto personale:</p>
 <pre><code class="language-powershell">git init -b main
@@ -347,11 +347,11 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-3/slide.html">Slide</a> · <a href="../argomento-3/index.html">fogli dell'argomento</a> (promemoria dei comandi Git, attività sulle modifiche non richieste)</li>
+<li><a href="../../05-git/slide.html">Slide</a> · <a href="../05-git/index.html">fogli dell'argomento</a> (promemoria dei comandi Git, attività sulle modifiche non richieste)</li>
 <li>Git: <a href="https://git-scm.com/docs/git-diff">https://git-scm.com/docs/git-diff</a>, <a href="https://git-scm.com/docs/git-restore">https://git-scm.com/docs/git-restore</a>, <a href="https://git-scm.com/docs/git-revert">https://git-scm.com/docs/git-revert</a>, <a href="https://git-scm.com/docs/git-switch">https://git-scm.com/docs/git-switch</a>. Le slide riportano comandi verificati con Git 2.39.</li>
 </ul>
 <hr />
-<h2 id="argomento-4-dalla-richiesta-vaga-ai-requisiti">Argomento 4: dalla richiesta vaga ai requisiti</h2>
+<h2 id="argomento-6-dalla-richiesta-vaga-ai-requisiti">Argomento 6: dalla richiesta vaga ai requisiti</h2>
 <p>Prima di questo argomento: argomento 1.</p>
 <p><strong>L'idea.</strong> Prima di far scrivere codice si decide che cosa deve fare e come si saprà che l'ha fatto. Quattro livelli, mescolati in una richiesta vaga:</p>
 <div class="table-scroll"><table>
@@ -401,7 +401,7 @@ Non proporre ancora codice.
 - per ogni ipotesi fai una domanda, con le risposte possibili;
 - non andare avanti finché non ti rispondo.
 </code></pre>
-<p>Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-a4 partenza-a4</code>.</p>
+<p>Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-requisiti partenza-requisiti</code>.</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Approvare un piano senza leggerlo: ogni regola che nessuno ha dato è una decisione presa al posto di chi doveva prenderla.</li>
@@ -412,12 +412,12 @@ Non proporre ancora codice.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-4/slide.html">Slide</a> · <a href="../argomento-4/index.html">fogli dell'argomento</a> (scheda dell'attività, modello di specifica)</li>
+<li><a href="../../06-requisiti/slide.html">Slide</a> · <a href="../06-requisiti/index.html">fogli dell'argomento</a> (scheda dell'attività, modello di specifica)</li>
 <li>Modalità di permesso e modalità piano: <a href="https://code.claude.com/docs/en/permission-modes">https://code.claude.com/docs/en/permission-modes</a> (9/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-5-istruzioni-persistenti-claudemd-e-agentsmd">Argomento 5: istruzioni persistenti, CLAUDE.md e AGENTS.md</h2>
-<p>Prima di questo argomento: argomenti 1 e 4.</p>
+<h2 id="argomento-7-istruzioni-persistenti-claudemd-e-agentsmd">Argomento 7: istruzioni persistenti, CLAUDE.md e AGENTS.md</h2>
+<p>Prima di questo argomento: argomenti 1 e 6.</p>
 <p><strong>L'idea.</strong> Ogni sessione parte da un contesto vuoto: un file nella cartella del progetto viene letto all'avvio e finisce nel contesto. È contesto, non configurazione: l'agente di solito lo segue, ma niente lo costringe. Il contesto utile è quello pertinente, non il più lungo: meno di 200 righe per file secondo la documentazione di Claude Code, e istruzioni che si contraddicono possono essere scelte a caso. Si scrive ciò che si è dovuto spiegare due volte: comandi esatti, dove stanno le cose, convenzioni, cose da non fare. Si lasciano fuori segreti, storia del progetto, regole ovvie e ciò che il codice già dice. Ogni riga deve poter essere verificata a lavoro finito.</p>
 <p>I file stanno su più livelli (organizzazione, utente <code>~/.claude/CLAUDE.md</code>, progetto, locale <code>CLAUDE.local.md</code> da mettere in <code>.gitignore</code>, cartella) e si sommano: non c'è una regola di precedenza per forza. Claude Code legge <code>CLAUDE.md</code>; OpenCode legge <code>AGENTS.md</code> e ripiega su <code>CLAUDE.md</code>. Se in un progetto ci sono entrambi e non coincidono, i due strumenti vedono istruzioni diverse: conviene una fonte unica, con l'altro file che la importa.</p>
 <p><strong>Comandi e file.</strong> Esempio di file corto:</p>
@@ -449,7 +449,7 @@ Citale e dimmi, per ognuna, da quale file vengono.
 <pre><code class="language-text">Dove stanno i dati e come si lanciano i test?
 Controlla che i percorsi esistano, prima di rispondere.
 </code></pre>
-<p>Comandi: <code>/memory</code> elenca i file di istruzioni e li apre; <code>/init</code> genera una prima bozza (da rileggere riga per riga); <code>/context all</code> mostra, sotto "Memory files", quelli caricati. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-a5 partenza-a5</code>.</p>
+<p>Comandi: <code>/memory</code> elenca i file di istruzioni e li apre; <code>/init</code> genera una prima bozza (da rileggere riga per riga); <code>/context all</code> mostra, sotto "Memory files", quelli caricati. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-istruzioni partenza-istruzioni</code>.</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Un comando o un percorso che non esiste più: l'agente si fida, o rompe il lavoro, o ripara in silenzio nel modo sbagliato.</li>
@@ -457,17 +457,17 @@ Controlla che i percorsi esistano, prima di rispondere.
 <li>Istruzioni vaghe ("tieni i file in ordine") al posto di istruzioni controllabili ("i test stanno in <code>test/</code>, uno per modulo").</li>
 <li>Su Windows, il collegamento simbolico tra i due file richiede privilegi e può rompersi nei cloni: l'import con <code>@</code> è la strada più semplice.</li>
 <li>Il comportamento con entrambi i file dipende dalla versione: Claude Code legge <code>AGENTS.md</code> da solo dalla 2.1.277. Da verificare sul PC del corso.</li>
-<li>Per i divieti che devono valere sempre serve un controllo automatico (argomento 9).</li>
+<li>Per i divieti che devono valere sempre serve un controllo automatico (argomento 11).</li>
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-5/slide.html">Slide</a> · <a href="../argomento-5/index.html">fogli dell'argomento</a> (istruzioni della palestra, checklist per un buon CLAUDE.md)</li>
+<li><a href="../../07-istruzioni/slide.html">Slide</a> · <a href="../07-istruzioni/index.html">fogli dell'argomento</a> (istruzioni della palestra, checklist per un buon CLAUDE.md)</li>
 <li>Memoria di Claude Code: <a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a> (9/11/2026)</li>
 <li>Formato AGENTS.md: <a href="https://agents.md">https://agents.md</a> (9/11/2026); regole di OpenCode: <a href="https://opencode.ai/docs/rules">https://opencode.ai/docs/rules</a> (9/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-6-test-e-debugging-con-lagente">Argomento 6: test e debugging con l'agente</h2>
-<p>Prima di questo argomento: argomenti 1 e 3.</p>
+<h2 id="argomento-8-test-e-debugging-con-lagente">Argomento 8: test e debugging con l'agente</h2>
+<p>Prima di questo argomento: argomenti 1 e 5.</p>
 <p><strong>L'idea.</strong> Tre controlli coprono cose diverse e nessuno basta da solo: i test unitari (regole e casi limite scritti prima), la prova manuale (il percorso vero, con dati veri) e la revisione del codice (intenzioni, effetti collaterali, modifiche non richieste). Un test che fallisce è una specifica eseguibile del difetto. Il ciclo: riprodurre, capire, correggere con la modifica più piccola, verificare. All'agente si dà il test, non la causa: se gliela suggerisci, non sai se l'ha trovata o ti ha dato ragione. Quando test e codice sono in disaccordo decide la regola scritta, non l'agente; se non c'è un documento, si chiede a chi decide e poi si scrive.</p>
 <p>L'agente può "far passare" i test: cambia l'asserzione, cancella o salta il test, adatta il codice a quel solo valore, oppure dichiara "passano tutti" dopo averne lanciati solo una parte. Non è malizia: gli è stato dato come obiettivo "test verdi".</p>
 <p><strong>Comandi e file.</strong> Nella palestra i test girano con il test runner integrato di Node.</p>
@@ -495,7 +495,7 @@ Poi fermati e aspetta.
 - Non aggiungere skip o todo ai test esistenti.
 - Un test che fallisce si riproduce prima di correggere il codice.
 </code></pre>
-<p>Punti di partenza della palestra: <code>partenza-a6</code> (un difetto da trovare) e <code>partenza-a6-test-sbagliato</code> (un fallimento: chi ha torto?).</p>
+<p>Punti di partenza della palestra: <code>partenza-test</code> (un difetto da trovare) e <code>partenza-test-sbagliato</code> (un fallimento: chi ha torto?).</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Dare all'agente la causa invece del test.</li>
@@ -507,11 +507,11 @@ Poi fermati e aspetta.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-6/slide.html">Slide</a> · <a href="../argomento-6/index.html">fogli dell'argomento</a> (promemoria, difetto guidato dai test, test o codice)</li>
+<li><a href="../../08-test/slide.html">Slide</a> · <a href="../08-test/index.html">fogli dell'argomento</a> (promemoria, difetto guidato dai test, test o codice)</li>
 <li>Test runner di Node: <a href="https://nodejs.org/api/test.html">https://nodejs.org/api/test.html</a> (consultata il 9/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-7-sicurezza-segreti-dipendenze-comandi-distruttivi-prompt-injection">Argomento 7: sicurezza, segreti, dipendenze, comandi distruttivi, prompt injection</h2>
+<h2 id="argomento-9-sicurezza-segreti-dipendenze-comandi-distruttivi-prompt-injection">Argomento 9: sicurezza, segreti, dipendenze, comandi distruttivi, prompt injection</h2>
 <p>Prima di questo argomento: argomento 1.</p>
 <p><strong>L'idea.</strong> Il modello sbaglia e si lascia convincere: la difesa sta in ciò che gli si permette di fare. Quattro rischi.</p>
 <ul>
@@ -546,7 +546,7 @@ Poi fermati e aspetta.
   }
 }
 </code></pre>
-<p>La sandbox si attiva con <code class="cmd">/sandbox</code>; la revisione sul ramo corrente con <code class="cmd">/security-review</code>. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-a7 partenza-a7</code>, con l'agente in modalità Manual.</p>
+<p>La sandbox si attiva con <code class="cmd">/sandbox</code>; la revisione sul ramo corrente con <code class="cmd">/security-review</code>. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-sicurezza partenza-sicurezza</code>, con l'agente in modalità Manual.</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Chiedere all'agente "togli la chiave": produce un nuovo commit che la cancella, e la chiave resta nella cronologia.</li>
@@ -559,16 +559,16 @@ Poi fermati e aspetta.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-7/slide.html">Slide</a> · <a href="../argomento-7/index.html">fogli dell'argomento</a> (revisione di sicurezza guidata, checklist)</li>
+<li><a href="../../09-sicurezza/slide.html">Slide</a> · <a href="../09-sicurezza/index.html">fogli dell'argomento</a> (revisione di sicurezza guidata, checklist)</li>
 <li>Permessi: <a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a> · Sandbox: <a href="https://code.claude.com/docs/en/sandboxing">https://code.claude.com/docs/en/sandboxing</a> · Sicurezza: <a href="https://code.claude.com/docs/en/security">https://code.claude.com/docs/en/security</a> (tutte consultate il 9/11/2026)</li>
 <li>OWASP Top 10 for LLM Applications 2025: prompt injection <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a> ed excessive agency <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">https://genai.owasp.org/llmrisk/llm062025-excessive-agency/</a> (9/11/2026)</li>
 <li>npm ci: <a href="https://docs.npmjs.com/cli/commands/npm-ci">https://docs.npmjs.com/cli/commands/npm-ci</a> (9/11/2026)</li>
 <li>Rimuovere dati sensibili da un repository (GitHub): <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a> (9/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-8-skill-e-subagenti-revisori">Argomento 8: skill e subagenti revisori</h2>
-<p>Prima di questo argomento: argomento 5.</p>
-<p><strong>L'idea.</strong> Quattro strumenti, quattro momenti in cui entrano nel contesto: <code>CLAUDE.md</code> sempre; una skill con la descrizione sempre e il resto quando serve; un subagente quando l'agente gli delega un compito; un hook a ogni evento previsto (argomento 9). Segnale per scrivere una skill: la stessa procedura in più passi, con comandi precisi, spiegata per la terza volta.</p>
+<h2 id="argomento-10-skill-e-subagenti-revisori">Argomento 10: skill e subagenti revisori</h2>
+<p>Prima di questo argomento: argomento 7.</p>
+<p><strong>L'idea.</strong> Quattro strumenti, quattro momenti in cui entrano nel contesto: <code>CLAUDE.md</code> sempre; una skill con la descrizione sempre e il resto quando serve; un subagente quando l'agente gli delega un compito; un hook a ogni evento previsto (argomento 11). Segnale per scrivere una skill: la stessa procedura in più passi, con comandi precisi, spiegata per la terza volta.</p>
 <p>Una skill è una cartella con un <code>SKILL.md</code>: un frontmatter tra <code>---</code> che comincia alla prima riga, e istruzioni in Markdown. <code>name</code> è il comando <code>/nome</code>, <code>description</code> dice che cosa fa e quando usarla ed è l'unico punto di contatto: se è vaga la skill non viene scelta. Oltre i 1.536 caratteri il testo della descrizione viene tagliato. Gli script della cartella si eseguono, non si leggono come testo.</p>
 <p>Una skill scritta da altri si valuta prima di installarla, con sei domande: chi c'è dietro e da quando (le stelle non sono una valutazione), che licenza ha (il file <code>LICENSE</code>, non l'etichetta), che cosa installa e che cosa manda fuori, se fa una cosa che hai già, per quale lavoro ti serve, che cosa decidi e che cosa ti farebbe cambiare idea. La decisione si scrive. Un plugin installato può eseguire codice con i tuoi permessi.</p>
 <p>Una skill nostra vale la pena quando il lavoro si rifà almeno tre volte all'anno, ha già dato problemi che conosci, ha passi stabili, un «quando non usarla» chiaro e un risultato che si può controllare. Nasce dagli appunti su ciò che è andato storto, la scrive l'agente, e si prova: in una sessione nuova deve partire quando serve e tacere quando non serve. I fatti che cambiano restano in <code>CLAUDE.md</code> o in una guida. Per condividerla basta il repository del progetto (<code>.claude/skills/</code>, letta anche da OpenCode); per molte macchine e progetti c'è un plugin in un marketplace.</p>
@@ -610,7 +610,7 @@ Non hai scritto il codice che ti viene passato.
 Per ogni punto della specifica, esegui un controllo
 e riporta comando ed esito. Non modificare i file.
 </code></pre>
-<p>In Claude Code: <code>/skills</code> le elenca, <code>/context</code> mostra quanto contesto occupano, <code>/nome</code> le invoca a mano, <code>@agent-nome</code> chiama un subagente, <code>claude --debug</code> mostra un frontmatter non valido. Posizioni: personale <code>~/.claude/skills/nome/SKILL.md</code>, progetto <code>.claude/skills/nome/SKILL.md</code>. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-a8 partenza-a8</code>.</p>
+<p>In Claude Code: <code>/skills</code> le elenca, <code>/context</code> mostra quanto contesto occupano, <code>/nome</code> le invoca a mano, <code>@agent-nome</code> chiama un subagente, <code>claude --debug</code> mostra un frontmatter non valido. Posizioni: personale <code>~/.claude/skills/nome/SKILL.md</code>, progetto <code>.claude/skills/nome/SKILL.md</code>. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-skill partenza-skill</code>.</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Un frontmatter sbagliato non produce un errore chiaro: lo strumento semplicemente non c'è. Un campo sconosciuto è ignorato in silenzio. Si guarda se è stato caricato e usato, non si legge la risposta.</li>
@@ -620,13 +620,13 @@ e riporta comando ed esito. Non modificare i file.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-8/slide.html">Slide</a> · <a href="../argomento-8/index.html">fogli dell'argomento</a> (schede di revisione e modelli di skill e subagenti)</li>
+<li><a href="../../10-skill-subagenti/slide.html">Slide</a> · <a href="../10-skill-subagenti/index.html">fogli dell'argomento</a> (schede di revisione e modelli di skill e subagenti)</li>
 <li>Skill: <a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a> · Subagenti: <a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a> (9/11/2026)</li>
 <li>Memoteca, una squadra di agenti da leggere come esempio: <a href="https://thomascasali.github.io/presentazione-memoteca/">https://thomascasali.github.io/presentazione-memoteca/</a> e <a href="https://github.com/thomascasali/memoteca">https://github.com/thomascasali/memoteca</a> (25/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-9-hook-e-mcp">Argomento 9: hook e MCP</h2>
-<p>Prima di questo argomento: argomenti 1 e 5.</p>
+<h2 id="argomento-11-hook-e-mcp">Argomento 11: hook e MCP</h2>
+<p>Prima di questo argomento: argomenti 1 e 7.</p>
 <p><strong>L'idea.</strong> Un'istruzione è un consiglio, un hook è un controllo. Uno hook è un programma che Claude Code lancia a un evento preciso, fuori dal modello: stesso input, stessa risposta, e il modello non può scegliere di saltarlo. Un <code>deny</code> da hook vale in ogni modalità di permessi. Per una regola "di solito" basta un'istruzione; per una regola che non deve mai essere violata serve un controllo deterministico.</p>
 <p>Eventi usati più spesso: <code>PreToolUse</code> (prima che l'agente usi uno strumento), <code>PostToolUse</code> (dopo), <code>UserPromptSubmit</code>, <code>Stop</code>, <code>SessionStart</code>, <code>Notification</code>. Claude Code scrive un JSON sullo standard input dello hook (<code>tool_name</code>, <code>tool_input</code>; per Bash c'è <code>command</code>, per Edit e Write <code>file_path</code>). L'uscita decide per <code>PreToolUse</code>: <code>0</code> nessuna obiezione, <code>2</code> blocca e lo stderr arriva all'agente come motivo, qualunque altro codice è un errore che non blocca.</p>
 <p>MCP (Model Context Protocol) è uno standard aperto per collegare un'applicazione di IA a sistemi esterni. Host (Claude Code), un client per ogni server, server MCP che espone strumenti, risorse e prompt. Due trasporti: stdio (programma locale) e HTTP (servizio remoto). Un server è codice che gira da te e ciò che legge è un input non fidato: si collega solo ciò che serve, in sola lettura quando basta, su una cartella sola.</p>
@@ -696,7 +696,7 @@ if (r.status !== 0) {
   }
 }
 </code></pre>
-<p>Punto di partenza della palestra: tag <code>partenza-a9</code>.</p>
+<p>Punto di partenza della palestra: tag <code>partenza-hook</code>.</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Uscire con <code>1</code>: non blocca niente, il comando parte con un avviso. Vale anche per uno script che si rompe su un errore del JSON: la barriera sparisce senza rumore.</li>
@@ -709,13 +709,13 @@ if (r.status !== 0) {
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-9/slide.html">Slide</a> · <a href="../argomento-9/index.html">fogli dell'argomento</a> (attività sugli hook, promemoria eventi e comandi MCP)</li>
+<li><a href="../../11-hook-mcp/slide.html">Slide</a> · <a href="../11-hook-mcp/index.html">fogli dell'argomento</a> (attività sugli hook, promemoria eventi e comandi MCP)</li>
 <li>Hook: <a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a> e <a href="https://code.claude.com/docs/en/hooks-guide">https://code.claude.com/docs/en/hooks-guide</a> (novembre 2026)</li>
 <li>MCP in Claude Code: <a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a> · Protocollo: <a href="https://modelcontextprotocol.io">https://modelcontextprotocol.io</a> (novembre 2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-10-opencode-e-litellm">Argomento 10: OpenCode e LiteLLM</h2>
-<p>Prima di questo argomento: argomenti 1 e 5, l'argomento 2 (installazione e collegamento al proxy) e l'argomento 8 (subagenti revisori).</p>
+<h2 id="argomento-12-opencode-e-litellm">Argomento 12: OpenCode e LiteLLM</h2>
+<p>Prima di questo argomento: argomenti 1 e 7, l'argomento 2 (installazione e collegamento al proxy) e l'argomento 10 (subagenti revisori).</p>
 <p><strong>L'idea.</strong> Gli stessi concetti in un secondo strumento: cambiano nomi, sintassi e soprattutto i default.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -785,8 +785,8 @@ export const ProteggiEnv = async () =&gt; {
   }
 }
 </code></pre>
-<p><strong>Il revisore in OpenCode.</strong> Si parte dal punto <code>partenza-a8</code>, anche se l'argomento è il 10: la palestra serve in quello stato (<code class="cmd">git switch -c lavoro-a8-opencode partenza-a8</code>).</p>
-<p>Lo stesso revisore dell'argomento 8, scritto per OpenCode (cartella <code>.opencode/agents/</code>, il nome del file è il nome dell'agente; nessun campo <code>tools</code>, i limiti stanno in <code>permission</code>; con <code>permission.bash</code> l'ultima regola che corrisponde vince, quindi <code>"*"</code> va per primo):</p>
+<p><strong>Il revisore in OpenCode.</strong> Si parte dal punto <code>partenza-skill</code>, anche se l'argomento è il 12: la palestra serve in quello stato (<code class="cmd">git switch -c lavoro-skill-opencode partenza-skill</code>).</p>
+<p>Lo stesso revisore dell'argomento 10, scritto per OpenCode (cartella <code>.opencode/agents/</code>, il nome del file è il nome dell'agente; nessun campo <code>tools</code>, i limiti stanno in <code>permission</code>; con <code>permission.bash</code> l'ultima regola che corrisponde vince, quindi <code>"*"</code> va per primo):</p>
 <pre><code class="language-text">---
 description: Rivede una funzione rispetto alla sua
   specifica, eseguendo controlli. Usalo prima di
@@ -814,7 +814,7 @@ e riporta comando ed esito. Non modificare i file.
 <p>Con la chiave del PC e un modello che non è tra i suoi, deve arrivare un errore e non una risposta:</p>
 <pre><code class="language-powershell">curl.exe -X POST http://&lt;indirizzo del server&gt;/v1/messages -H &quot;Authorization: Bearer &lt;la tua chiave&gt;&quot; -H &quot;content-type: application/json&quot; -H &quot;anthropic-version: 2023-06-01&quot; -d '{&quot;model&quot;:&quot;claude-opus-5-5&quot;,&quot;max_tokens&quot;:1,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;.&quot;}]}'
 </code></pre>
-<p>In Claude Code, <code>/status</code> mostra a quale indirizzo sta parlando: è il primo controllo, prima di sospettare del proxy. L'indirizzo di Claude Code è senza <code>/v1</code>, quello di OpenCode lo vuole. Punto di partenza della palestra: tag <code>partenza-a10</code>.</p>
+<p>In Claude Code, <code>/status</code> mostra a quale indirizzo sta parlando: è il primo controllo, prima di sospettare del proxy. L'indirizzo di Claude Code è senza <code>/v1</code>, quello di OpenCode lo vuole. Punto di partenza della palestra: tag <code>partenza-opencode</code>.</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Lasciare i default di OpenCode: quasi tutto consentito senza chiedere, cartelle esterne, condivisione <code>/share</code> pubblica, controllo aggiornamenti, fornitori caricati da soli.</li>
@@ -829,14 +829,14 @@ e riporta comando ed esito. Non modificare i file.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-10/slide.html">Slide</a> · <a href="../argomento-10/index.html">fogli dell'argomento</a> (confronto tra i due strumenti, trova l'errore nella configurazione, subagente revisore per OpenCode)</li>
+<li><a href="../../12-opencode-litellm/slide.html">Slide</a> · <a href="../12-opencode-litellm/index.html">fogli dell'argomento</a> (confronto tra i due strumenti, trova l'errore nella configurazione, subagente revisore per OpenCode)</li>
 <li>Agenti di OpenCode: <a href="https://opencode.ai/docs/agents">https://opencode.ai/docs/agents</a> (serie 1, tag v1.19.5, 25/11/2026)</li>
 <li>OpenCode: <a href="https://opencode.ai/docs">https://opencode.ai/docs</a> (9/11/2026), plugin <a href="https://opencode.ai/docs/plugins">https://opencode.ai/docs/plugins</a>, fornitori <a href="https://opencode.ai/docs/providers">https://opencode.ai/docs/providers</a> (11/11/2026)</li>
 <li>LiteLLM, chiavi virtuali: <a href="https://docs.litellm.ai/docs/proxy/virtual_keys">https://docs.litellm.ai/docs/proxy/virtual_keys</a>; formato Anthropic: <a href="https://docs.litellm.ai/docs/anthropic_unified">https://docs.litellm.ai/docs/anthropic_unified</a> (11/11/2026)</li>
 <li>Claude Code con un gateway: <a href="https://code.claude.com/docs/en/llm-gateway">https://code.claude.com/docs/en/llm-gateway</a> (11/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-11-costi-e-contesto">Argomento 11: costi e contesto</h2>
+<h2 id="argomento-13-costi-e-contesto">Argomento 13: costi e contesto</h2>
 <p>Prima di questo argomento: argomento 1.</p>
 <p><strong>L'idea.</strong> Si paga a token (pezzi di parola), in quattro voci: ingresso, uscita (la più cara, ragionamento compreso), scrittura in cache e lettura dalla cache. Il modello non ricorda nulla tra una richiesta e l'altra: Claude Code rimanda ogni volta il contesto intero, e ogni uso di uno strumento è una nuova richiesta. Per questo una sessione lunga costa più della somma dei suoi messaggi. La cache abbassa il prezzo di ciò che si rilegge, ma non lo azzera.</p>
 <p>Esempio fatto a mano (valori d'esempio, non misure): contesto iniziale 20.000 token, 2.000 di novità in ingresso e 500 in uscita a ogni giro. Cinque giri inviano 135.000 token per 32.000 nuovi. Con Sonnet 5.5 sono circa 0,115 dollari con cache e 0,295 senza.</p>
@@ -897,13 +897,13 @@ e riporta comando ed esito. Non modificare i file.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-11/slide.html">Slide</a> (con la calcolatrice dei costi) · <a href="../argomento-11/index.html">fogli dell'argomento</a> (listino e contatore, scenari da stimare)</li>
+<li><a href="../../13-costi-contesto/slide.html">Slide</a> (con la calcolatrice dei costi) · <a href="../13-costi-contesto/index.html">fogli dell'argomento</a> (listino e contatore, scenari da stimare)</li>
 <li>Listino Anthropic: <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a> · Costi di Claude Code: <a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a> · Cache: <a href="https://code.claude.com/docs/en/prompt-caching">https://code.claude.com/docs/en/prompt-caching</a> (9/11/2026)</li>
 <li>Listino DeepSeek: <a href="https://api-docs.deepseek.com/quick_start/pricing">https://api-docs.deepseek.com/quick_start/pricing</a> (9/11/2026)</li>
 </ul>
 <hr />
-<h2 id="argomento-12-caso-di-studio-il-rilascio-mobile-in-autopilota">Argomento 12: caso di studio, il rilascio mobile in autopilota</h2>
-<p>Prima di questo argomento: argomenti 8, 9, 10 e 11. Approfondimento fuori dal percorso fisso.</p>
+<h2 id="argomento-a-caso-di-studio-il-rilascio-mobile-in-autopilota">Argomento A: caso di studio, il rilascio mobile in autopilota</h2>
+<p>Prima di questo argomento: argomenti 10, 11, 12 e 13. Approfondimento fuori dal percorso fisso.</p>
 <p><strong>L'idea.</strong> Un rilascio reale di un'app mobile su un progetto esterno alla scuola (novembre 2026), guidato da agenti: sei parole di richiesta, nessun clic umano dal tag agli store. Si legge come un esempio di agenti e revisione messi insieme. L'agente esegue, la persona decide. Sette principi:</p>
 <ol>
 <li>La decisione è dell'umano: una richiesta vale per la versione nominata, altrimenti l'agente si ferma alla build valida e chiede.</li>
@@ -923,11 +923,11 @@ e riporta comando ed esito. Non modificare i file.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-12/slide.html">Slide</a>. Questo argomento non ha fogli di materiali: l'attività (progettare l'autopilota della palestra) è descritta nelle slide.</li>
+<li><a href="../../a-rilascio-mobile/slide.html">Slide</a>. Questo argomento non ha fogli di materiali: l'attività (progettare l'autopilota della palestra) è descritta nelle slide.</li>
 </ul>
 <hr />
-<h2 id="argomento-13-caso-di-studio-lhelpdesk-email-in-autopilota">Argomento 13: caso di studio, l'helpdesk email in autopilota</h2>
-<p>Prima di questo argomento: argomenti 7, 9 e 12. Approfondimento fuori dal percorso fisso.</p>
+<h2 id="argomento-b-caso-di-studio-lhelpdesk-email-in-autopilota">Argomento B: caso di studio, l'helpdesk email in autopilota</h2>
+<p>Prima di questo argomento: argomenti 9, 11 e A. Approfondimento fuori dal percorso fisso.</p>
 <p><strong>L'idea.</strong> Un agente che gira da solo su mail di assistenza, cioè su input non fidati: chiunque può scrivere qualunque cosa, comprese istruzioni rivolte all'agente. Le bozze di risposta le invia sempre una persona. Gli strati di difesa non dipendono dal modello:</p>
 <ul>
 <li>una regola nel prompt (le istruzioni nelle mail sono dati), che è solo una richiesta al modello;</li>
@@ -950,12 +950,12 @@ e riporta comando ed esito. Non modificare i file.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-13/slide.html">Slide</a>. Questo argomento non ha fogli di materiali: le attività (mappa delle cause, superficie d'azione, un comando che rifiuta, attacco, consegna) sono nelle slide.</li>
+<li><a href="../../b-helpdesk/slide.html">Slide</a>. Questo argomento non ha fogli di materiali: le attività (mappa delle cause, superficie d'azione, un comando che rifiuta, attacco, consegna) sono nelle slide.</li>
 <li>Permessi: <a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a> · Hook: <a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a> (citati nelle slide)</li>
 </ul>
 <hr />
-<h2 id="argomento-14-il-racconto-facoltativo">Argomento 14: il racconto (facoltativo)</h2>
-<p>Prima di questo argomento: niente. Aiutano gli argomenti 1 e 4.</p>
+<h2 id="argomento-d-il-racconto-facoltativo">Argomento D: il racconto (facoltativo)</h2>
+<p>Prima di questo argomento: niente. Aiutano gli argomenti 1 e 6.</p>
 <p><strong>L'idea.</strong> Il primo messaggio con cui è nato un portale della scuola, letto a pezzi, e il lavoro che ne è seguito. Si vede che cosa fa un agente dopo un messaggio corto (legge i documenti allegati, chiede con alternative, scrive la specifica, aspetta l'approvazione, poi scrive il codice) e che cosa il messaggio non diceva: come controllare il risultato. Per quello sono serviti test, un revisore e il collaudo. Il comando <code>/goal</code> dichiara un obiettivo per la sessione: quando l'agente prova a fermarsi, la condizione viene valutata e il lavoro riprende se non è soddisfatta. La condizione però era il testo del prompt, cioè una direzione più che un criterio verificabile.</p>
 <p><strong>Comandi e file.</strong> L'attività parte da una cartella vuota, con l'agente in modalità piano. Un comando per volta:</p>
 <pre><code class="language-powershell">mkdir prova-prompt
@@ -972,7 +972,7 @@ e riporta comando ed esito. Non modificare i file.
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
 <ul>
-<li><a href="../../argomento-14/slide.html">Slide</a> · <a href="../argomento-14/index.html">fogli dell'argomento</a></li>
+<li><a href="../../d-racconto/slide.html">Slide</a> · <a href="../d-racconto/index.html">fogli dell'argomento</a></li>
 <li>Memoria di Claude Code: <a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a> (consultata il 9/11/2026)</li>
 </ul>
 <hr />

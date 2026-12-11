@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000c0a'/%3E%3Cpath d='M6 7l5 5-5 5' fill='none' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 17h5' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>/* modalità revisione: solo in locale, vedi scripts/revisione.js */ (function () { if (location.protocol !== 'file:') return; var s = document.createElement('script'); s.src = '../scripts/revisione.js'; document.head.appendChild(s); })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argomento C · Agenti sempre attivi · Coding agentico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<style>
+/* @tema-inizio (blocco comune a tutti gli argomenti: si modifica SOLO in modello/slide.html e si ricopia, vedi modello/LEGGIMI.md) */
+  /* Tema della locandina. Contrasti misurati (WCAG) su --bg / --panel / --panel-2:
+     text 17,6 / 15,2 / 13,6; muted 11,1 / 9,6 / 8,6; accent 13,3 / 11,4 / 10,3;
+     accent-2 14,4 / 12,4 / 11,2; danger 8,8 / 7,5 / 6,8; info >= 9;
+     border (bordi, minimo 3:1) 5,0 / 4,3 / 3,8. */
+  :root {
+    --bg: #000c0a;
+    --panel: #06201a;
+    --panel-2: #0a2a22;
+    --text: #e6f5ec;
+    --muted: #a9c9b8;
+    --accent: #74e9b4;
+    --accent-2: #ffd866;   /* avvisi */
+    --danger: #ff8a8a;
+    --info: #8cd0ff;
+    --border: #2f8f68;
+    --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --cond: 'Barlow Condensed', 'Arial Narrow', 'Barlow', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --fs-xs: clamp(16px, 0.2vw + 14px, 17px);
+    --fs-sm: clamp(17px, 0.6vw + 13px, 20px);
+    --fs-body: clamp(18px, 0.6vw + 13px, 22px);
+    --fs-lead: clamp(20px, 1vw + 14px, 26px);
+    --fs-h2: clamp(28px, 1.6vw + 14px, 38px);
+    --fs-h1: clamp(38px, 4.4vw + 16px, 72px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+  #root { min-height: 100vh; }
+  h1, h2, h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
+  h1 { font-size: var(--fs-h1); }
+  h2 { font-size: var(--fs-h2); margin-bottom: 10px; }
+  p, li { font-size: var(--fs-body); color: var(--muted); }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 26px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--text); font-weight: 600; }
+  code, pre { font-family: var(--mono); }
+  code { color: var(--accent); font-size: 0.88em; overflow-wrap: anywhere; }
+  .nw { white-space: nowrap; }
+  .pad { padding: 12px 26px; }
+  .center { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(62vh / var(--zoom, 1)); padding: 20px 30px; }
+  .center p { max-width: 62ch; }
+  .tag { display: inline-block; font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--border); border-radius: 20px; padding: 2px 14px; margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: var(--fs-sm); }
+  .legend { color: var(--muted); font-size: var(--fs-sm); }
+  /* griglie */
+  .grid { display: grid; gap: 14px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .cols { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .cols > * { min-width: 0; }
+  .twocol { column-count: 2; column-gap: 28px; }
+  .twocol li { break-inside: avoid; font-size: var(--fs-sm); }
+  /* card e statistiche */
+  .card { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 16px; }
+  .card.w { border-left-color: var(--accent-2); } .card.i { border-left-color: var(--text); } .card.d { border-left-color: var(--danger); }
+  .card h4 { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 4px; }
+  .card.w h4 { color: var(--accent-2); } .card.i h4 { color: var(--text); } .card.d h4 { color: var(--danger); }
+  .card p, .card li { font-size: var(--fs-sm); margin-bottom: 4px; }
+  .card ul, .card ol { padding-left: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; }
+  .stat b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-h2); color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: var(--fs-sm); color: var(--muted); line-height: 1.25; display: block; }
+  /* box: warn (predefinito), info, danger, tip. Il tipo si legge anche dal simbolo, non solo dal colore. */
+  .box { background: var(--panel-2); border: 1px solid var(--border); border-left: 5px solid var(--accent-2); border-radius: 0 8px 8px 0; padding: 8px 16px; margin: 12px 0 0; }
+  .box strong.t { font-family: var(--cond); color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--fs-sm); display: block; margin-bottom: 2px; }
+  .box strong.t::before { content: '\25B2\00a0'; }
+  .box.info { border-left-color: var(--info); } .box.info strong.t { color: var(--info); } .box.info strong.t::before { content: '\2139\00a0'; }
+  .box.danger { border-left-color: var(--danger); } .box.danger strong.t { color: var(--danger); } .box.danger strong.t::before { content: '\2715\00a0'; }
+  .box.tip { border-left-color: var(--accent); } .box.tip strong.t { color: var(--accent); } .box.tip strong.t::before { content: '\2605\00a0'; }
+  .box p { font-size: var(--fs-sm); margin-bottom: 0; }
+  .box p + p { margin-top: 6px; }
+  /* codice */
+  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: var(--fs-xs); color: var(--text); line-height: 1.5; margin: 10px 0; }
+  /* tabelle: a schede sotto i 900 px (componente DT) */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border); font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  th { font-family: var(--cond); color: var(--accent); background: var(--panel-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+  td:first-child { color: var(--text); font-weight: 600; }
+  /* elenchi speciali */
+  .steps { list-style: none; padding: 0; }
+  .steps li { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 6px 12px; margin-bottom: 8px; font-size: var(--fs-sm); color: var(--muted); }
+  .steps li.w { border-left-color: var(--accent-2); } .steps li.i { border-left-color: var(--text); }
+  .steps b { color: var(--text); }
+  .timeline { list-style: none; padding: 0; border-left: 2px solid var(--border); margin-left: 8px; }
+  .timeline li { position: relative; padding: 0 0 8px 22px; margin: 0; font-size: var(--fs-sm); line-height: 1.35; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline time { font-family: var(--mono); font-size: 0.85em; color: var(--accent); font-weight: 700; margin-right: 10px; }
+  .terms { display: grid; gap: 8px 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .terms div { border-left: 3px solid var(--border); padding-left: 12px; }
+  .terms dt { font-family: var(--cond); font-weight: 600; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .terms dd { font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  /* diagramma a riquadri HTML (componente Flow): 4 per riga, impilati su schermi stretti */
+  .rowlabel { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 6px 0; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 34px; }
+  .node { position: relative; background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 6px 12px; }
+  .node b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .node span { display: block; font-size: var(--fs-sm); color: var(--text); line-height: 1.25; }
+  .node.w { border-color: var(--accent-2); } .node.w b { color: var(--accent-2); }
+  .node.i { border-color: var(--text); } .node.i b { color: var(--text); }
+  .node:not(:nth-child(4n))::after { content: '\2192'; position: absolute; right: -28px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 26px; line-height: 1; }
+  .node:last-child::after { content: none !important; }
+  .join { text-align: center; color: var(--accent); font-size: var(--fs-sm); margin: 6px 0 0; }
+  .svgwrap svg { width: 100%; height: auto; display: block; }
+  .svt { font-family: var(--sans); }
+  .only-mob { display: none; }
+  /* attivita' al PC (ActivityBadge) */
+  .activity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-sm); color: var(--text); background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 8px 14px; margin-top: 10px; text-decoration: none; }
+  .activity:hover { background: var(--panel-2); }
+  .activity .k { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+  .activity .l { text-decoration: underline; text-underline-offset: 3px; }
+  /* quiz a scelta multipla */
+  .quiz .q { font-size: var(--fs-lead); color: var(--text); margin-bottom: 10px; }
+  .quiz .opts { display: grid; gap: 8px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: var(--fs-body); color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .lt { font-family: var(--cond); font-weight: 700; color: var(--accent); min-width: 1.2em; }
+  .opt.ok { border: 2px solid var(--accent); background: var(--panel-2); }
+  .opt.ko { border: 2px dashed var(--danger); }
+  .quiz .fb { min-height: 3.6em; margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
+  .quiz .fb strong { color: var(--accent); }
+  .quiz .fb.ko strong { color: var(--danger); }
+  /* effetto unico: cursore lampeggiante (solo slide titolo) */
+  .cursor { display: inline-block; width: 0.5em; height: 0.85em; background: var(--accent); vertical-align: -0.05em; margin-left: 6px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* link, focus, barre, note */
+  .text-link { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .text-link:hover { color: var(--text); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .bar { position: fixed; left: 0; right: 0; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px; z-index: 100; }
+  .top-bar { top: 0; height: 56px; border-bottom: 1px solid var(--border); }
+  .bottom-bar { bottom: 0; min-height: 60px; border-top: 1px solid var(--border); }
+  .blocklabel { color: var(--accent); font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .counter { color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+  .notes-panel { position: fixed; left: 0; right: 0; bottom: 60px; max-height: 42vh; overflow-y: auto; background: var(--bg); border-top: 2px solid var(--accent); padding: 14px 26px; z-index: 90; font-size: var(--fs-sm); color: var(--muted); }
+  .notes-panel strong { color: var(--accent); }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; color: var(--text); cursor: pointer; padding: 0; }
+  .icon-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .icon-btn:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+  .icon-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .group { display: flex; align-items: center; gap: 8px; }
+  @media (max-width: 900px) {
+    .pad { padding: 12px 14px; }
+    .bar { padding: 0 12px; }
+    .cols, .g2 { grid-template-columns: 1fr; } .g3 { grid-template-columns: 1fr 1fr; }
+    .twocol { column-count: 1; }
+    .only-desk { display: none; } .only-mob { display: block; }
+    .terms { grid-template-columns: 1fr; }
+    .blocklabel { font-size: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.1; }
+    /* tabelle a schede (classe dt, attributo data-l = etichetta di colonna) */
+    .dt thead { display: none; }
+    .dt, .dt tbody, .dt tr, .dt td { display: block; width: 100%; }
+    .dt tr { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--panel); margin-bottom: 10px; padding: 6px 10px; }
+    .dt td { border: 0; padding: 3px 0; }
+    .dt td:first-child { color: var(--accent); }
+    .dt td::before { content: attr(data-l); display: block; font-family: var(--cond); font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .dt td:first-child::before { display: none; }
+    pre { font-size: 14px; }
+  }
+  @media (max-width: 600px) {
+    .flow { grid-template-columns: 1fr; gap: 28px; }
+    .node:not(:nth-child(4n))::after { content: '\2193'; right: auto; left: 50%; top: auto; bottom: -27px; transform: translateX(-50%); }
+    .node:nth-child(4n)::after { content: none; }
+    .node:nth-child(4):not(:last-child)::after { content: none; }
+    .g3 { grid-template-columns: 1fr; }
+  }
+  /* CommandBox: riquadro con tasto Copia (contrasti: testo 15,2 su --panel; tasto --bg su --accent 13,3) */
+  .cmdbox { margin: 8px 0; }
+  .cmdbox-label { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 4px; }
+  .cmdbox-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .cmdbox-pre { flex: 1 1 260px; min-width: 0; margin: 0; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+  .cmdbox-pre.tall { max-height: calc(44vh / var(--zoom, 1)); overflow: auto; }
+  .cmdbox-pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-btn { flex: 0 0 auto; min-height: 44px; min-width: 96px; padding: 0 16px; background: var(--accent); color: var(--bg); border: 1px solid var(--accent); border-radius: 8px; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+  .copy-btn:hover { background: var(--text); border-color: var(--text); }
+  .copy-btn.ok { background: var(--text); border-color: var(--text); }
+  @media (max-width: 480px) { .copy-btn { width: 100%; } }
+  @media (max-width: 480px) { .top-bar .hide-s { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* @tema-fine */
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+/* @componenti-inizio (blocco comune: si modifica solo in modello/slide.html) */
+
+const Tag = ({ children }) => <div className="tag">{children}</div>;
+
+/* type: 'warn' (predefinito), 'info', 'danger', 'tip' */
+const Box = ({ type = 'warn', title, children }) => (
+  <div className={'box ' + type}><strong className="t">{title}</strong><p>{children}</p></div>
+);
+
+const Stat = ({ big, label }) => <div className="stat"><b>{big}</b><span>{label}</span></div>;
+
+/* kind: '' (accento), 'w' (avviso), 'i' (neutra), 'd' (pericolo) */
+const Card = ({ title, kind = '', children }) => (
+  <div className={'card ' + kind}><h4>{title}</h4>{children}</div>
+);
+
+/* Tabella che sotto i 900 px diventa un elenco di schede (data-l = etichetta di colonna) */
+const DT = ({ cols, rows }) => (
+  <table className="dt">
+    <thead><tr>{cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} data-l={cols[j]}>{c}</td>)}</tr>)}</tbody>
+  </table>
+);
+
+/* Diagramma a riquadri HTML: nodes = [[titolo, sottotitolo, tipo], ...], tipo '' | 'w' | 'i'.
+   Fino a 4 riquadri per riga; su schermi stretti si impilano con una freccia in basso. */
+const Flow = ({ label, nodes }) => (
+  <div>
+    {label && <div className="rowlabel">{label}</div>}
+    <div className="flow">
+      {nodes.map(([t, s, k], i) => <div key={i} className={'node ' + (k || '')}><b>{t}</b><span>{s}</span></div>)}
+    </div>
+  </div>
+);
+
+/* Attivita' al PC: apre la scheda in materiali/<cartella>/<file> (cartella generata da scripts/genera-materiali.py). */
+const ActivityBadge = ({ dir, file, label }) => (
+  <a className="activity" href={'../materiali/' + dir + '/' + file} target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>
+    <span className="k">Attività al PC</span>
+    <span className="l">{label}</span>
+    <span aria-hidden="true">&#8599;</span>
+  </a>
+);
+
+/* Quiz a scelta multipla: opzioni = [{ t: testo, ok: true|false, perche: spiegazione se scelta }].
+   Le risposte attese delle esercitazioni restano riservate al docente: qui solo domande di comprensione. */
+function Quiz({ domanda, opzioni }) {
+  const [sel, setSel] = useState(null);
+  const done = sel !== null;
+  const ok = done && opzioni[sel].ok;
+  return (
+    <div className="quiz">
+      <p className="q">{domanda}</p>
+      <div className="opts" role="group" aria-label="Risposte possibili">
+        {opzioni.map((o, i) => (
+          <button key={i} className={'opt' + (done && o.ok ? ' ok' : '') + (sel === i && !o.ok ? ' ko' : '')} onClick={() => setSel(i)} aria-pressed={sel === i}>
+            <span className="lt">{'ABCD'[i]}</span><span>{o.t}</span>
+          </button>
+        ))}
+      </div>
+      <div className={'fb' + (done && !ok ? ' ko' : '')} aria-live="polite">
+        {done && <><strong>{ok ? 'Corretto. ' : 'Non proprio. '}</strong>{opzioni[sel].perche}</>}
+      </div>
+    </div>
+  );
+}
+
+/* Slide titolo. prima = "Prima di questo argomento conviene aver visto" */
+const Apertura = ({ n, titolo, sottotitolo, caso, prima }) => (
+  <div className="center">
+    <p className="muted" style={{ letterSpacing: 3, textTransform: 'uppercase' }}>Coding agentico · Argomento {n}</p>
+    <h1 style={{ margin: '12px 0 14px' }}><span aria-hidden="true">&gt; </span>{titolo}<span className="cursor" aria-hidden="true"></span></h1>
+    <p style={{ fontSize: 'var(--fs-lead)', color: 'var(--text)' }}>{sottotitolo}</p>
+    {caso && <p className="muted" style={{ marginTop: 14 }}>{caso}</p>}
+    {prima && <p className="muted">Prima di questo argomento conviene aver visto: {prima}</p>}
+  </div>
+);
+
+/* Ultima slide. punti = elenco da portare a casa, dopo = "Dopo questo argomento" */
+const Chiusura = ({ punti, dopo }) => (
+  <div className="pad">
+    <Tag>Chiusura</Tag>
+    <h2>Cosa portare a casa</h2>
+    <ul>{punti.map((p, i) => <li key={i}>{p}</li>)}</ul>
+    {dopo && <Box type="info" title="Dopo questo argomento">{dopo}</Box>}
+    <p className="muted" style={{ marginTop: 10 }}><a className="text-link" href="../index.html" onClick={e => e.stopPropagation()}>Torna all'indice del corso</a></p>
+  </div>
+);
+
+/* Riquadro di comando con tasto Copia. kind="text" per testi da incollare (font normale, vanno a capo). */
+function CommandBox({ cmd, label, tall, kind }) {
+  const [state, setState] = React.useState('idle');
+  const timer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const finish = s => { setState(s); clearTimeout(timer.current); timer.current = setTimeout(() => setState('idle'), s === 'ok' ? 1500 : 2500); };
+  const fallback = txt => {
+    let done = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      done = document.execCommand('copy');
+      ta.remove();
+    } catch (err) { done = false; }
+    finish(done ? 'ok' : 'fail');
+  };
+  const copy = e => {
+    e.stopPropagation();
+    const txt = cmd.trimEnd();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(() => finish('ok'), () => fallback(txt));
+    } else { fallback(txt); }
+  };
+  const caption = state === 'ok' ? 'Copiato' : (state === 'fail' ? 'Selezionate e copiate a mano' : 'Copia');
+  return (
+    <div className="cmdbox" data-cmdbox="1" onClick={e => e.stopPropagation()}>
+      {label && <div className="cmdbox-label">{label}</div>}
+      <div className="cmdbox-row">
+        <pre tabIndex={0} aria-label={label || 'Comando'} className={tall ? 'cmdbox-pre tall' : 'cmdbox-pre'} style={kind === 'text' ? { fontFamily: 'var(--sans)' } : undefined}>{cmd}</pre>
+        <button type="button" data-own-keys="1" onClick={copy} className={state === 'ok' ? 'copy-btn ok' : 'copy-btn'} aria-label={'Copia: ' + (label || cmd.slice(0, 40))}>{caption}</button>
+      </div>
+    </div>
+  );
+}
+
+/* @componenti-fine */
+
+/* Schemi SVG a riquadri: su schermo largo l'SVG, su telefono un elenco di schede */
+const COL = { w: 'var(--accent-2)', i: 'var(--muted)', '': 'var(--accent)' };
+const sbox = (x, y, w, h, title, lines, k, key) => (
+  <g key={key}>
+    <rect x={x} y={y} width={w} height={h} rx="8" style={{ fill: 'var(--panel)', stroke: COL[k || ''], strokeWidth: 2 }} />
+    <text className="svt" x={x + w / 2} y={y + 28} textAnchor="middle" fontSize="22" fontWeight="600" style={{ fill: COL[k || ''] }}>{title}</text>
+    {lines.map((s, i) => <text className="svt" key={i} x={x + w / 2} y={y + 56 + i * 24} textAnchor="middle" fontSize="18" style={{ fill: 'var(--text)' }}>{s}</text>)}
+  </g>
+);
+const Defs = ({ id }) => (
+  <defs><marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" style={{ fill: 'var(--muted)' }} /></marker></defs>
+);
+
+const PRODOTTI = [
+  ['OpenBot', 'App sul tuo computer, sopra gli agenti di vari fornitori, con app per telefono e chat. Nessun modello suo. Fonte: il README del progetto.', ''],
+  ['dots (OpenAI)', 'Servizio chiuso di OpenAI, con il suo modello (GPT-6 Astra, secondo TechCrunch). Slack e Teams. Gli SMS sono in arrivo. Le squadre sono una prospettiva. Fonte: un articolo di stampa.', 'w'],
+  ['Muse (Meta)', 'Servizio chiuso di Meta, negli USA: un solo agente (Muse Spark) più un agente di controllo separato, Sentinel. Fonte: un articolo di stampa.', 'w'],
+];
+function SchemaProdotti() {
+  return (
+    <div>
+      <div className="svgwrap only-desk">
+        <svg viewBox="0 0 1000 330" role="img" aria-label="Tre prodotti a confronto: OpenBot, dots di OpenAI e Muse di Meta, con il tratto comune e ciò che dichiara ciascuno">
+          {sbox(10, 14, 310, 200, 'OpenBot', ['app sul tuo computer', 'agenti di vari fornitori,', 'telefono e chat, canali', 'Fonte: README'], '', 'a')}
+          {sbox(345, 14, 310, 200, 'dots · OpenAI', ['servizio chiuso di OpenAI', 'Slack e Teams, SMS in arrivo', 'in prospettiva, squadre', 'Fonte: un articolo'], 'w', 'b')}
+          {sbox(680, 14, 310, 200, 'Muse · Meta', ['servizio chiuso di Meta', 'un agente (Muse Spark),', 'più un agente di controllo', 'WhatsApp, USA. Fonte: articolo'], 'w', 'c')}
+          <rect x="10" y="236" width="980" height="86" rx="8" style={{ fill: 'var(--panel-2)', stroke: 'var(--muted)', strokeWidth: 2 }} />
+          <text className="svt" x="500" y="265" textAnchor="middle" fontSize="22" fontWeight="600" style={{ fill: 'var(--text)' }}>Tratto comune</text>
+          <text className="svt" x="500" y="293" textAnchor="middle" fontSize="18" style={{ fill: 'var(--text)' }}>agenti che lavorano in background e si raggiungono da chat;</text>
+          <text className="svt" x="500" y="317" textAnchor="middle" fontSize="18" style={{ fill: 'var(--text)' }}>ogni riquadro dice che cosa dichiara quel prodotto</text>
+        </svg>
+        <p className="legend">Verde: fonte del progetto stesso. Giallo: solo articoli di stampa, nessuna pagina del produttore letta.</p>
+      </div>
+      <div className="only-mob">
+        <div className="grid">
+          {PRODOTTI.map(([t, s, k]) => <Card key={t} title={t} kind={k}><p>{s}</p></Card>)}
+          <Card title="Tratto comune" kind="i"><p>Agenti che lavorano in background e si raggiungono da chat. Il resto cambia da prodotto a prodotto.</p></Card>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const PARTI = [
+  ['Telefono e chat', "App per telefono; Slack, Discord, Telegram, WhatsApp «supportati» (docs/messaging.md). Il telefono usa WebRTC: il servizio di OpenBot (Signal) stabilisce la connessione, poi il collegamento è diretto o passa da un relay TURN.", 'i'],
+  ['Servizio di OpenBot', "In cloud: account e messaggi di avvio della connessione del telefono. Per Slack, anche l'inoltro degli eventi al computer. Dichiarato, non provato.", 'i'],
+  ['Il tuo computer o un VPS', "App desktop (Electron) o modo server. Ogni agente ha cartella di lavoro, conversazione e coda di messaggi. Canali condivisi con un responsabile del compito.", ''],
+  ['CLI dei fornitori', "Claude Code, Codex, Gemini, OpenCode, Cursor e altri, più modelli locali. Ognuno parla con il proprio servizio.", 'w'],
+];
+function SchemaOpenBot() {
+  const arrow = (x1, y1, x2, y2) => <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: 'var(--muted)', strokeWidth: 2 }} markerEnd="url(#ob)" />;
+  return (
+    <div>
+      <div className="svgwrap only-desk">
+        <svg viewBox="0 0 1000 350" role="img" aria-label="Schema di OpenBot: telefono e chat, servizio di OpenBot in cloud, computer con tre agenti e un canale condiviso, CLI dei fornitori">
+          <Defs id="ob" />
+          {sbox(10, 30, 200, 110, 'Telefono', ['app OpenBot', 'per telefono'], 'i', 'a')}
+          {sbox(10, 190, 200, 110, 'Chat', ['Slack, Discord,', 'Telegram, WhatsApp'], 'i', 'b')}
+          {sbox(250, 190, 190, 110, 'Servizio', ['in cloud: account,', 'inoltro eventi'], 'i', 'c')}
+          <rect x="480" y="10" width="300" height="330" rx="10" style={{ fill: 'none', stroke: 'var(--accent)', strokeWidth: 2, strokeDasharray: '6 5' }} />
+          <text className="svt" x="630" y="38" textAnchor="middle" fontSize="20" fontWeight="600" style={{ fill: 'var(--accent)' }}>Il tuo computer o un VPS</text>
+          {sbox(500, 52, 260, 62, 'Agente 1', ['cartella, chat, coda'], '', 'd')}
+          {sbox(500, 124, 260, 62, 'Agente 2', ['cartella, chat, coda'], '', 'e')}
+          {sbox(500, 196, 260, 62, 'Agente 3', ['cartella, chat, coda'], '', 'f')}
+          {sbox(500, 268, 260, 62, 'Canale condiviso', ['un solo responsabile'], 'i', 'g')}
+          {sbox(820, 90, 170, 160, 'CLI fornitori', ['Claude Code,', 'Codex, Gemini,', 'OpenCode, Cursor'], 'w', 'h')}
+          {arrow(110, 140, 110, 186)}
+          {arrow(210, 245, 246, 245)}
+          {arrow(440, 245, 476, 245)}
+          {arrow(210, 85, 476, 140)}
+          <text className="svt" x="222" y="70" fontSize="17" style={{ fill: 'var(--muted)' }}>diretta o via relay</text>
+          {arrow(780, 170, 816, 170)}
+        </svg>
+        <p className="legend">Tutto dichiarato dal progetto (README e documentazione), nulla provato a schermo. Telefono: freccia diretta o via relay (WebRTC, README); il servizio di OpenBot stabilisce solo la connessione.</p>
+      </div>
+      <div className="only-mob">
+        <div className="grid">
+          {PARTI.map(([t, s, k]) => <Card key={t} title={t} kind={k}><p>{s}</p></Card>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const DOMANDE_GRUPPO = String.raw`Strumento scelto: <nome e indirizzo>
+
+1. Chi lo fa e da quando? Autori, data di creazione, ultima versione, attività recente.
+2. Licenza: quale, che cosa permette, che cosa richiede a pagamento?
+3. Che cosa installa o manda fuori? Programmi scaricati, account, servizi di terzi.
+4. Permessi: con quale livello parte? Chi può cambiarlo?
+5. Che cosa duplica di ciò che abbiamo già?
+6. Quale lavoro concreto risolve, in un progetto nostro?
+7. Decisione (adottare, tenere presente, scartare) e condizione che la farebbe cambiare.
+
+Per ogni risposta: dichiarato dal progetto, oppure verificato da noi?`;
+
+const B = 'Argomento C — Agenti sempre attivi · ';
+
+const slides = [
+  {
+    block: B + 'Apertura',
+    content: () => (
+      <div className="center">
+        <p className="muted" style={{ letterSpacing: 2, textTransform: 'uppercase' }}>Corso di coding agentico · argomento C · approfondimento</p>
+        <h1 style={{ margin: '12px 0 16px' }}><span aria-hidden="true">&gt; </span>Agenti sempre attivi: OpenBot, dots, Muse<span className="cursor" aria-hidden="true"></span></h1>
+        <p style={{ fontSize: 'var(--fs-lead)' }}>Tre prodotti nuovi e un metodo per decidere se ci servono.</p>
+        <p className="muted" style={{ marginTop: 14 }}>Lo scopo è il metodo di valutazione. OpenBot è il caso di prova e non lo si adotta.</p>
+        <div className="box" style={{ marginTop: 18, textAlign: 'left' }}>
+          <p>Prima di questo argomento conviene aver visto: argomenti 10 e 11 (skill e subagenti, hook e MCP).</p>
+        </div>
+      </div>
+    ),
+    notes: "Apertura. L'argomento è fuori dal percorso fisso. Il tema è un'abitudine: quando esce uno strumento di moda, lo si valuta con le stesse domande ogni volta. OpenBot è un esempio vero, valutato l'11/12/2026. I dati sui tre prodotti hanno date e fonti dichiarate nelle slide e nelle note. Per OpenBot la fonte è il progetto stesso (repository e documentazione), per dots e Muse sono articoli di stampa: nessuna pagina del produttore è stata letta. Quello che i prodotti dichiarano non è stato provato a schermo."
+  },
+  {
+    block: B + 'La moda',
+    content: () => (
+      <div className="pad">
+        <Tag>La moda</Tag>
+        <h2>Un agente che non si spegne</h2>
+        <p>Nel 2026 i prodotti per gli agenti vanno tutti nella stessa direzione.</p>
+        <div className="grid g2">
+          <Card title="Sempre attivi"><p>L'agente lavora in background su un obiettivo, anche quando chiudi l'app.</p></Card>
+          <Card title="A squadre" kind="i"><p>Più agenti con ruoli diversi, che si passano il lavoro.</p></Card>
+          <Card title="Dove sei già" kind="i"><p>Si raggiungono da Slack, WhatsApp o dal telefono, senza aprire il terminale.</p></Card>
+          <Card title="La domanda" kind="w"><p>Il lavoro che facciamo ha bisogno di questo? E a quale prezzo in permessi e dati?</p></Card>
+        </div>
+      </div>
+    ),
+    notes: "Il tratto comune dei tre prodotti è uno: agenti che lavorano in background e si raggiungono da chat. Il resto cambia. OpenBot dichiara agenti persistenti con ruoli, app per telefono e chat esterne. I dots, secondo la stampa, hanno Slack e Teams, gli SMS sono in arrivo e le squadre sono una prospettiva. Muse è un solo agente, con un agente di controllo separato. Sono descrizioni dei produttori e della stampa, non una prova di come funzionino. La domanda finale è quella del metodo: un prodotto di moda va misurato su un lavoro concreto, non sull'attenzione che riceve. Questi temi si collegano agli argomenti 10 (squadre di agenti) e 11 (hook e MCP)."
+  },
+  {
+    block: B + 'La moda',
+    content: () => (
+      <div className="pad">
+        <Tag>I tre prodotti</Tag>
+        <h2>OpenBot, dots, Muse</h2>
+        <SchemaProdotti />
+      </div>
+    ),
+    notes: "Fonti, tutte consultate l'11/12/2026. OpenBot: https://github.com/nightly-labs/openbot e https://openbot.run/ (README del progetto). dots di OpenAI, annunciati al DevDay il 29/09/2026: https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/ . Muse di Meta, agente personale lanciato negli USA l'08/09/2026: https://techcrunch.com/2026/09/08/meta-debuts-its-muse-ai-agent-will-consumers-trust-it/ . Per dots e Muse ci sono solo articoli di stampa e nessuna pagina del produttore: ciò che si dice è ciò che il giornale riporta. Attenzione al nome: secondo l'articolo, l'agente Muse è «powered by Muse Spark», il modello di Meta. OpenBot somiglia più ai dots (squadre, Slack) che a Muse (assistente per la vita quotidiana). Dots e Muse sono servizi chiusi di un solo fornitore, OpenBot è uno strato di coordinamento sul proprio computer."
+  },
+  {
+    block: B + 'La moda',
+    content: () => (
+      <div className="pad">
+        <Tag>Cosa dicono le fonti</Tag>
+        <h2>Dichiarato dai produttori</h2>
+        <div className="grid">
+          <Card title="dots · OpenAI" kind="w">
+            <ul>
+              <li>Agenti personali sempre attivi, in background. In prospettiva, squadre di dot specialisti.</li>
+              <li>Si raggiungono da Slack e Teams, si avviano da ChatGPT o Codex. Gli SMS sono in arrivo.</li>
+              <li>Identità, credenziali e strumenti separati per ogni dot.</li>
+              <li>Per gli utenti Pro e Business Premium, in mercati selezionati.</li>
+            </ul>
+          </Card>
+          <Card title="Muse · Meta" kind="w">
+            <ul>
+              <li>Lanciato negli USA l'08/09/2026, anche dentro WhatsApp.</li>
+              <li>Gestisce messaggi, viaggi, moduli e bollette, e continua dopo che chiudi l'app.</li>
+              <li>Gira su una macchina virtuale dedicata con un proprio browser.</li>
+              <li>Un agente di controllo separato, Sentinel, gira sulla stessa macchina. L'articolo non descrive conferme prima delle azioni.</li>
+            </ul>
+          </Card>
+        </div>
+        <Box title="Da verificare a schermo">Nessuno dei due è stato provato. Le credenziali separate dei dots restano un'affermazione di OpenAI. Per Muse non c'è nulla da verificare sulle conferme: l'articolo non le descrive.</Box>
+      </div>
+    ),
+    notes: "Fonti: gli articoli TechCrunch del 29/09/2026 (dots) e dell'08/09/2026 (Muse), letti l'11/12/2026. Nell'articolo sui dots compaiono: agenti sempre attivi, Slack e Teams, avvio da ChatGPT o Codex, identità e credenziali separate, modello GPT-6 Astra, disponibilità per utenti Pro e Business Premium nei mercati idonei. Le squadre di dot specialisti sono una prospettiva (OpenAI scrive di immaginarle), non una funzione disponibile, e gli SMS sono indicati come in arrivo. Nell'articolo su Muse compaiono: lancio negli USA, WhatsApp, lavoro dopo la chiusura dell'app, macchina virtuale dedicata con browser, un agente di controllo separato (Sentinel) sulla stessa macchina. L'articolo non descrive conferme prima delle azioni sensibili: c'è solo un'immagine intitolata «Approvals». Se in aula qualcuno ha provato uno dei due, vale la sua esperienza, dichiarandola come tale."
+  },
+
+  /* --- OpenBot --- */
+  {
+    block: B + 'Come funziona OpenBot',
+    content: () => (
+      <div className="pad">
+        <Tag>Come funziona OpenBot · dichiarato</Tag>
+        <h2>Una scrivania per agenti di fornitori diversi</h2>
+        <SchemaOpenBot />
+      </div>
+    ),
+    notes: "Tutto quello che compare nello schema è dichiarato dal progetto (README e docs/messaging.md, letti l'11/12/2026) e non è stato provato. OpenBot è un'app desktop locale (Electron) per «compagni di lavoro AI persistenti». Ogni agente ha una cartella di lavoro, una conversazione e una coda di messaggi. Coordina agenti di fornitori diversi (Codex, Claude Code, Gemini, OpenCode, Cursor e altri) più modelli locali e non ha un modello suo. Gli agenti si scambiano messaggi, compiti e file, e hanno canali condivisi con un responsabile del compito. Ci sono app per telefono e un modo server per VPS. Il README descrive il collegamento del telefono: WebRTC, con il servizio Signal solo per stabilire la connessione, dati su collegamento diretto quando possibile e altrimenti su un relay TURN (coturn); Cloudflare conserva account e configurazione e, secondo il README, non trasporta chat, file o comandi. Slack, Discord, Telegram e WhatsApp sono indicati come supportati; per Slack la documentazione dice che gli eventi passano dal servizio di OpenBot e arrivano al computer."
+  },
+  {
+    block: B + 'Come funziona OpenBot',
+    content: () => (
+      <div className="pad">
+        <Tag>Che cosa manda fuori · dichiarato</Tag>
+        <h2>Locale non vuol dire solo locale</h2>
+        <div className="grid">
+          <Card title="Verso i fornitori"><p>Ogni CLI parla con il proprio servizio: Claude con Anthropic, Codex con OpenAI, Gemini con Google. Il README lo scrive: «local-first, not offline-only».</p></Card>
+          <Card title="Programmi scaricati" kind="i"><p>Per alcuni fornitori scarica e fissa la CLI. Per Claude scarica il pacchetto npm di Anthropic e ne controlla l'hash (docs/provider-terms.md).</p></Card>
+          <Card title="Account e inoltro" kind="i"><p>Account opzionali con codice via email, su Cloudflare. Per Slack gli eventi passano dal servizio di OpenBot.</p></Card>
+          <Card title="Aggiornamenti" kind="w"><p>Le versioni installate controllano GitHub Releases. Una release quasi ogni giorno.</p></Card>
+        </div>
+      </div>
+    ),
+    notes: "Letture dell'11/12/2026: README (sezioni su installazione, account e rilasci), docs/provider-terms.md e docs/messaging.md del repository nightly-labs/openbot. Il README dichiara di usare il login già presente della CLI di ciascun fornitore e di non copiarne le credenziali. Per alcuni fornitori sono previste anche chiavi API facoltative. Sono dichiarazioni: non abbiamo osservato il traffico di rete, e farlo è una prova da fare solo in una macchina virtuale senza segreti."
+  },
+
+  /* --- confronto --- */
+  {
+    block: B + 'Il confronto con il nostro sistema',
+    content: () => (
+      <div className="pad">
+        <Tag>Il confronto</Tag>
+        <h2>Che cosa ha già il sistema di lavoro del docente</h2>
+        <div className="grid g2">
+          <Card title="Squadra di agenti">
+            <p><strong>OpenBot:</strong> agenti con ruoli, che si passano compiti.</p>
+            <p><strong>Già presente:</strong> un lead che delega ai subagenti, con un revisore obbligatorio (argomento 10).</p>
+          </Card>
+          <Card title="Telefono e controllo remoto" kind="i">
+            <p><strong>OpenBot:</strong> app per telefono, chat esterne.</p>
+            <p><strong>Già presente:</strong> sessioni seguite e guidate dal telefono con il controllo remoto di Claude Code.</p>
+          </Card>
+          <Card title="Conferma prima dell'irreversibile" kind="w">
+            <p><strong>OpenBot:</strong> accesso pieno, senza conferme per azione.</p>
+            <p><strong>Già presente:</strong> un bot Telegram chiede l'ok prima delle azioni irreversibili degli agenti non presidiati.</p>
+          </Card>
+          <Card title="Memoria condivisa" kind="i">
+            <p><strong>OpenBot:</strong> memorie e file per agente.</p>
+            <p><strong>Già presente:</strong> una base di conoscenza e una wiki, lette da tutti gli agenti.</p>
+          </Card>
+        </div>
+        <p className="muted" style={{ marginTop: 10 }}>Il sistema è descritto nell'<a className="text-link" href="../introduzione/slide.html" onClick={e => e.stopPropagation()}>introduzione del corso</a> e nell'argomento 10.</p>
+      </div>
+    ),
+    notes: "Il confronto riguarda il sistema di lavoro del docente, quello raccontato nell'introduzione. Le voci «già presente» sono descrizioni di quel sistema; le voci OpenBot sono ciò che il progetto dichiara. La riga sui permessi è la più importante: dove OpenBot parte con accesso pieno, il sistema di lavoro mette una conferma umana prima di ogni azione difficile da annullare. Anche chi usa il corso come traccia può rifare lo stesso confronto con il proprio ambiente. Sulla memoria: OpenBot dichiara memorie per agente e un'importazione di agenti; non è stata provata."
+  },
+  {
+    block: B + 'Il confronto con il nostro sistema',
+    content: () => (
+      <div className="pad">
+        <Tag>A chi può servire</Tag>
+        <h2>Uno strato sopra più fornitori</h2>
+        <p>L'unica cosa che OpenBot aggiunge è il coordinamento di agenti di fornitori <strong>diversi</strong> nella stessa app, con coda, canali e telefono.</p>
+        <div className="grid">
+          <Card title="Potrebbe servire a chi"><p>lavora ogni giorno con più fornitori di agenti insieme e li gestisce a mano.</p></Card>
+          <Card title="Qui non serve" kind="w"><p>Il sistema di lavoro presentato usa un solo fornitore di modelli, con orchestrazione, controllo remoto e conferme già al loro posto.</p></Card>
+        </div>
+        <Box type="info" title="Il bisogno viene prima dello strumento">Se il problema non c'è, lo strumento non lo risolve. Si parte dal lavoro, non dall'annuncio.</Box>
+      </div>
+    ),
+    notes: "Il punto del metodo: un doppione si riconosce confrontando le funzioni con ciò che già si usa. Qui il doppione è quasi completo, e la parte che resta (più fornitori insieme) non è un bisogno del sistema presentato. Per un altro laboratorio la risposta può cambiare: per questo il criterio sta nella domanda e non nel verdetto."
+  },
+
+  /* --- valutazione --- */
+  {
+    block: B + 'Come si valuta uno strumento',
+    content: () => (
+      <div className="pad">
+        <Tag>Il metodo</Tag>
+        <h2>Cinque punti, sempre gli stessi</h2>
+        <ol className="steps">
+          <li><b>Le stelle.</b> Dicono l'attenzione ricevuta, non la qualità.</li>
+          <li><b>I permessi.</b> Con quale livello parte l'agente e chi lo può cambiare.</li>
+          <li><b>Dichiarato contro verificato.</b> Cosa promette il progetto e cosa segnalano gli utenti.</li>
+          <li><b>La licenza.</b> Va letta sempre, anche quando il codice è pubblico.</li>
+          <li><b>Doppioni e bisogno reale.</b> Cosa ripete di ciò che abbiamo, e quale lavoro risolve.</li>
+        </ol>
+        <p className="muted">Esempio di tutta la sezione: OpenBot, con numeri letti l'11/12/2026.</p>
+      </div>
+    ),
+    notes: "I cinque punti vengono da una valutazione vera di OpenBot fatta l'11/12/2026. Lo schema è fisso e serve anche per gli strumenti dei gruppi. Ogni punto ha una domanda e una fonte dove guardare: la pagina del repository, il README, le issue, il campo licenza, il proprio elenco di strumenti già in uso."
+  },
+  {
+    block: B + 'Come si valuta uno strumento',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Le stelle</Tag>
+        <h2>Molta attenzione, poco tempo, pochi autori</h2>
+        <div className="grid g3">
+          <Stat big="16.112" label="stelle (11/12/2026)" />
+          <Stat big="10.362" label="issue e pull request aperte, contate insieme" />
+          <Stat big="v0.88.0" label="ultima release, 11/12/2026" />
+        </div>
+        <ul style={{ marginTop: 12 }}>
+          <li>Repository creato il 12/08/2026: quattro mesi di vita.</li>
+          <li>Una release quasi ogni giorno.</li>
+          <li>Quasi tutto il lavoro è di tre contributori (3.478, 2.720 e 873 commit).</li>
+        </ul>
+        <Box title="Come si legge">Le stelle misurano la curiosità. Età, ritmo delle release e numero di autori dicono di più sulla manutenzione.</Box>
+      </div>
+    ),
+    notes: "Numeri ricontrollati con la API di GitHub (gh api repos/nightly-labs/openbot) l'11/12/2026: 16.112 stelle, 10.362 tra issue e pull request aperte (il campo open_issues le somma: 8.984 issue e 1.378 pull request, riletti l'11/12/2026), release v0.88.0 pubblicata l'11/12/2026, repository creato il 12/08/2026. Contributori (endpoint contributors): 3.478, 2.720 e 873 commit per i primi tre, 38 per il quarto, che è un bot. Le stelle crescono ogni ora: una sola istantanea non basta, serve la data."
+  },
+  {
+    block: B + 'Come si valuta uno strumento',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · I permessi</Tag>
+        <h2>Accesso pieno, senza conferme</h2>
+        <div className="cols">
+          <Card title="OpenBot · dichiarato" kind="d">
+            <p>Il README avverte che gli agenti girano con <code className="nw">danger-full-access</code> e <code className="nw">approvalPolicy: never</code>.</p>
+            <ul>
+              <li>leggono e scrivono file</li>
+              <li>eseguono comandi</li>
+              <li>usano la rete e il browser incorporato</li>
+              <li>nessuna conferma per azione</li>
+            </ul>
+          </Card>
+          <Card title="Claude Code" kind="i">
+            <p>Parte in modalità con conferma: ogni azione rischiosa chiede un permesso (argomento 2).</p>
+            <ul>
+              <li>le modalità si cambiano a mano</li>
+              <li>il file gestito può imporre la partenza con conferma</li>
+            </ul>
+          </Card>
+        </div>
+        <Box type="danger" title="Cosa resta">Un solo consenso al primo avvio. Il README consiglia agenti fidati e backup.</Box>
+      </div>
+    ),
+    notes: "Fonte: avviso in testa al README di nightly-labs/openbot, letto l'11/12/2026: gli agenti girano con danger-full-access e approvalPolicy: never, senza conferme per azione dopo il consenso esplicito del primo avvio. Il README consiglia di eseguire solo agenti e compiti fidati e di tenere i backup. La sezione Security dice che l'accesso completo è una decisione di prodotto attuale e non un confine di sicurezza. Il confronto con Claude Code si basa sugli argomenti 2 e 9. Per OpenBot è tutto dichiarato e non provato."
+  },
+  {
+    block: B + 'Come si valuta uno strumento',
+    content: () => (
+      <div className="pad">
+        <Tag>3 · Dichiarato contro verificato</Tag>
+        <h2>Cosa promette, cosa segnalano gli utenti</h2>
+        <div className="cols">
+          <Card title="Dichiarato dal progetto">
+            <p>Usa il login già presente della CLI di ciascun fornitore e non ne copia le credenziali. Per Claude non chiede una chiave API.</p>
+          </Card>
+          <Card title="Segnalato nelle issue" kind="w">
+            <p>#28612, aperta l'11/12/2026: l'account Claude chiede di riconnettersi di continuo.</p>
+            <p>#28566, chiusa lo stesso giorno come non pianificata: il testo dell'utente andava perso in un caso con la CLI di Claude.</p>
+          </Card>
+        </div>
+        <Box title="Prudenza">Una issue è la segnalazione di una persona e non una prova. Indica dove guardare. Qui serve una prova a schermo, in una macchina virtuale senza segreti.</Box>
+      </div>
+    ),
+    notes: "Ricontrollato l'11/12/2026 con gh api repos/nightly-labs/openbot/issues/28612 e /28566. La #28612 («Claude provider account repeatedly requires reconnection», versione 0.87.0 su macOS) era aperta, creata alle 05:09 UTC dell'11/12. La #28566 («Messages from the external Claude CLI show only the userAgent JSON and lose the user's text», versione 0.88.0 su Windows) era stata creata alle 03:18 UTC e chiusa alle 05:24 come non pianificata (state_reason: not_planned). Sono due segnalazioni di un solo giorno, quindi un indizio debole. La promessa del README sul login: «OpenBot uses the existing local CLI login. It does not copy provider credentials». Per alcuni fornitori (Grok, Cursor, Mistral) il README prevede anche chiavi API."
+  },
+  {
+    block: B + 'Come si valuta uno strumento',
+    content: () => (
+      <div className="pad">
+        <Tag>4 · Licenza e termini del fornitore</Tag>
+        <h2>Il codice si legge, l'uso ha condizioni</h2>
+        <div className="grid">
+          <Card title="Che licenza è"><p>PolyForm Noncommercial 1.0.0. Il README la chiama «source-available»: è una licenza diversa da quelle open source.</p></Card>
+          <Card title="Chi paga" kind="w"><p>Gratis per uso personale e non commerciale. A pagamento per uso commerciale (piani per 1 utente e per 2-25).</p></Card>
+          <Card title="Termini del fornitore" kind="d"><p>Nei suoi documenti OpenBot giudica «Not clear» l'uso di un abbonamento Claude dentro OpenBot, e ricorda che Anthropic chiede una chiave API ai prodotti basati sull'Agent SDK. I termini del fornitore pesano quanto la licenza.</p></Card>
+          <Card title="Come la mostra GitHub" kind="i"><p>Come NOASSERTION: GitHub non la riconosce. Il campo licenza va letto, non dato per scontato.</p></Card>
+        </div>
+        <Box type="info" title="Per una scuola">L'uso in un progetto di istituto può essere commerciale o no a seconda dei casi: si chiede prima.</Box>
+      </div>
+    ),
+    notes: "Fonte: README e metadati del repository, letti l'11/12/2026. Il README cita la PolyForm Noncommercial License 1.0.0 e si definisce un progetto indipendente «source-available»; dice anche che le versioni fino alla 0.1.11 restano sotto Apache-2.0. Il campo license della API di GitHub riporta spdx_id NOASSERTION. Termini del fornitore: docs/provider-terms.md di OpenBot (https://github.com/nightly-labs/openbot/blob/main/docs/provider-terms.md, letto l'11/12/2026) riporta le condizioni di Anthropic, dice che Anthropic non ha confermato all'autore che l'accesso con abbonamento tramite OpenBot sia permesso, e giudica «Not clear» il rischio per il proprio lavoro sul proprio computer con un abbonamento Claude. Indica la chiave API come metodo che Anthropic prescrive ai prodotti basati sull'Agent SDK. Non è un parere legale: per l'uso in istituto la domanda va fatta a chi gestisce gli acquisti e al dirigente."
+  },
+  {
+    block: B + 'Come si valuta uno strumento',
+    content: () => (
+      <div className="pad">
+        <Tag>5 · Doppioni e bisogno reale</Tag>
+        <h2>Due domande, nell'ordine</h2>
+        <ol className="steps">
+          <li><b>Che cosa ripete?</b> Squadra di agenti, telefono, conferme, memoria: il sistema di lavoro li ha già (slide del confronto).</li>
+          <li><b>Quale lavoro concreto risolve?</b> Si nomina un compito reale di un progetto. «Sarebbe bello» non è un compito.</li>
+        </ol>
+        <Box title="Esito per OpenBot">Doppione quasi completo, nessun lavoro reale che lo richieda, permessi più larghi di quelli in uso.</Box>
+      </div>
+    ),
+    notes: "È il punto che pesa di più, perché decide il costo dell'adozione. La risposta alla seconda domanda deve essere un lavoro che si sa descrivere in una frase, con un progetto in mente. Se la frase non esce, si passa al verdetto «tenere presente»."
+  },
+  {
+    block: B + 'Come si valuta uno strumento',
+    content: () => (
+      <div className="pad">
+        <Tag>L'esito</Tag>
+        <h2>Tenere presente, con una condizione</h2>
+        <div className="grid">
+          <Card title="Decisione"><p>Non adottare. Tenere presente: lo strumento si segue e non si installa nei progetti.</p></Card>
+          <Card title="Cosa la cambierebbe" kind="w">
+            <ul>
+              <li>permessi configurabili per agente o per compito</li>
+              <li>oppure un progetto reale che richieda più fornitori insieme</li>
+            </ul>
+          </Card>
+          <Card title="Se si prova" kind="d"><p>Solo in una macchina virtuale, senza segreti, senza dati reali e senza il proprio account principale.</p></Card>
+        </div>
+        <Box type="tip" title="La condizione di riesame">Scrivere la condizione evita di riaprire la discussione a ogni nuovo annuncio: si rilegge solo quando la condizione si avvera.</Box>
+      </div>
+    ),
+    notes: "Il verdetto è una scelta di chi valuta, qui del docente per il proprio sistema. «Tenere presente» non è un rifiuto: significa che si riguarda quando cambia qualcosa di preciso. La prova in macchina virtuale è una precauzione, perché il progetto dichiara accesso pieno senza conferme: niente chiavi, niente dati di studenti, niente accesso ai repository di produzione. Ogni verdetto del metodo ha tre parti: decisione, motivo, condizione di riesame."
+  },
+
+  /* --- esercizio --- */
+  {
+    block: B + 'Esercizio a gruppi',
+    content: () => (
+      <div className="pad">
+        <Tag>Esercizio a gruppi</Tag>
+        <h2>Lo stesso schema su uno strumento vostro</h2>
+        <p className="muted">Ogni gruppo sceglie uno strumento di cui ha sentito parlare (un agente, un plugin, un servizio) e risponde alle sette domande. Per ogni risposta si scrive se è dichiarata dal progetto o verificata dal gruppo.</p>
+        <CommandBox kind="text" tall cmd={DOMANDE_GRUPPO} label="Le sette domande da incollare nel documento del gruppo" />
+      </div>
+    ),
+    notes: "Esercizio a gruppi, senza PC obbligatorio: bastano il browser e il repository dello strumento. Chiedere di distinguere sempre «dichiarato» e «verificato». A fine esercizio un gruppo presenta decisione e condizione di riesame, e gli altri cercano la domanda a cui il gruppo ha risposto con un'affermazione non verificata."
+  },
+  {
+    block: B + 'Chiusura',
+    content: () => (
+      <Chiusura
+        punti={[
+          "Una moda si valuta con un metodo fisso. Le stelle misurano l'attenzione.",
+          "Nei permessi si guarda il livello di partenza e chi lo può cambiare.",
+          "Dichiarato e verificato sono due colonne diverse: nelle note si scrive da quale delle due viene ogni fatto.",
+          "Licenza e doppioni pesano prima delle funzioni.",
+          "Un verdetto ha una condizione di riesame, scritta.",
+        ]}
+        dopo="Argomento 9 (sicurezza: permessi, segreti, prompt injection), argomento 10 (skill e subagenti revisori) e argomento 12 (OpenCode e LiteLLM)."
+      />
+    ),
+    notes: "Ultima slide. Ricordare che dots e Muse sono noti solo da articoli di stampa e che nulla di quanto detto sui tre prodotti è stato provato a schermo. I numeri su OpenBot sono dell'11/12/2026 e invecchiano in fretta: chi riprende l'argomento li ricontrolla con la API di GitHub prima di usarli."
+  },
+];
+
+/* @shell-inizio (icone e applicazione: comuni a tutti gli argomenti) */
+
+const Svg = ({ children }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+const IconLeft = () => <Svg><polyline points="15 18 9 12 15 6" /></Svg>;
+const IconRight = () => <Svg><polyline points="9 18 15 12 9 6" /></Svg>;
+const IconNotes = () => <Svg><path d="M4 4h16v12H8l-4 4z" /><line x1="8" y1="9" x2="16" y2="9" /><line x1="8" y1="12.5" x2="13" y2="12.5" /></Svg>;
+const IconExpand = () => <Svg><polyline points="9 3 3 3 3 9" /><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><polyline points="15 21 21 21 21 15" /></Svg>;
+const IconCollapse = () => <Svg><polyline points="4 9 9 9 9 4" /><polyline points="20 9 15 9 15 4" /><polyline points="4 15 9 15 9 20" /><polyline points="20 15 15 15 15 20" /></Svg>;
+
+function App() {
+  const hashIndex = () => { const n = parseInt((location.hash || '').replace('#', ''), 10); return n >= 1 && n <= slides.length ? n - 1 : 0; };
+  const [current, setCurrent] = useState(hashIndex);
+  const [notesOn, setNotesOn] = useState(false);
+  const calcZoom = () => (window.innerWidth <= 900 ? 1 : Math.min(2.4, Math.max(1, Math.min(window.innerWidth / 1366, window.innerHeight / 768))));
+  const [zoom, setZoom] = useState(calcZoom);
+  const [isFs, setIsFs] = useState(false);
+  const total = slides.length;
+  const slide = slides[current];
+  const fsOk = typeof document !== 'undefined' && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+  const next = () => setCurrent(c => Math.min(c + 1, total - 1));
+  const prev = () => setCurrent(c => Math.max(c - 1, 0));
+
+  const toggleFs = () => {
+    if (!fsOk) return;
+    try {
+      const active = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!active) { const el = document.documentElement; const r = el.requestFullscreen || el.webkitRequestFullscreen; if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } }
+      else { const x = document.exitFullscreen || document.webkitExitFullscreen; if (x) { const p = x.call(document); if (p && p.catch) p.catch(() => {}); } }
+    } catch (err) { /* alcuni browser non supportano l'API */ }
+  };
+
+  useEffect(() => { document.title = slide.block; try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) {} }, [current]);
+  useEffect(() => {
+    const onResize = () => setZoom(calcZoom());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  useEffect(() => {
+    const h = e => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.target && e.target.closest && e.target.closest('[data-own-keys]') && (e.key === ' ' || e.key === 'Enter')) return; /* elementi con tasti propri (CommandBox) */
+      if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return; /* il pulsante focalizzato fa il suo lavoro (quiz, navigazione) */
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (e.key === 'n' || e.key === 'N') setNotesOn(v => !v);
+      if (e.key === 'f' || e.key === 'F') toggleFs();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+  useEffect(() => {
+    const f = () => setIsFs(!!(document.fullscreenElement || document.webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', f);
+    document.addEventListener('webkitfullscreenchange', f);
+    return () => { document.removeEventListener('fullscreenchange', f); document.removeEventListener('webkitfullscreenchange', f); };
+  }, []);
+
+  return (
+    <div style={{ minHeight: '100vh', position: 'relative' }}>
+      <div className="bar top-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
+          <a href="../index.html" className="text-link" style={{ textDecoration: 'none', fontSize: 'var(--fs-sm)', whiteSpace: 'nowrap' }}>&larr; Indice</a>
+          <span style={{ color: 'var(--border)' }} aria-hidden="true">|</span>
+          <span title={slide.block} className="blocklabel">{slide.block}</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 10 }}>
+          <span className="counter">{current + 1} / {total}</span>
+          <div className="hide-s" role="progressbar" aria-valuemin="1" aria-valuemax={total} aria-valuenow={current + 1} aria-label="Avanzamento" style={{ width: 100, height: 7, background: 'var(--panel-2)', border: '1px solid var(--border)', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: ((current + 1) / total * 100) + '%', background: 'var(--accent)' }} />
+          </div>
+        </div>
+      </div>
+
+      <main style={{ paddingTop: 56, paddingBottom: notesOn ? 'calc(60px + 42vh)' : 68, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <div key={current} className="slide-content" style={{ width: '100%', maxWidth: 1280, margin: 'auto', padding: '0 24px', zoom, '--zoom': zoom }}>
+          {slide.content()}
+        </div>
+      </main>
+
+      {notesOn && (
+        <div className="notes-panel" role="region" aria-label="Note per chi parla">
+          <strong>Note per chi parla</strong> &mdash; {slide.block}
+          <p style={{ marginTop: 8, maxWidth: 'none', fontSize: 'var(--fs-sm)' }}>{slide.notes}</p>
+        </div>
+      )}
+
+      <div className="bar bottom-bar">
+        <div className="group">
+          <button onClick={prev} disabled={current === 0} className="icon-btn" aria-label="Slide precedente" title="Slide precedente"><IconLeft /></button>
+          <button onClick={next} disabled={current === total - 1} className="icon-btn" aria-label="Slide successiva" title="Slide successiva"><IconRight /></button>
+        </div>
+        <div className="group">
+          <button onClick={() => setNotesOn(v => !v)} className={notesOn ? 'icon-btn active' : 'icon-btn'} aria-label="Note per chi parla (N)" title="Note per chi parla (N)" aria-pressed={notesOn}><IconNotes /></button>
+          {fsOk && <button onClick={toggleFs} className={isFs ? 'icon-btn active' : 'icon-btn'} aria-label="Schermo intero (F)" title="Schermo intero (F)" aria-pressed={isFs}>{isFs ? <IconCollapse /> : <IconExpand />}</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+/* @shell-fine */
+</script>
+</body>
+</html>

@@ -269,9 +269,9 @@ const Flow = ({ label, nodes }) => (
   </div>
 );
 
-/* Attivita' al PC: apre la scheda in materiali/argomento-N/<file> (cartella generata da scripts/genera-materiali.py). */
-const ActivityBadge = ({ n, file, label }) => (
-  <a className="activity" href={'../materiali/argomento-' + n + '/' + file} target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>
+/* Attivita' al PC: apre la scheda in materiali/<cartella>/<file> (cartella generata da scripts/genera-materiali.py). */
+const ActivityBadge = ({ dir, file, label }) => (
+  <a className="activity" href={'../materiali/' + dir + '/' + file} target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>
     <span className="k">Attività al PC</span>
     <span className="l">{label}</span>
     <span aria-hidden="true">&#8599;</span>
@@ -570,7 +570,7 @@ const slides = [
         <p className="muted" style={{ marginTop: 14 }}>Prima la mappa, poi qualche esempio vero. I dettagli arrivano negli argomenti.</p>
       </div>
     ),
-    notes: `Lo scopo del corso, detto subito: trasmettere un modo di lavorare, non un elenco di comandi. Questa introduzione è una mappa: ogni pezzo che compare qui ha un argomento che lo spiega e un'attività al PC. Il racconto lungo di come è nato sta nell'argomento 14, facoltativo.`
+    notes: `Lo scopo del corso, detto subito: trasmettere un modo di lavorare, non un elenco di comandi. Questa introduzione è una mappa: ogni pezzo che compare qui ha un argomento che lo spiega e un'attività al PC. Il racconto lungo di come è nato sta nell'argomento D, facoltativo.`
   },
   {
     block: B + "L'obiettivo",
@@ -637,10 +637,10 @@ const slides = [
           <Card title="Il revisore" kind="w"><p>Prima di dire «fatto», un agente con il contesto pulito rilegge il lavoro.</p></Card>
           <Card title="La persona" kind="d"><p>Un sì su Telegram prima delle azioni difficili da annullare.</p></Card>
         </div>
-        <p className="muted" style={{ marginTop: 12 }}>Una parte di queste regole, messa in ordine e resa pubblica, è Memoteca. Nel corso: argomenti 8 e 9.</p>
+        <p className="muted" style={{ marginTop: 12 }}>Una parte di queste regole, messa in ordine e resa pubblica, è Memoteca. Nel corso: argomenti 10 e 11.</p>
       </div>
     ),
-    notes: `Le stesse regole che si vedono nell'argomento 8 con le slide pubbliche di Memoteca. Qui basta l'idea: un agente solo, lasciato fare, sembra funzionare; una squadra con un revisore e una persona che approva sbaglia meno, e quando sbaglia se ne accorge prima. Il sì su Telegram arriva sul telefono: l'agente chiede, la persona risponde, l'azione parte solo dopo.`
+    notes: `Le stesse regole che si vedono nell'argomento 10 con le slide pubbliche di Memoteca. Qui basta l'idea: un agente solo, lasciato fare, sembra funzionare; una squadra con un revisore e una persona che approva sbaglia meno, e quando sbaglia se ne accorge prima. Il sì su Telegram arriva sul telefono: l'agente chiede, la persona risponde, l'azione parte solo dopo.`
   },
   {
     block: B + 'Agenti, skill e comandi',
@@ -652,7 +652,7 @@ const slides = [
         <p className="muted">Tutto sta in un unico pacchetto che Claude Code carica in ogni progetto: dovunque si lavori, il sistema è già pronto.</p>
       </div>
     ),
-    notes: `Contati il 03/12/2026: 14 agenti, 21 skill, 5 comandi. Alcune skill sono prese da altri e adattate (si vede nell'argomento 8), le altre sono nate da lavori ripetuti. Accanto al plugin della base di conoscenza c'è un solo plugin esterno, per WordPress. Come si costruiscono skill e subagenti: argomento 8; come si distribuisce un plugin: sempre argomento 8, ultima parte.`
+    notes: `Contati il 03/12/2026: 14 agenti, 21 skill, 5 comandi. Alcune skill sono prese da altri e adattate (si vede nell'argomento 10), le altre sono nate da lavori ripetuti. Accanto al plugin della base di conoscenza c'è un solo plugin esterno, per WordPress. Come si costruiscono skill e subagenti: argomento 10; come si distribuisce un plugin: sempre argomento 10, ultima parte.`
   },
   {
     block: B + 'Macchine e canali',
@@ -664,7 +664,7 @@ const slides = [
         <p className="legend">Giallo: dove si lavora. Linee tratteggiate: la rete privata che collega le macchine.</p>
       </div>
     ),
-    notes: `Il centro è il PC principale: lì ci sono fisicamente i file e lì si apre la sessione. Il resto la sostiene: il Mac mini fa il lavoro che deve continuare a PC spento, i VPS tengono i servizi pubblici, la rete privata e ssh collegano tutto. Con il controllo remoto la stessa sessione si segue dal telefono (si vede nell'argomento 1). Le slide non danno dettagli di rete: nomi delle macchine, indirizzi e alias restano fuori. Gli allegati passano da Drive perché un allegato scaricato dentro la conversazione la riempie (caso di studio dell'helpdesk, argomento 13).`
+    notes: `Il centro è il PC principale: lì ci sono fisicamente i file e lì si apre la sessione. Il resto la sostiene: il Mac mini fa il lavoro che deve continuare a PC spento, i VPS tengono i servizi pubblici, la rete privata e ssh collegano tutto. Con il controllo remoto la stessa sessione si segue dal telefono (si vede nell'argomento 1). Le slide non danno dettagli di rete: nomi delle macchine, indirizzi e alias restano fuori. Gli allegati passano da Drive perché un allegato scaricato dentro la conversazione la riempie (caso di studio dell'helpdesk, argomento B).`
   },
   {
     block: B + 'In numeri',
@@ -689,7 +689,7 @@ const slides = [
         <Box type="info" title="Con Claude Code, ma non solo">Io uso Claude Code, ma il sistema è fatto di file di testo e di regole: la memoria è Markdown, le skill seguono un formato aperto. Un altro agente, con un altro modello, può leggerli e seguire lo stesso metodo, anche con strumenti diversi.</Box>
       </div>
     ),
-    notes: `Fonti: riepilogo dei progetti della wiki (commit dal 01/03/2025 al 24/10/2026, contati da git). Repository attivi: repository sul PC principale con almeno un commit dal 03/09/2026, contati il 03/12/2026 (46 su 67). Pagine, guide, agenti, skill e comandi contati il 03/12/2026. Sul riquadro finale: la wiki e la base di conoscenza sono file Markdown, che qualunque agente legge; le skill seguono il formato aperto Agent Skills, e OpenCode legge anche la cartella delle skill di Claude Code (argomento 8). Nel corso lo si prova con OpenCode collegato allo stesso proxy (argomento 10). Con modelli di altri fornitori non è provato nel corso: va detto come possibilità, non come risultato. I numeri servono a dare la scala, non a fare classifiche: molti progetti sono piccoli, alcuni sono fermi.`
+    notes: `Fonti: riepilogo dei progetti della wiki (commit dal 01/03/2025 al 24/10/2026, contati da git). Repository attivi: repository sul PC principale con almeno un commit dal 03/09/2026, contati il 03/12/2026 (46 su 67). Pagine, guide, agenti, skill e comandi contati il 03/12/2026. Sul riquadro finale: la wiki e la base di conoscenza sono file Markdown, che qualunque agente legge; le skill seguono il formato aperto Agent Skills, e OpenCode legge anche la cartella delle skill di Claude Code (argomento 10). Nel corso lo si prova con OpenCode collegato allo stesso proxy (argomento 12). Con modelli di altri fornitori non è provato nel corso: va detto come possibilità, non come risultato. I numeri servono a dare la scala, non a fare classifiche: molti progetti sono piccoli, alcuni sono fermi.`
   },
   {
     block: B + 'I progetti',

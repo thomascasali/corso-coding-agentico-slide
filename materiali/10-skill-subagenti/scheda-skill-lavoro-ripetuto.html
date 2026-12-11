@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000c0a'/%3E%3Cpath d='M6 7l5 5-5 5' fill='none' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 17h5' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una skill per un lavoro che rifai — Materiali argomento 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6faf7;
+  --bg-card: #ffffff;
+  --bg-callout: #e3f1e7;
+  --border: #bcd3c3;
+  --text: #0f1a13;
+  --text-dim: #2a3a30;
+  --text-muted: #4a5d51;
+  --accent: #006b2e;
+  --accent-strong: #004d21;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  font-size: 17px; line-height: 1.6;
+}
+h1, h2, h3 { font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; line-height: 1.25; color: var(--text); }
+h1 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 6px; }
+h2 { font-size: clamp(21px, 2.6vw, 26px); margin: 34px 0 12px; color: var(--accent); }
+h3 { font-size: clamp(18px, 2.2vw, 21px); margin: 26px 0 10px; }
+p, li { color: var(--text-dim); }
+main p, main li { overflow-wrap: anywhere; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--bg-card); border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+.topbar a.back { color: var(--text-dim); text-decoration: none; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.topbar a.back:hover, .topbar a.back:focus-visible { color: var(--accent); }
+.dl-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  background: var(--accent); color: #fff !important; text-decoration: none;
+  padding: 10px 18px; border-radius: 7px; font-weight: 600; font-size: 15px;
+}
+.dl-btn:hover, .dl-btn:focus-visible { background: var(--accent-strong); }
+main.wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 80px; }
+blockquote {
+  border-left: 4px solid var(--accent); background: var(--bg-callout);
+  margin: 0 0 26px; padding: 14px 18px; border-radius: 0 8px 8px 0;
+  color: var(--text-dim); font-size: 15px;
+}
+blockquote p { margin: 0 0 6px; color: var(--text-dim); }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote strong { color: var(--accent); }
+ul, ol { padding-left: 26px; }
+li { margin-bottom: 6px; }
+strong { color: var(--text); }
+hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+.table-scroll { overflow-x: auto; margin: 1.1em 0; border: 1px solid var(--border); border-radius: 8px; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: var(--bg-callout); color: var(--text); font-family: 'Public Sans', sans-serif; }
+tr:last-child td { border-bottom: none; }
+code { background: var(--bg-callout); padding: 1px 6px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 0.9em; }
+pre {
+  background: #0a2416; color: #e6f5ec; border-radius: 8px; padding: 16px 18px;
+  overflow-x: auto; font-family: 'IBM Plex Mono', monospace; font-size: 14.5px; line-height: 1.55;
+}
+pre code { background: none; padding: 0; color: inherit; }
+:not(pre) > code { overflow-wrap: anywhere; }
+.cmd-copy {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 28px; height: 28px; margin-left: 4px; padding: 0; border: 1px solid var(--accent);
+  border-radius: 5px; background: var(--bg-card); color: var(--accent); cursor: pointer;
+}
+.cmd-copy:hover { background: var(--bg-callout); }
+.cmd-copy svg { width: 16px; height: 16px; }
+.cmd-copy.ok { width: auto; padding: 0 8px; font: 600 13px 'Public Sans', sans-serif; }
+pre:has(> code.language-text), pre:not(:has(> code[class*="language-"])) { white-space: pre-wrap; overflow-wrap: anywhere; font-family: 'Public Sans', system-ui, sans-serif; font-size: 16px; }
+pre > code.language-text, pre > code:not([class*="language-"]) { font-family: inherit; }
+.code-box { position: relative; }
+.code-box pre { padding-top: 54px; }
+.copy-btn {
+  position: absolute; top: 8px; right: 8px; min-height: 36px;
+  background: #e6f5ec; color: #0a2416; border: none; border-radius: 6px;
+  padding: 6px 12px; font: 600 14px 'Public Sans', sans-serif; cursor: pointer;
+}
+.copy-btn:hover { background: #ffffff; }
+.copy-btn:focus-visible { outline: 3px solid #e6f5ec; outline-offset: 2px; }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px; }
+@media (max-width: 480px) {
+  main.wrap { padding: 24px 16px 60px; }
+  .topbar { padding: 10px 12px; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; font-size: 12.5pt; }
+  main.wrap { max-width: 100%; padding: 0; }
+  a { color: inherit; text-decoration: underline; }
+  .table-scroll { border: none; overflow: visible; }
+  table { font-size: 11pt; }
+  pre { white-space: pre-wrap; word-wrap: break-word; }
+  .code-box pre { padding-top: 16px; }
+  @page { margin: 16mm 14mm; }
+}
+</style>
+</head>
+<body>
+<div class="topbar no-print">
+  <a class="back" href="index.html">&larr; Materiali dell'argomento 10</a>
+  <a class="dl-btn" href="scheda-skill-lavoro-ripetuto.pdf" download>Scarica il PDF &darr;</a>
+</div>
+<main class="wrap">
+<h1 id="una-skill-per-un-lavoro-che-rifai">Una skill per un lavoro che rifai</h1>
+<p>Dati inventati a scopo didattico. Si lavora con Claude Code o con OpenCode, nella cartella dello zip
+<code>prepara-verifica.zip</code> o in quella del proprio progetto.</p>
+<h2 id="1-tre-lavori-che-rifai">1. Tre lavori che rifai</h2>
+<p>Scrivi tre lavori che fai più volte all'anno con l'aiuto di un agente o di un chatbot: preparare una
+verifica, una circolare per il laboratorio, il riepilogo dei guasti del mese, una procedura di consegna.</p>
+<p>Per ognuno rispondi sì o no:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Domanda</th>
+<th>Lavoro 1</th>
+<th>Lavoro 2</th>
+<th>Lavoro 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lo rifai almeno tre volte all'anno?</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ti è già andato storto qualcosa, e sai che cosa?</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>I passi sono sempre gli stessi, e sapresti scriverli?</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sai dire quando la skill <strong>non</strong> deve partire?</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Puoi controllare il risultato, anche con uno script o una lista?</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Quattro o cinque sì: vale una skill. Meno di tre: resta un prompt, o una riga nel file di istruzioni.</p>
+<p>Dove va il resto:</p>
+<ul>
+<li>
+<p>un fatto che cambia (un orario, un indirizzo, un nome) va in <code>CLAUDE.md</code> o in una guida: la skill lo
+  legge da lì, non lo ricopia;</p>
+</li>
+<li>
+<p>una regola di una riga che vale sempre va in <code>CLAUDE.md</code>;</p>
+</li>
+<li>un lavoro che fai una volta sola resta una richiesta scritta bene.</li>
+</ul>
+<h2 id="2-scrivi-la-skill">2. Scrivi la skill</h2>
+<p>Scegli il lavoro con più sì. Chiedi all'agente di scrivere la skill in <code>.claude/skills/&lt;nome&gt;/SKILL.md</code>,
+partendo da ciò che è andato storto. Nella cartella dello zip gli appunti sono in
+<code>appunti-verifiche-passate.md</code>.</p>
+<pre><code class="language-text">Leggi appunti-verifiche-passate.md e la verifica in verifiche/. Scrivi una skill in .claude/skills/prepara-verifica/SKILL.md per preparare le verifiche di questa cartella. Nella description scrivi che cosa fa, quando usarla e quando non usarla. Nel corpo metti i passi e le regole che vengono dagli appunti. Non scrivere ancora nessuna verifica.
+</code></pre>
+<p>Leggi la skill prima di accettarla:</p>
+<ul>
+<li>la description dice anche quando <strong>non</strong> usarla?</li>
+<li>ogni regola degli appunti c'è, scritta come un controllo?</li>
+<li>c'è un fatto ricopiato che sarebbe meglio leggere da un file?</li>
+</ul>
+<h2 id="3-prova-se-parte-da-sola">3. Prova se parte da sola</h2>
+<p>Chiudi la sessione e aprine una nuova nella stessa cartella. Fai tre richieste, una per volta, senza
+nominare la skill:</p>
+<pre><code class="language-text">Mi prepari la verifica sull'indirizzamento IPv4 per la 3A, versione A e B?
+</code></pre>
+<pre><code class="language-text">Serve un recupero sulla UdA 2: due versioni, stessi argomenti.
+</code></pre>
+<pre><code class="language-text">Riassumi in tre righe gli obiettivi della UdA 1.
+</code></pre>
+<p>Le prime due devono caricare la skill, la terza no. Guarda nella traccia: in Claude Code compare lo
+strumento Skill con il nome della skill, in OpenCode lo strumento <code>skill</code>. Se non parte, correggi la
+description e riprova.</p>
+<h2 id="4-controlla-il-risultato">4. Controlla il risultato</h2>
+<pre><code class="language-text">uv run controlla-verifica.py verifiche/verifica-uda2-A.md verifiche/verifica-uda2-B.md
+</code></pre>
+<p>Lo script controlla le regole degli appunti: dieci punti, un obiettivo per esercizio, indirizzi di
+documentazione, nessuna risposta nel file degli studenti, correzione a parte, versioni della stessa
+difficoltà. Se trova un errore, la regola manca nella skill o è scritta male: correggi la skill, non la
+verifica.</p>
+<h2 id="5-con-laltro-strumento">5. Con l'altro strumento</h2>
+<p>Apri la stessa cartella con l'altro strumento (OpenCode se hai usato Claude Code, o il contrario) e fai la
+prima richiesta. OpenCode legge anche <code>.claude/skills</code>: la stessa skill deve partire senza copiarla.</p>
+<h2 id="prima-di-adottare-una-skill-scritta-da-altri">Prima di adottare una skill scritta da altri</h2>
+<p>Sei domande, da scrivere in una riga per ogni skill che valuti:</p>
+<ol>
+<li>Chi c'è dietro, e da quando? Stelle e fork non dicono la qualità.</li>
+<li>Che licenza ha? Leggi il file <code>LICENSE</code>, non solo l'etichetta.</li>
+<li>Che cosa installa, che cosa manda fuori, quanto pesa nel contesto?</li>
+<li>Fa una cosa che hai già?</li>
+<li>Hai un caso d'uso vicino, con un lavoro che sai nominare?</li>
+<li>Che cosa decidi, e che cosa ti farebbe cambiare idea?</li>
+</ol>
+<footer>Materiale del corso "Coding agentico" — ITTS "Belluzzi-Da Vinci".</footer>
+</main>
+<script>
+document.querySelectorAll('main pre').forEach(function (pre) {
+  var box = document.createElement('div'); box.className = 'code-box';
+  pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+  var b = document.createElement('button'); b.type = 'button';
+  b.className = 'copy-btn no-print'; b.textContent = 'Copia';
+  b.setAttribute('aria-label', 'Copia il testo');
+  b.addEventListener('click', function () {
+    var txt = pre.innerText.trimEnd();
+    var ok = function () { b.textContent = 'Copiato ✓'; setTimeout(function () { b.textContent = 'Copia'; }, 1500); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var done = false; try { done = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      if (done) { ok(); } else { b.textContent = 'Selezionate e copiate a mano'; setTimeout(function () { b.textContent = 'Copia'; }, 2500); }
+    };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(ok, fallback); }
+    else { fallback(); }
+  });
+  box.appendChild(b);
+});
+document.querySelectorAll('main code.cmd').forEach(function (c) {
+  var b = document.createElement('button'); b.type = 'button';
+  b.className = 'cmd-copy no-print'; b.title = 'Copia il comando';
+  b.setAttribute('aria-label', 'Copia il comando: ' + c.textContent);
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  b.innerHTML = icon;
+  b.addEventListener('click', function () {
+    var txt = c.textContent;
+    var done = function (msg) { b.classList.add('ok'); b.textContent = msg; setTimeout(function () { b.classList.remove('ok'); b.innerHTML = icon; }, 1500); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done(ok ? 'Copiato' : 'Copiate a mano');
+    };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(function () { done('Copiato'); }, fallback); }
+    else { fallback(); }
+  });
+  c.insertAdjacentElement('afterend', b);
+});
+</script>
+</body>
+</html>
