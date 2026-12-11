@@ -424,13 +424,13 @@ const slides = [
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', marginTop: 12 }}>
           <Stat big="1501" label="test unitari e di interfaccia (vitest)" />
           <Stat big="43" label="test end-to-end nel browser" />
-          <Stat big="214" label="test delle API" />
+          <Stat big="125" label="test delle API in produzione (214 con la condivisione in arrivo)" />
           <Stat big="3" label="repository tenuti allineati: app, DBMS, SQL" />
         </div>
         <Box type="info" title="Il prompt di partenza">Il messaggio iniziale è mostrato intero nell'argomento 4. Qui conta ciò che è successo dopo, sul lavoro già scritto.</Box>
       </div>
     ),
-    notes: "Numeri finali dell'11/12/2026 dal progetto: 1501 test vitest, 43 end-to-end, 214 sulle API. Suonami è il caso di studio inventato delle dispense: una piattaforma di streaming musicale (artisti, album, brani, playlist, utenti). Non servono conoscenze di database per seguire l'argomento, ma chi insegna basi di dati riconoscerà l'episodio dell'identificatore esterno."
+    notes: "Numeri del Review log del deploy 2d3d80a (11/12/2026): 1501 test vitest, 43 end-to-end, 125 sulle API. Le 214 API comprendono la condivisione, non ancora in produzione: il conteggio è stato riferito da Thomas l'11/12/2026. Suonami è il caso di studio inventato delle dispense: una piattaforma di streaming musicale (artisti, album, brani, playlist, utenti). Non servono conoscenze di database per seguire l'argomento, ma chi insegna basi di dati riconoscerà l'episodio dell'identificatore esterno."
   },
   {
     block: B + 'Il messaggio',
@@ -453,26 +453,6 @@ const slides = [
       </div>
     ),
     notes: "La tesi in una slide. Non si discute se l'agente sia bravo a scrivere codice: nel caso lo è, e i test passavano. Si discute di cosa ha impedito che passassero cose sbagliate. Le tre cose non sono in ordine di importanza: se ne manca una, la qualità si rompe in un punto diverso. Lasciare la slide alla sala per qualche secondo e chiedere quale delle tre manca di più nei loro progetti."
-  },
-  {
-    block: B + 'Le parole',
-    content: () => (
-      <div className="pad">
-        <Tag>Prima di cominciare</Tag>
-        <h2>Otto parole per leggere il caso</h2>
-        <dl className="terms">
-          <div><dt>Lead</dt><dd>La sessione principale: pianifica, delega, controlla. Non scrive il codice dei pacchetti.</dd></div>
-          <div><dt>Pacchetto</dt><dd>Un blocco di lavoro con i suoi file, la sua prova e le sue funzioni da consegnare. Qui WP1, WP2 e così via.</dd></div>
-          <div><dt>RICHIESTA</dt><dd>La riga che un pacchetto scrive nel registro quando gli serve una modifica a un file che non è suo.</dd></div>
-          <div><dt>Gate</dt><dd>Una revisione indipendente prima di dichiarare chiuso un lavoro. Può dire no.</dd></div>
-          <div><dt>Review di sicurezza</dt><dd>Revisione fatta solo con questa lente: accessi, dati di altri utenti, fiducia nel client.</dd></div>
-          <div><dt>Suite</dt><dd>L'insieme intero dei test. «Rilanciare la suite» vuol dire tutti, non quelli del pezzo toccato.</dd></div>
-          <div><dt>End-to-end</dt><dd>Test che pilotano un browser vero sull'app intera, come farebbe una persona.</dd></div>
-          <div><dt>Esperto di dominio</dt><dd>Chi conosce la materia a fondo. Qui il docente di basi di dati.</dd></div>
-        </dl>
-      </div>
-    ),
-    notes: "Per un pubblico tecnico quasi tutto è noto. Fermarsi su pacchetto, RICHIESTA e gate: sono i termini del caso. Il lead è lo stesso concetto dell'argomento 10 (squadra di agenti); la RICHIESTA è un'idea semplice: chi non può modificare un file lo chiede per iscritto a chi può."
   },
 
   /* --- orchestrazione --- */
@@ -501,7 +481,7 @@ const slides = [
           ['WP4', 'ispettore, dialoghi, scorciatoie, contrasto dei colori', <code>vitest run apps/web/test/shell …</code>],
           ['WP5', 'progetti, file, salvataggio locale, import ed export, esempi', <code>vitest run apps/web/test/workspace …</code>],
         ]} />
-        <p className="muted" style={{ marginTop: 6 }}>Altri due pacchetti (percorso guidato, backend e versioni) seguono lo stesso schema. Per ciascuno sono elencate cartelle e file, non solo l'argomento.</p>
+        <p className="muted" style={{ marginTop: 6 }}>WP6 (traduzione guidata, vista logica, SQL, playground) e WP7 (backend e versioni) seguono lo stesso schema. Per ciascuno sono elencate cartelle e file, non solo l'argomento.</p>
       </div>
     ),
     notes: "Dalla sezione dei pacchetti di lavoro del documento di architettura. La proprietà è scritta per percorsi: cartelle e file precisi, inclusi i file di test e i testi tradotti del pacchetto. Un pacchetto non deve chiedersi se può toccare un file: lo legge. Per il pubblico: notare che ogni riga ha anche il proprio comando di prova, così «fatto» ha un significato per pacchetto."
@@ -563,40 +543,22 @@ const slides = [
     content: () => (
       <div className="pad">
         <Tag>1 · Orchestrazione</Tag>
-        <h2>Cinque righe in CLAUDE.md, il resto nel documento</h2>
+        <h2>Un CLAUDE.md breve e un «fatto» scritto</h2>
         <div className="cols">
           <div>
             <pre aria-label="Il file di istruzioni del repository dell'app">{CLAUDE_MD}</pre>
-            <p className="legend">Il file intero è di 680 byte.</p>
+            <p className="legend">Il file intero è di 680 byte. Il dettaglio sta nel documento di architettura.</p>
           </div>
           <div>
-            <Card title="Dentro il file"><p>Il vincolo che deve valere in ogni sessione: dove leggere, che cosa non toccare, come si chiude un lavoro.</p></Card>
+            <Card title="«Fatto» per ogni pacchetto"><ul><li>lint e typecheck puliti</li><li>il comando di prova del pacchetto verde</li><li>nessun <code>it.todo</code> nei propri test</li><li>report in italiano, al massimo quindici righe</li><li>niente commit, push o deploy: li fa la sessione principale</li></ul></Card>
             <div style={{ height: 10 }} />
-            <Card title="Fuori dal file" kind="i"><p>Il dettaglio (modello dati, contratti, pacchetti) sta in un documento che il file rimanda a leggere. Il file resta breve.</p></Card>
-            <div style={{ height: 10 }} />
-            <Card title="Il rimando conta" kind="w"><p>«Leggi prima, tocca solo i tuoi file» è la riga che rende rispettabile tutto il resto.</p></Card>
+            <Card title="Cosa non garantisce" kind="w"><p>È l'esito che l'agente riporta sui controlli indicati. Per questo seguono le verifiche dall'esterno.</p></Card>
           </div>
         </div>
+        <Box type="info" title="Il filo con l'argomento 8">Un test verde è un dato che porta l'agente. Restano da chiedere chi ha scelto i dati e chi ha letto l'output.</Box>
       </div>
     ),
-    notes: "Il file di istruzioni del repository dell'app, quasi per intero. Il testo è lo stesso che si vede nello schermo. Riprendere l'argomento 7: il file non spiega il progetto, dice dove sta la spiegazione e fissa le regole che non si negoziano. Chiedere alla sala quante righe ha il loro file e quante sono davvero regole."
-  },
-  {
-    block: B + 'Orchestrazione',
-    content: () => (
-      <div className="pad">
-        <Tag>1 · Orchestrazione</Tag>
-        <h2>«Fatto» ha una definizione scritta</h2>
-        <div className="grid g2">
-          <Card title="Per ogni pacchetto"><ul><li>lint e typecheck puliti</li><li>il comando di prova del pacchetto verde</li><li>nessun <code>it.todo</code> nei propri test</li></ul></Card>
-          <Card title="Il report" kind="i"><p>In italiano, al massimo quindici righe.</p></Card>
-          <Card title="Cosa i pacchetti non fanno" kind="w"><p>Niente commit, push o deploy: li fa la sessione principale.</p></Card>
-          <Card title="Cosa questo non garantisce" kind="d"><p>È la parola dell'agente su un controllo scelto dall'agente. Per questo seguono le verifiche dall'esterno.</p></Card>
-        </div>
-        <Box type="info" title="Il filo con l'argomento 8">Un test verde è una prova che l'agente porta, non la prova. La domanda è sempre: chi ha scelto i dati, e chi ha letto l'output?</Box>
-      </div>
-    ),
-    notes: "Il criterio di fine lavoro è scritto nel documento di architettura, uguale per tutti i pacchetti. La riga sul report breve serve al lead: quindici righe si leggono, quindici pagine no. L'ultima carta è il ponte verso la parte successiva: ciò che l'agente dichiara è un'informazione, e va trattata come tale."
+    notes: "Il file di istruzioni del repository dell'app, quasi per intero. Riprendere l'argomento 7: il file dice dove sta la spiegazione e fissa le regole che valgono in ogni sessione. La riga «leggi prima, tocca solo i tuoi file» rende rispettabile il resto. Il criterio di fine lavoro è scritto nel documento di architettura, uguale per tutti i pacchetti; il report breve serve al lead, perché quindici righe si leggono. L'ultima carta introduce la parte successiva: il resoconto dell'agente è un'informazione da controllare."
   },
   {
     block: B + 'Orchestrazione',
@@ -617,7 +579,7 @@ const slides = [
         </div>
       </div>
     ),
-    notes: "Con più repository che condividono grafica e script, l'agente tenderebbe a correggere la copia davanti a sé e dimenticare le altre. Qui la fonte è una sola e un controllo lo dice in modo meccanico. Mostrare, se c'è tempo, il commit di sql/ che ricopia la correzione delle cardinalità. Il confronto ignora la differenza tra fine riga LF e CRLF, perché il lavoro avviene anche su Windows."
+    notes: "Con più repository che condividono grafica e script, una correzione fatta in una copia si perde nelle altre. Qui la fonte è una sola e un controllo meccanico segnala le copie che differiscono. Mostrare, se c'è tempo, il commit di sql/ che ricopia la correzione delle cardinalità. Il confronto ignora la differenza tra fine riga LF e CRLF, perché il lavoro avviene anche su Windows."
   },
   {
     block: B + 'Orchestrazione',
@@ -643,32 +605,16 @@ const slides = [
       <div className="pad">
         <Tag>2 · Verifiche indipendenti · episodio 1</Tag>
         <h2>1451 test verdi, e il difetto c'era</h2>
-        <p>Il salvataggio automatico sul profilo funzionava. Poi sono servite tre review di sicurezza per scoprire che, sui PC condivisi di un laboratorio, i progetti passavano da un utente all'altro.</p>
+        <p>Il salvataggio automatico sul profilo passava tutti i test. Sono servite tre review di sicurezza per scoprire che, sui PC condivisi di un laboratorio, i progetti passavano da un utente all'altro.</p>
         <DT cols={['Giro', 'Il difetto trovato', 'La correzione']} rows={[
-          ['1', 'La sessione di A scade, B accede sullo stesso PC: i progetti di A finiscono sul profilo di B e B li vede.', 'Il proprietario scritto su ogni record, una quarantena, migrazione degli anonimi solo su scelta.'],
+          ['1', 'La sessione di A scade, B accede sullo stesso PC: i progetti di A finiscono sul profilo di B e B li vede.', 'Il proprietario scritto su ogni record. Una quarantena di 30 giorni per ciò che non è ancora inviato. Gli anonimi passano sul profilo solo su scelta.'],
           ['2', 'La stessa cosa con due schede aperte nel browser.', 'Le schede si avvisano a vicenda quando qualcuno esce o entra.'],
           ['3', 'Una scheda rimasta aperta per giorni con il JavaScript vecchio rifà il problema.', 'Il server richiede l\'utente atteso in un\'intestazione: se manca risponde 428, se non coincide 409.'],
         ]} />
+        <Box type="info" title="Perché a strati">Il browser conosce i propri record, ma solo il server sa chi c'è dietro la sessione. Il terzo strato sta sul server perché il codice vecchio di una scheda aperta non si corregge da qui.</Box>
       </div>
     ),
-    notes: "Il fatto: il salvataggio automatico sul profilo passava tutti i 1451 test. Nessun test descriveva lo scenario «A, poi B sullo stesso computer», perché chi li scriveva pensava a un utente alla volta. Primo giro: i progetti di A finivano sul profilo di B. Secondo: la variante con due schede. Terzo: una scheda aperta per giorni con il codice vecchio. Ogni correzione apriva una porta che la review successiva trovava. L'ultimo strato è sul server perché il codice vecchio che gira in una scheda aperta non si può correggere."
-  },
-  {
-    block: B + 'Verifiche · Isolamento',
-    content: () => (
-      <div className="pad">
-        <Tag>2 · Verifiche indipendenti · episodio 1</Tag>
-        <h2>Quattro difese, una sopra l'altra</h2>
-        <div className="grid g2">
-          <Card title="Il proprietario su ogni record"><p>Ogni progetto della libreria locale dice di chi è. Si vede e si apre solo ciò che appartiene a chi guarda.</p></Card>
-          <Card title="La quarantena" kind="i"><p>Quando entra un altro utente, i progetti del precedente non ancora inviati restano nascosti. Tornano al proprietario se rientra, o spariscono dopo 30 giorni.</p></Card>
-          <Card title="Gli anonimi su scelta" kind="w"><p>I progetti fatti senza accedere non passano mai da soli sul profilo. Un pannello chiede: portali sul profilo, ignorali, eliminali.</p></Card>
-          <Card title="Il server non si fida" kind="d"><p>Le rotte dei progetti pretendono l'intestazione con l'utente atteso. Un client vecchio o confuso riceve 428 o 409 e non cambia nulla.</p></Card>
-        </div>
-        <Box type="info" title="Perché quattro">Ognuna copre il caso che la precedente non può vedere: il browser conosce i propri record, ma solo il server sa chi c'è dietro la sessione.</Box>
-      </div>
-    ),
-    notes: "Le quattro difese sono nel registro delle decisioni dell'app, scritte dopo i tre giri. La quarantena è la scelta più umana: invece di cancellare subito il lavoro non ancora inviato di qualcuno, lo si nasconde a tutti gli altri e lo si restituisce al proprietario. La scelta dei 30 giorni è una decisione di progetto. Il pannello degli anonimi evita il caso inverso: un progetto fatto da una persona senza accedere non deve finire sul profilo di chi accede dopo."
+    notes: "Il fatto: il salvataggio automatico sul profilo passava tutti i 1451 test. Nessun test descriveva lo scenario «A, poi B sullo stesso computer»: chi li scriveva pensava a un utente alla volta. Primo giro: i progetti di A finivano sul profilo di B. Le difese del primo giro sono il proprietario su ogni record, la quarantena (nascosta a tutti, restituita al proprietario se rientra, cancellata dopo 30 giorni) e il pannello che chiede cosa fare dei progetti anonimi. Secondo giro: la variante con due schede. Terzo: una scheda aperta per giorni con il codice vecchio. Ogni correzione apriva una porta che la review successiva trovava."
   },
   {
     block: B + 'Verifiche · Isolamento',
@@ -703,12 +649,12 @@ const slides = [
         <pre aria-label="Confronto tra l'identificatore usato dal test e quello reale">{ID_TEST}</pre>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
           <Card title="Perché passava"><p>Il test usava identificatori semplici, senza punti: un caso più facile di quello vero.</p></Card>
-          <Card title="Perché l'app li ha" kind="i"><p>Gli attributi si chiamano <code>entità.nome</code>. Il formato è nel registro delle decisioni, ma il test non lo rispettava.</p></Card>
+          <Card title="Perché l'app li ha" kind="i"><p>Gli identificatori hanno la forma <code>prefisso.nome</code>, definita in <code>packages/core/src/model/ids.ts</code>. Il test non la rispettava.</p></Card>
           <Card title="Chi l'ha visto" kind="w"><p>Un gate indipendente, che ha provato con dati più vicini a quelli reali.</p></Card>
         </div>
       </div>
     ),
-    notes: "Il difetto è reale ed è nel registro della review dell'11 dicembre, tra gli importanti corretti: la selezione delle colonne con id puntati. Il confronto a schermo è uno schema illustrativo dei dati, non il codice del test. Il punto è l'origine: l'agente sceglie i dati del proprio test, e li sceglie comodi. Un dato inventato dall'agente non può smentire l'agente. Il formato degli id di attributo è `entità.nome`, come da registro."
+    notes: "Il difetto è nel Review log dell'11 dicembre, tra gli importanti corretti: la selezione delle colonne con id puntati. Il confronto a schermo è uno schema illustrativo dei dati, non il codice del test. Il punto è l'origine dei dati: li sceglie chi scrive il test, e quelli del test erano più semplici di quelli dell'app. Il formato degli id è definito in packages/core/src/model/ids.ts."
   },
   {
     block: B + 'Verifiche · Dati dei test',
@@ -734,50 +680,17 @@ const slides = [
         <h2>«2/2 verde» non basta</h2>
         <ul className="timeline">
           <li><time>1</time>L'agente dichiara verde l'end-to-end: «2/2».</li>
-          <li><time>2</time>Il lead non si ferma al riassunto, rilancia la suite completa e legge l'output.</li>
-          <li><time>3</time>Un fallimento vero: si rinomina il progetto e si ricarica la pagina entro un secondo, il nome si perde. Succede solo a volte.</li>
-          <li><time>4</time>Corretto, e riportato tra i difetti trovati nella review di quel giorno.</li>
+          <li><time>2</time>Il lead rilancia la suite completa e legge l'output.</li>
+          <li><time>3</time>Un fallimento: si rinomina il progetto e si ricarica la pagina entro un secondo, e il nome si perde. Il salvataggio ha un debounce di 1 s, e i due test dell'agente erano caduti fuori da quella finestra.</li>
         </ul>
-        <div className="cols" style={{ marginTop: 6 }}>
-          <Card title="Cosa riportava l'agente" kind="w"><p>«2/2 verde»: due test su due. Un riassunto, scritto da chi voleva chiudere il lavoro.</p></Card>
-          <Card title="Cosa mostrava la suite intera" kind="d"><p>Un fallimento che i due test non toccavano: il nome del progetto perso dopo una rinomina seguita subito da una ricarica.</p></Card>
-        </div>
-        <Box title="Che cosa copriva il «2/2»">Due test, non la suite. Il difetto stava altrove, e solo rilanciando tutto e leggendo l'output è venuto fuori.</Box>
-      </div>
-    ),
-    notes: "Episodio 3. L'agente aveva riportato «2/2 verde» sull'end-to-end. Il lead, per regola, rilancia la suite completa: ha trovato un fallimento vero. Rinominando il progetto e ricaricando entro un secondo il nome si perdeva, e non sempre: un difetto che dipende dai tempi, il tipo che un test fortunato non vede. La correzione compare nella review dell'11 dicembre come «rinomina persa se ricarichi entro 1 s». Messaggio: un riassunto è un'opinione, l'output è un dato."
-  },
-  {
-    block: B + 'Verifiche · Suite',
-    content: () => (
-      <div className="pad">
-        <Tag>2 · Verifiche indipendenti · episodio 3</Tag>
-        <h2>Rosso vero o rosso instabile</h2>
-        <DT cols={['Che cosa succede', 'Come si distingue', 'Che cosa si fa']} rows={[
-          ['Un test di prestazione fallisce a suite intera', 'Rilanciato da solo passa: dipende dal carico della macchina', 'Si annota come instabile sotto carico, non si corregge il codice'],
-          ['Un test fallisce, e lo fa a volte, con una sequenza precisa di azioni', 'Si riproduce con quella sequenza: nome perso se si ricarica entro 1 s', 'È un difetto dell\'app: si corregge e si aggiunge il caso'],
-          ['Il riassunto dice verde', 'Nessun output letto', 'Non vale come prova: si rilancia'],
+        <DT cols={['Che cosa è fallito', 'Rilanciato da solo', 'Che cosa si è fatto']} rows={[
+          ['Rinomina e ricarica entro 1 s', 'Si riproduce con quella sequenza', 'Difetto dell\'app: corretto'],
+          ['End-to-end k-dispense e i-datagen (review con HEAD 3d605a6)', 'Verdi', 'Annotati come instabili sotto carico'],
+          ['Vitest canvas-perf e datagen (corsa dell\'11/12)', 'Passati', 'Falliti sotto carico, nessuna correzione'],
         ]} />
-        <p className="muted" style={{ marginTop: 8 }}>Nel registro delle review due test di quel giorno risultano «instabili sotto carico, verdi da soli». Annotarlo è un modo onesto di dire che non è stato indagato oltre.</p>
       </div>
     ),
-    notes: "Collegare al principio della baseline dell'argomento A: un rosso non è per forza una regressione. Qui la distinzione è tra instabilità da carico (il test passa se lo si rilancia da solo) e difetto intermittente vero (c'è una sequenza che lo produce). Non si dichiara quale sia quale a occhio. Nel registro due test erano annotati come instabili sotto carico: quella nota è un'ipotesi, non una diagnosi."
-  },
-  {
-    block: B + 'Verifiche · Processo',
-    content: () => (
-      <div className="pad">
-        <Tag>2 · Verifiche indipendenti</Tag>
-        <h2>Chi dichiara finito rilancia lui</h2>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
-          <Card title="Il lead rilancia"><p>Suite intera, non il pezzo toccato. Poi legge i numeri: vitest 1501, end-to-end 43, API 214.</p></Card>
-          <Card title="Il registro delle review" kind="i"><p>Ogni review ha data, commit esaminato, esito, test eseguiti e punti ancora aperti. La successiva guarda solo il diff dall'ultima.</p></Card>
-          <Card title="Le correzioni vanno ripassate" kind="w"><p>Il registro segna quando una correzione finale <strong>non</strong> è stata ripassata dal reviewer. È un debito dichiarato.</p></Card>
-        </div>
-        <Box type="info" title="Review incrementale">Si rivede solo il diff dall'ultimo commit esaminato, e il registro dice qual è. L'argomento 10 spiega i revisori; qui si vede cosa succede se un giro si salta.</Box>
-      </div>
-    ),
-    notes: "Il registro delle review (data, commit, esito, test, aperti) è la memoria di cosa è stato guardato. Permette la review incrementale: si rivede solo il diff dall'ultimo commit esaminato. Alcune voci riportano che le correzioni finali non sono state ripassate dal reviewer: è un limite dichiarato, non nascosto. Per la classe: un debito di verifica scritto vale più di uno taciuto."
+    notes: "Episodio 3. L'agente aveva riportato «2/2 verde» sull'end-to-end. Il lead, per regola, rilancia la suite completa e legge l'output: trova un fallimento. Rinominando il progetto e ricaricando entro un secondo il nome si perdeva: il salvataggio ha un debounce di 1 s e la ricarica arrivava prima. I due test dell'agente non cadevano in quella finestra. La correzione compare nella review dell'11 dicembre come «rinomina persa se ricarichi entro 1 s». La tabella separa il difetto dai rossi da carico: i due end-to-end k-dispense e i-datagen risultano instabili sotto carico e verdi da soli nella review con HEAD 3d605a6; nella corsa dell'11/12 due test vitest di prestazione (canvas-perf, datagen) sono falliti sotto carico e passati da soli. Per questi la nota è un'ipotesi, non una diagnosi."
   },
 
   /* --- esperto di dominio --- */
@@ -806,18 +719,18 @@ const slides = [
         <Tag>3 · L'esperto di dominio · episodio 4</Tag>
         <h2>Una frase del docente, tre repository</h2>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))' }}>
-          <Stat big="13" label="tabelle del caso di studio riviste" />
-          <Stat big="~45" label="query ricalcolate" />
+          <Stat big="13" label="tabelle nel caso di studio" />
+          <Stat big="circa 45" label="query riscritte" />
           <Stat big="3" label="repository toccati: app, DBMS, SQL" />
         </div>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', marginTop: 10 }}>
           <Card title="Cosa è cambiato"><p>Nell'app l'esempio Suonami usa BRANO come entità forte. Nelle due dispense la correzione è un commit ciascuna: «Suonami con BRANO non debole, identificatore esterno con STANZA/ALBERGO».</p></Card>
-          <Card title="Perché non basta cambiare una frase" kind="w"><p>Lo stesso schema alimenta i dati, le query degli esercizi e le simulazioni. Con la tabella cambiata, ogni risultato atteso si rifà.</p></Card>
-          <Card title="Chi decide" kind="i"><p>L'agente propone e ricalcola. Che l'esempio sia giusto lo stabilisce chi insegna la materia.</p></Card>
+          <Card title="Perché non basta cambiare una frase" kind="w"><p>Lo stesso schema alimenta i dati, le query degli esercizi e le simulazioni. Con la tabella cambiata, ogni risultato atteso va ricalcolato.</p></Card>
+          <Card title="Chi decide" kind="i"><p>L'agente propone e riscrive. Che l'esempio sia giusto lo stabilisce chi insegna la materia.</p></Card>
         </div>
       </div>
     ),
-    notes: "I numeri vengono dal lavoro del docente e dell'agente l'11 dicembre: tredici tabelle e circa quarantacinque query ricalcolate. Il commit con quel messaggio esiste nei repository delle due dispense, e la stessa correzione è nell'esempio dell'app. «Circa» è voluto: il numero delle query non è stato ricontato. Il punto per la sala: la correzione del contenuto costa molto di più di quella di una frase, perché il caso di studio è un dato condiviso, come uno schema di database."
+    notes: "I numeri vengono dal lavoro del docente e dell'agente l'11 dicembre: un caso di studio di tredici tabelle e circa quarantacinque query riscritte. Il commit con quel messaggio esiste nei repository delle due dispense, e la stessa correzione è nell'esempio dell'app. «Circa» è voluto: il numero delle query non è stato ricontato. Il punto per la sala: la correzione del contenuto costa molto di più di quella di una frase, perché il caso di studio è un dato condiviso, come uno schema di database."
   },
   {
     block: B + 'Esperto · Decisioni',
@@ -833,9 +746,10 @@ const slides = [
           ['Account cancellato', 'le consegne spariscono anche al docente', 'restano le copie già fatte dal docente'],
           ['Riconsegne', 'storico visibile', 'sotto la consegna più recente, nessun ritiro'],
         ]} />
+        <p className="legend" style={{ marginTop: 6 }}>Fonte: il progetto di condivisione (§11, «Decisioni del docente»), che registra le domande con le opzioni poste dall'agente Opus e i permessi «vedere e modificare» e la consegna congelata come scelte del docente.</p>
       </div>
     ),
-    notes: "Il documento di progetto è dell'11/12/2026, scritto prima di qualsiasi codice, e termina con una sezione dedicata alle decisioni del docente. Ogni voce era una domanda con più strade; la scelta cambia il sistema in modo che il codice da solo non indovinerebbe. La cassetta con codice, ad esempio, nasce dal problema dei refusi nell'indirizzo email di chi consegna. Cancellazione dell'account e riconsegne sono scelte sulla responsabilità: cosa deve poter vedere il docente e per quanto. Non sono decisioni tecniche."
+    notes: "Il documento di progetto è dell'11/12/2026, scritto da un agente Opus prima di qualsiasi codice. La sua §11, «Decisioni del docente», è la fonte di questa slide: registra le domande con le opzioni e le scelte, compresi i permessi «vedere e modificare» e la consegna congelata. Ogni voce era una domanda con più strade; la scelta cambia il sistema in modo che il codice da solo non indovinerebbe. La cassetta con codice, ad esempio, nasce dal problema dei refusi nell'indirizzo email di chi consegna. Cancellazione dell'account e riconsegne sono scelte sulla responsabilità: cosa deve poter vedere il docente e per quanto. Non sono decisioni tecniche."
   },
   {
     block: B + 'Esperto · Decisioni',
@@ -869,7 +783,7 @@ const slides = [
         <p className="muted" style={{ marginTop: 8 }}>In nessun caso la prova veniva da un secondo giro dello stesso agente sullo stesso lavoro.</p>
       </div>
     ),
-    notes: "Tabella di sintesi. Sono cinque episodi, un solo giorno e un solo progetto. Il filo comune è la colonna di destra: ogni volta chi scriveva aveva un punto cieco, di un tipo diverso (scenario, dati, resoconto, dominio, effetto laterale). Lasciare la tabella proiettata durante la discussione: chiedere alla sala, per ognuno, chi sarebbe stato nel loro laboratorio la persona o lo strumento in grado di vederlo."
+    notes: "Tabella di sintesi. Sono cinque episodi, un solo giorno e un solo progetto. La colonna di destra mostra, per ogni episodio, che cosa chi scriveva non vedeva: uno scenario, i dati, il resoconto, il dominio, un effetto laterale. Lasciare la tabella proiettata durante la discussione: chiedere alla sala, per ognuno, chi sarebbe stato nel loro laboratorio la persona o lo strumento in grado di vederlo."
   },
   {
     block: B + 'I limiti',
@@ -878,34 +792,14 @@ const slides = [
         <Tag>I limiti</Tag>
         <h2>Cosa questo caso non dice</h2>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
-          <Card title="Un solo progetto" kind="w"><p>Un giorno di lavoro su un progetto con una persona esperta di dominio sempre presente. Non è una misura, è un caso.</p></Card>
+          <Card title="Un solo progetto" kind="w"><p>Un giorno di lavoro su un progetto, con una persona esperta di dominio sempre presente. Non ci sono misure, solo episodi.</p></Card>
           <Card title="Non tutto è ripassato" kind="w"><p>Alcune correzioni finali risultano non ripassate dal reviewer. Il registro lo dice.</p></Card>
           <Card title="Nessun confronto" kind="w"><p>Non esiste una misura del lavoro a mano equivalente, né del tempo risparmiato. Le affermazioni qui sono su cosa è stato trovato, non su quanto si è guadagnato.</p></Card>
         </div>
         <Box title="Quando non serve tanta struttura">Per un programma piccolo, scritto da una persona in un pomeriggio, bastano un file di istruzioni, i test e la lettura dell'output. Pacchetti e registri pagano quando gli agenti sono molti e il progetto dura.</Box>
       </div>
     ),
-    notes: "Il caso è una testimonianza, non uno studio. Aggiungere: le tre cose del messaggio valgono anche per un progetto piccolo, in forma ridotta. Il registro delle review segna esplicitamente le correzioni non ripassate; è la stessa onestà che si chiede ai report degli agenti. Non si dichiarano tempi o risparmi perché non sono stati misurati."
-  },
-  {
-    block: B + 'Replicarlo',
-    content: () => (
-      <div className="pad">
-        <Tag>Per un proprio progetto</Tag>
-        <h2>Lista di controllo</h2>
-        <ul>
-          <li>Un documento di architettura con i pacchetti e, per ognuno, i file che può toccare.</li>
-          <li>Il registro delle decisioni: una riga per scelta, con il motivo e la data.</li>
-          <li>Un file di istruzioni breve che rimanda al documento e fissa «fatto».</li>
-          <li>Almeno un controllo meccanico per ogni regola importante (kit allineato, soluzioni fuori dal sito).</li>
-          <li>Un test «utente A, poi utente B» ovunque ci siano dati di più persone.</li>
-          <li>Dati dei test presi dall'uso reale, non inventati da chi scrive il codice.</li>
-          <li>Il lead rilancia la suite intera e legge l'output prima di dire finito.</li>
-          <li>Le scelte sul contenuto restano a chi conosce la materia.</li>
-        </ul>
-      </div>
-    ),
-    notes: "Versione corta, da lasciare proiettata durante l'attività. Per una scuola: il documento di architettura può essere una pagina; il registro delle decisioni un file di testo; l'esperto di dominio è il collega che insegna la materia. Chi lavora da solo con un solo agente può saltare i pacchetti ma tenere le altre righe."
+    notes: "Il caso è una testimonianza. Aggiungere: le tre cose del messaggio valgono anche per un progetto piccolo, in forma ridotta. Il registro delle review segna esplicitamente le correzioni non ripassate; è la stessa onestà che si chiede ai report degli agenti. Non si dichiarano tempi o risparmi perché non sono stati misurati."
   },
 
   /* --- attività --- */
@@ -918,13 +812,13 @@ const slides = [
         <p className="muted">Si lavora sulla palestra comune o su un proprio progetto di esercizio, con dati inventati. Nessun sistema della scuola.</p>
         <div className="grid">
           <Card title="A · Utente A, poi utente B">
-            <p>Scegliete un punto della vostra app dove dati di due persone passano dallo stesso computer. Chiedete all'agente un test che crea A, fa uscire A, fa entrare B e controlla che B non veda nulla di A. Poi guardate se il test fallisce prima della correzione.</p>
+            <p>Scegliete un punto della vostra app dove dati di due persone passano dallo stesso computer. Il caso vero è la sessione di A scaduta senza logout. Chiedete all'agente un test che salva un progetto come A, fa scadere la sessione di A, fa entrare B e controlla che B non veda nulla di A. Poi guardate se il test fallisce prima della correzione.</p>
           </Card>
           <Card title="B · Il dato finto" kind="i">
             <p>Prendete uno dei vostri test. Trovate un dato inventato più semplice di quello reale. Riscrivete il test con il dato reale e osservate che cosa succede.</p>
           </Card>
           <Card title="C · Proprietà dei file" kind="w">
-            <p>Nel vostro file di istruzioni scrivete una sezione che assegna a ogni pacchetto i suoi file, elenca quelli congelati e dice dove si scrive una RICHIESTA. Fatela leggere a un collega: sa dove toccare?</p>
+            <p>Nel vostro documento di architettura scrivete una sezione che assegna a ogni pacchetto i suoi file, elenca quelli congelati e dice dove si scrive una RICHIESTA. Il file di istruzioni rimanda a quel documento. Fatela leggere a un collega: sa dove toccare?</p>
           </Card>
         </div>
         <Box title="Per chi finisce prima">Aggiungete al file una riga che definisce «fatto» per i pacchetti: quali comandi, quanti file, chi legge l'output.</Box>
@@ -961,11 +855,11 @@ const slides = [
           'Chi controlla non è chi ha scritto: review a giri, gate, suite rilanciata dal lead.',
           'Ogni correzione si rivede, e i dati dei test vengono dall\'uso reale.',
           'Il contenuto della materia lo decide chi la insegna.',
-          'Ciò che l\'agente dichiara è un\'informazione, non una prova.',
+          'Ciò che l\'agente dichiara va controllato come ogni altra informazione.',
         ]}
         dopo="L'argomento A mostra la stessa disciplina applicata a un rilascio mobile; il B a un agente che gira da solo su input non fidati; il D racconta come è nato il metodo." />
     ),
-    notes: "Ultima slide. Riprendere i cinque punti e lasciare spazio alle domande. Il caso non è una ricetta: è un modo di guardare un progetto fatto con agenti e chiedersi chi, oltre all'agente, ha avuto occasione di dire no. I dati di Suonami e gli indirizzi degli esempi sono inventati."
+    notes: "Ultima slide. Riprendere i cinque punti e lasciare spazio alle domande. Il caso offre un modo di guardare un progetto fatto con agenti: chiedersi chi, oltre all'agente, ha avuto occasione di dire no. I dati di Suonami e gli indirizzi degli esempi sono inventati."
   },
 ];
 
