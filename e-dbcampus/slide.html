@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000c0a'/%3E%3Cpath d='M6 7l5 5-5 5' fill='none' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 17h5' stroke='%2374e9b4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>/* modalità revisione: solo in locale, vedi scripts/revisione.js */ (function () { if (location.protocol !== 'file:') return; var s = document.createElement('script'); s.src = '../scripts/revisione.js'; document.head.appendChild(s); })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argomento E · DBcampus con una squadra di agenti · Coding agentico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<style>
+/* @tema-inizio (blocco comune a tutti gli argomenti: si modifica SOLO in modello/slide.html e si ricopia, vedi modello/LEGGIMI.md) */
+  /* Tema della locandina. Contrasti misurati (WCAG) su --bg / --panel / --panel-2:
+     text 17,6 / 15,2 / 13,6; muted 11,1 / 9,6 / 8,6; accent 13,3 / 11,4 / 10,3;
+     accent-2 14,4 / 12,4 / 11,2; danger 8,8 / 7,5 / 6,8; info >= 9;
+     border (bordi, minimo 3:1) 5,0 / 4,3 / 3,8. */
+  :root {
+    --bg: #000c0a;
+    --panel: #06201a;
+    --panel-2: #0a2a22;
+    --text: #e6f5ec;
+    --muted: #a9c9b8;
+    --accent: #74e9b4;
+    --accent-2: #ffd866;   /* avvisi */
+    --danger: #ff8a8a;
+    --info: #8cd0ff;
+    --border: #2f8f68;
+    --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --cond: 'Barlow Condensed', 'Arial Narrow', 'Barlow', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    --fs-xs: clamp(16px, 0.2vw + 14px, 17px);
+    --fs-sm: clamp(17px, 0.6vw + 13px, 20px);
+    --fs-body: clamp(18px, 0.6vw + 13px, 22px);
+    --fs-lead: clamp(20px, 1vw + 14px, 26px);
+    --fs-h2: clamp(28px, 1.6vw + 14px, 38px);
+    --fs-h1: clamp(38px, 4.4vw + 16px, 72px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+  #root { min-height: 100vh; }
+  h1, h2, h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
+  h1 { font-size: var(--fs-h1); }
+  h2 { font-size: var(--fs-h2); margin-bottom: 10px; }
+  p, li { font-size: var(--fs-body); color: var(--muted); }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 26px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--text); font-weight: 600; }
+  code, pre { font-family: var(--mono); }
+  code { color: var(--accent); font-size: 0.88em; overflow-wrap: anywhere; }
+  .nw { white-space: nowrap; }
+  .pad { padding: 12px 26px; }
+  .center { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(62vh / var(--zoom, 1)); padding: 20px 30px; }
+  .center p { max-width: 62ch; }
+  .tag { display: inline-block; font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--border); border-radius: 20px; padding: 2px 14px; margin-bottom: 8px; }
+  .muted { color: var(--muted); font-size: var(--fs-sm); }
+  .legend { color: var(--muted); font-size: var(--fs-sm); }
+  /* griglie */
+  .grid { display: grid; gap: 14px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .cols { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .cols > * { min-width: 0; }
+  .twocol { column-count: 2; column-gap: 28px; }
+  .twocol li { break-inside: avoid; font-size: var(--fs-sm); }
+  /* card e statistiche */
+  .card { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 16px; }
+  .card.w { border-left-color: var(--accent-2); } .card.i { border-left-color: var(--text); } .card.d { border-left-color: var(--danger); }
+  .card h4 { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 4px; }
+  .card.w h4 { color: var(--accent-2); } .card.i h4 { color: var(--text); } .card.d h4 { color: var(--danger); }
+  .card p, .card li { font-size: var(--fs-sm); margin-bottom: 4px; }
+  .card ul, .card ol { padding-left: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; }
+  .stat b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-h2); color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: var(--fs-sm); color: var(--muted); line-height: 1.25; display: block; }
+  /* box: warn (predefinito), info, danger, tip. Il tipo si legge anche dal simbolo, non solo dal colore. */
+  .box { background: var(--panel-2); border: 1px solid var(--border); border-left: 5px solid var(--accent-2); border-radius: 0 8px 8px 0; padding: 8px 16px; margin: 12px 0 0; }
+  .box strong.t { font-family: var(--cond); color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--fs-sm); display: block; margin-bottom: 2px; }
+  .box strong.t::before { content: '\25B2\00a0'; }
+  .box.info { border-left-color: var(--info); } .box.info strong.t { color: var(--info); } .box.info strong.t::before { content: '\2139\00a0'; }
+  .box.danger { border-left-color: var(--danger); } .box.danger strong.t { color: var(--danger); } .box.danger strong.t::before { content: '\2715\00a0'; }
+  .box.tip { border-left-color: var(--accent); } .box.tip strong.t { color: var(--accent); } .box.tip strong.t::before { content: '\2605\00a0'; }
+  .box p { font-size: var(--fs-sm); margin-bottom: 0; }
+  .box p + p { margin-top: 6px; }
+  /* codice */
+  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: var(--fs-xs); color: var(--text); line-height: 1.5; margin: 10px 0; }
+  /* tabelle: a schede sotto i 900 px (componente DT) */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--border); font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  th { font-family: var(--cond); color: var(--accent); background: var(--panel-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+  td:first-child { color: var(--text); font-weight: 600; }
+  /* elenchi speciali */
+  .steps { list-style: none; padding: 0; }
+  .steps li { background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; padding: 6px 12px; margin-bottom: 8px; font-size: var(--fs-sm); color: var(--muted); }
+  .steps li.w { border-left-color: var(--accent-2); } .steps li.i { border-left-color: var(--text); }
+  .steps b { color: var(--text); }
+  .timeline { list-style: none; padding: 0; border-left: 2px solid var(--border); margin-left: 8px; }
+  .timeline li { position: relative; padding: 0 0 8px 22px; margin: 0; font-size: var(--fs-sm); line-height: 1.35; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline time { font-family: var(--mono); font-size: 0.85em; color: var(--accent); font-weight: 700; margin-right: 10px; }
+  .terms { display: grid; gap: 8px 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .terms div { border-left: 3px solid var(--border); padding-left: 12px; }
+  .terms dt { font-family: var(--cond); font-weight: 600; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .terms dd { font-size: var(--fs-sm); color: var(--muted); line-height: 1.3; }
+  /* diagramma a riquadri HTML (componente Flow): 4 per riga, impilati su schermi stretti */
+  .rowlabel { font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 6px 0; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 34px; }
+  .node { position: relative; background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 6px 12px; }
+  .node b { display: block; font-family: var(--cond); font-weight: 700; font-size: var(--fs-body); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .node span { display: block; font-size: var(--fs-sm); color: var(--text); line-height: 1.25; }
+  .node.w { border-color: var(--accent-2); } .node.w b { color: var(--accent-2); }
+  .node.i { border-color: var(--text); } .node.i b { color: var(--text); }
+  .node:not(:nth-child(4n))::after { content: '\2192'; position: absolute; right: -28px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 26px; line-height: 1; }
+  .node:last-child::after { content: none !important; }
+  .join { text-align: center; color: var(--accent); font-size: var(--fs-sm); margin: 6px 0 0; }
+  .svgwrap svg { width: 100%; height: auto; display: block; }
+  .svt { font-family: var(--sans); }
+  .only-mob { display: none; }
+  /* attivita' al PC (ActivityBadge) */
+  .activity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-sm); color: var(--text); background: var(--panel); border: 2px solid var(--accent); border-radius: 8px; padding: 8px 14px; margin-top: 10px; text-decoration: none; }
+  .activity:hover { background: var(--panel-2); }
+  .activity .k { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+  .activity .l { text-decoration: underline; text-underline-offset: 3px; }
+  /* quiz a scelta multipla */
+  .quiz .q { font-size: var(--fs-lead); color: var(--text); margin-bottom: 10px; }
+  .quiz .opts { display: grid; gap: 8px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: var(--fs-body); color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .opt:hover { border-color: var(--accent); }
+  .opt .lt { font-family: var(--cond); font-weight: 700; color: var(--accent); min-width: 1.2em; }
+  .opt.ok { border: 2px solid var(--accent); background: var(--panel-2); }
+  .opt.ko { border: 2px dashed var(--danger); }
+  .quiz .fb { min-height: 3.6em; margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
+  .quiz .fb strong { color: var(--accent); }
+  .quiz .fb.ko strong { color: var(--danger); }
+  /* effetto unico: cursore lampeggiante (solo slide titolo) */
+  .cursor { display: inline-block; width: 0.5em; height: 0.85em; background: var(--accent); vertical-align: -0.05em; margin-left: 6px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* link, focus, barre, note */
+  .text-link { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .text-link:hover { color: var(--text); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .bar { position: fixed; left: 0; right: 0; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px; z-index: 100; }
+  .top-bar { top: 0; height: 56px; border-bottom: 1px solid var(--border); }
+  .bottom-bar { bottom: 0; min-height: 60px; border-top: 1px solid var(--border); }
+  .blocklabel { color: var(--accent); font-family: var(--cond); font-weight: 600; font-size: var(--fs-sm); letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .counter { color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+  .notes-panel { position: fixed; left: 0; right: 0; bottom: 60px; max-height: 42vh; overflow-y: auto; background: var(--bg); border-top: 2px solid var(--accent); padding: 14px 26px; z-index: 90; font-size: var(--fs-sm); color: var(--muted); }
+  .notes-panel strong { color: var(--accent); }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; color: var(--text); cursor: pointer; padding: 0; }
+  .icon-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .icon-btn:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+  .icon-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .group { display: flex; align-items: center; gap: 8px; }
+  @media (max-width: 900px) {
+    .pad { padding: 12px 14px; }
+    .bar { padding: 0 12px; }
+    .cols, .g2 { grid-template-columns: 1fr; } .g3 { grid-template-columns: 1fr 1fr; }
+    .twocol { column-count: 1; }
+    .only-desk { display: none; } .only-mob { display: block; }
+    .terms { grid-template-columns: 1fr; }
+    .blocklabel { font-size: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.1; }
+    /* tabelle a schede (classe dt, attributo data-l = etichetta di colonna) */
+    .dt thead { display: none; }
+    .dt, .dt tbody, .dt tr, .dt td { display: block; width: 100%; }
+    .dt tr { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--panel); margin-bottom: 10px; padding: 6px 10px; }
+    .dt td { border: 0; padding: 3px 0; }
+    .dt td:first-child { color: var(--accent); }
+    .dt td::before { content: attr(data-l); display: block; font-family: var(--cond); font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .dt td:first-child::before { display: none; }
+    pre { font-size: 14px; }
+  }
+  @media (max-width: 600px) {
+    .flow { grid-template-columns: 1fr; gap: 28px; }
+    .node:not(:nth-child(4n))::after { content: '\2193'; right: auto; left: 50%; top: auto; bottom: -27px; transform: translateX(-50%); }
+    .node:nth-child(4n)::after { content: none; }
+    .node:nth-child(4):not(:last-child)::after { content: none; }
+    .g3 { grid-template-columns: 1fr; }
+  }
+  /* CommandBox: riquadro con tasto Copia (contrasti: testo 15,2 su --panel; tasto --bg su --accent 13,3) */
+  .cmdbox { margin: 8px 0; }
+  .cmdbox-label { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 4px; }
+  .cmdbox-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .cmdbox-pre { flex: 1 1 260px; min-width: 0; margin: 0; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+  .cmdbox-pre.tall { max-height: calc(44vh / var(--zoom, 1)); overflow: auto; }
+  .cmdbox-pre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-btn { flex: 0 0 auto; min-height: 44px; min-width: 96px; padding: 0 16px; background: var(--accent); color: var(--bg); border: 1px solid var(--accent); border-radius: 8px; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+  .copy-btn:hover { background: var(--text); border-color: var(--text); }
+  .copy-btn.ok { background: var(--text); border-color: var(--text); }
+  @media (max-width: 480px) { .copy-btn { width: 100%; } }
+  @media (max-width: 480px) { .top-bar .hide-s { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* @tema-fine */
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+/* @componenti-inizio (blocco comune: si modifica solo in modello/slide.html) */
+
+const Tag = ({ children }) => <div className="tag">{children}</div>;
+
+/* type: 'warn' (predefinito), 'info', 'danger', 'tip' */
+const Box = ({ type = 'warn', title, children }) => (
+  <div className={'box ' + type}><strong className="t">{title}</strong><p>{children}</p></div>
+);
+
+const Stat = ({ big, label }) => <div className="stat"><b>{big}</b><span>{label}</span></div>;
+
+/* kind: '' (accento), 'w' (avviso), 'i' (neutra), 'd' (pericolo) */
+const Card = ({ title, kind = '', children }) => (
+  <div className={'card ' + kind}><h4>{title}</h4>{children}</div>
+);
+
+/* Tabella che sotto i 900 px diventa un elenco di schede (data-l = etichetta di colonna) */
+const DT = ({ cols, rows }) => (
+  <table className="dt">
+    <thead><tr>{cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} data-l={cols[j]}>{c}</td>)}</tr>)}</tbody>
+  </table>
+);
+
+/* Diagramma a riquadri HTML: nodes = [[titolo, sottotitolo, tipo], ...], tipo '' | 'w' | 'i'.
+   Fino a 4 riquadri per riga; su schermi stretti si impilano con una freccia in basso. */
+const Flow = ({ label, nodes }) => (
+  <div>
+    {label && <div className="rowlabel">{label}</div>}
+    <div className="flow">
+      {nodes.map(([t, s, k], i) => <div key={i} className={'node ' + (k || '')}><b>{t}</b><span>{s}</span></div>)}
+    </div>
+  </div>
+);
+
+/* Attivita' al PC: apre la scheda in materiali/<cartella>/<file> (cartella generata da scripts/genera-materiali.py). */
+const ActivityBadge = ({ dir, file, label }) => (
+  <a className="activity" href={'../materiali/' + dir + '/' + file} target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>
+    <span className="k">Attività al PC</span>
+    <span className="l">{label}</span>
+    <span aria-hidden="true">&#8599;</span>
+  </a>
+);
+
+/* Quiz a scelta multipla: opzioni = [{ t: testo, ok: true|false, perche: spiegazione se scelta }].
+   Le risposte attese delle esercitazioni restano riservate al docente: qui solo domande di comprensione. */
+function Quiz({ domanda, opzioni }) {
+  const [sel, setSel] = useState(null);
+  const done = sel !== null;
+  const ok = done && opzioni[sel].ok;
+  return (
+    <div className="quiz">
+      <p className="q">{domanda}</p>
+      <div className="opts" role="group" aria-label="Risposte possibili">
+        {opzioni.map((o, i) => (
+          <button key={i} className={'opt' + (done && o.ok ? ' ok' : '') + (sel === i && !o.ok ? ' ko' : '')} onClick={() => setSel(i)} aria-pressed={sel === i}>
+            <span className="lt">{'ABCD'[i]}</span><span>{o.t}</span>
+          </button>
+        ))}
+      </div>
+      <div className={'fb' + (done && !ok ? ' ko' : '')} aria-live="polite">
+        {done && <><strong>{ok ? 'Corretto. ' : 'Non proprio. '}</strong>{opzioni[sel].perche}</>}
+      </div>
+    </div>
+  );
+}
+
+/* Slide titolo. prima = "Prima di questo argomento conviene aver visto" */
+const Apertura = ({ n, titolo, sottotitolo, caso, prima }) => (
+  <div className="center">
+    <p className="muted" style={{ letterSpacing: 3, textTransform: 'uppercase' }}>Coding agentico · Argomento {n}</p>
+    <h1 style={{ margin: '12px 0 14px' }}><span aria-hidden="true">&gt; </span>{titolo}<span className="cursor" aria-hidden="true"></span></h1>
+    <p style={{ fontSize: 'var(--fs-lead)', color: 'var(--text)' }}>{sottotitolo}</p>
+    {caso && <p className="muted" style={{ marginTop: 14 }}>{caso}</p>}
+    {prima && <p className="muted">Prima di questo argomento conviene aver visto: {prima}</p>}
+  </div>
+);
+
+/* Ultima slide. punti = elenco da portare a casa, dopo = "Dopo questo argomento" */
+const Chiusura = ({ punti, dopo }) => (
+  <div className="pad">
+    <Tag>Chiusura</Tag>
+    <h2>Cosa portare a casa</h2>
+    <ul>{punti.map((p, i) => <li key={i}>{p}</li>)}</ul>
+    {dopo && <Box type="info" title="Dopo questo argomento">{dopo}</Box>}
+    <p className="muted" style={{ marginTop: 10 }}><a className="text-link" href="../index.html" onClick={e => e.stopPropagation()}>Torna all'indice del corso</a></p>
+  </div>
+);
+
+/* Riquadro di comando con tasto Copia. kind="text" per testi da incollare (font normale, vanno a capo). */
+function CommandBox({ cmd, label, tall, kind }) {
+  const [state, setState] = React.useState('idle');
+  const timer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const finish = s => { setState(s); clearTimeout(timer.current); timer.current = setTimeout(() => setState('idle'), s === 'ok' ? 1500 : 2500); };
+  const fallback = txt => {
+    let done = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      done = document.execCommand('copy');
+      ta.remove();
+    } catch (err) { done = false; }
+    finish(done ? 'ok' : 'fail');
+  };
+  const copy = e => {
+    e.stopPropagation();
+    const txt = cmd.trimEnd();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(() => finish('ok'), () => fallback(txt));
+    } else { fallback(txt); }
+  };
+  const caption = state === 'ok' ? 'Copiato' : (state === 'fail' ? 'Selezionate e copiate a mano' : 'Copia');
+  return (
+    <div className="cmdbox" data-cmdbox="1" onClick={e => e.stopPropagation()}>
+      {label && <div className="cmdbox-label">{label}</div>}
+      <div className="cmdbox-row">
+        <pre tabIndex={0} aria-label={label || 'Comando'} className={tall ? 'cmdbox-pre tall' : 'cmdbox-pre'} style={kind === 'text' ? { fontFamily: 'var(--sans)' } : undefined}>{cmd}</pre>
+        <button type="button" data-own-keys="1" onClick={copy} className={state === 'ok' ? 'copy-btn ok' : 'copy-btn'} aria-label={'Copia: ' + (label || cmd.slice(0, 40))}>{caption}</button>
+      </div>
+    </div>
+  );
+}
+
+/* @componenti-fine */
+
+const B = 'Argomento E — DBcampus con una squadra di agenti · ';
+
+/* Pacchetti di lavoro: righe di sola lettura, un pacchetto per riga */
+const REGISTRO = [
+  "2026-12-09 · WP1 · Eliminare un elemento citato da un",
+  "identificatore elimina l'intero identificatore, non lo",
+  "riduce · un identificatore composto ridotto cambierebbe",
+  "significato senza avviso; l'undo lo ripristina.",
+  "",
+  "2026-12-09 · WP7 · NON consegnato in questa tornata: la",
+  "parte web (account, cloud, versioning) · quindi il comando",
+  "di prova completo di WP7 non è ancora eseguibile.",
+  "",
+  "RICHIESTA al lead: a integrazione finita valutare di",
+  "chiamare anche parseProjectFile nella validazione lato server.",
+].join('\n');
+
+const CLAUDE_MD = [
+  "- Leggi docs/ARCHITETTURA.md prima di scrivere codice: modello dati,",
+  "  contratti e proprietà dei file per pacchetto di lavoro (§13).",
+  "  Tocca solo i file del tuo pacchetto; per i file del lead scrivi",
+  "  una RICHIESTA in docs/DECISIONI.md.",
+  "- packages/core è puro (niente DOM, Node, React).",
+  "- Colori solo dai token di tokens.css.",
+  "- Prima di dichiarare finito: npm run lint && npm run typecheck",
+  "  e il comando di prova del pacchetto.",
+  "- Mai segreti nel repo: solo .env.example.",
+].join('\n');
+
+const TEST_ISOLAMENTO = [
+  "// schema semplificato, non il test del progetto",
+  "const a = await accedi('a@demo.invalid');",
+  "await salvaProgetto(a, 'Suonami');",
+  "await scadeSessione(a);                      // la scheda resta aperta",
+  "",
+  "const b = await accedi('b@demo.invalid');    // stesso PC, stesso browser",
+  "expect(await elencoProgetti(b)).toEqual([]); // B non vede nulla di A",
+  "expect(await sulProfilo(b)).not.toContain('Suonami');",
+].join('\n');
+
+const ID_TEST = [
+  "// quello che il test scriveva          // quello che l'app usa davvero",
+  "colonna.id = 'titolo'                    colonna.id = 'brano.titolo'",
+  "→ selezione colonne: verde               → selezione colonne: rotta",
+].join('\n');
+
+/* Diagramma a due righe: chi decide, chi esegue, chi verifica */
+function Squadra() {
+  return (
+    <div role="group" aria-label="La squadra: docente, lead, pacchetti di lavoro e registro delle decisioni; poi verifica del pacchetto, gate del reviewer, review di sicurezza, suite rilanciata dal lead">
+      <Flow label="Chi decide e chi scrive" nodes={[
+        ['1 Docente', 'esperto di dominio: risponde alle domande, decide', 'w'],
+        ['2 Lead', 'pianifica, scrive ARCHITETTURA, applica le RICHIESTE', ''],
+        ['3 Pacchetti', 'sette specialisti, ognuno con i suoi file', ''],
+        ['4 DECISIONI.md', 'una riga per scelta, con il motivo', 'i'],
+      ]} />
+      <p className="join" aria-hidden="true">&darr; ogni pacchetto consegna, poi si verifica da fuori</p>
+      <Flow label="Chi controlla" nodes={[
+        ['5 Prova del pacchetto', 'lint, typecheck, test del pacchetto', 'i'],
+        ['6 Gate', 'reviewer indipendente sul diff', ''],
+        ['7 Sicurezza', 'review dedicata, a giri', ''],
+        ['8 Lead', 'rilancia la suite intera e legge l\'output', 'w'],
+      ]} />
+    </div>
+  );
+}
+
+/* ---------- le slide ---------- */
+
+const slides = [
+  {
+    block: B + 'Apertura',
+    content: () => (
+      <Apertura n="E" titolo="Una squadra di agenti"
+        sottotitolo="DBcampus: un'app e due dispense scritte quasi per intero dagli agenti, e che cosa ha tenuto alta la qualità."
+        caso="Progetto di Thomas, non un sistema dell'ITTS «Belluzzi-Da Vinci». Episodi dell'11 dicembre 2026, da registri e repository. Il caso di studio dei database («Suonami») è inventato."
+        prima="argomenti 8, 10 e 13 (test e debugging, skill e subagenti, contesto)." />
+    ),
+    notes: "Apertura. Il caso è DBcampus, un'app web per progettare database (dal modello E/R al logico fino all'SQL) con due dispense pubbliche, DBMS e SQL, che usano lo stesso caso di studio. Quasi tutto il codice è scritto dagli agenti. La domanda dell'argomento: da dove viene la qualità, se non dalla mano di chi scrive? Il prompt iniziale del progetto è già stato mostrato per intero nell'argomento 4: qui non si ripete, si guarda cosa è venuto dopo. Tutti gli episodi sono dell'11 dicembre 2026 e vengono dai registri del progetto."
+  },
+  {
+    block: B + 'Il caso',
+    content: () => (
+      <div className="pad">
+        <Tag>Il prodotto</Tag>
+        <h2>Un'app, due dispense, un solo caso di studio</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+          <Card title="L'app"><p>Si progetta un database in tre passi: schema E/R, schema logico, SQL. Salva i progetti sul profilo, genera dati inventati, esporta e importa. Online su dbcampus.com.</p></Card>
+          <Card title="Dispensa DBMS" kind="i"><p>Teoria delle basi di dati con le simulazioni, pubblica.</p></Card>
+          <Card title="Dispensa SQL" kind="i"><p>Tredici moduli con SQLite nel browser, laboratorio, esercizi e quiz, pubblica.</p></Card>
+          <Card title="Il filo comune" kind="w"><p>Lo stesso caso, <strong>Suonami</strong>, una piattaforma di streaming musicale con tredici tabelle, attraversa app e dispense.</p></Card>
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', marginTop: 12 }}>
+          <Stat big="1501" label="test unitari e di interfaccia (vitest)" />
+          <Stat big="43" label="test end-to-end nel browser" />
+          <Stat big="214" label="test delle API" />
+          <Stat big="3" label="repository tenuti allineati: app, DBMS, SQL" />
+        </div>
+        <Box type="info" title="Il prompt di partenza">Il messaggio iniziale è mostrato intero nell'argomento 4. Qui conta ciò che è successo dopo, sul lavoro già scritto.</Box>
+      </div>
+    ),
+    notes: "Numeri finali dell'11/12/2026 dal progetto: 1501 test vitest, 43 end-to-end, 214 sulle API. Suonami è il caso di studio inventato delle dispense: una piattaforma di streaming musicale (artisti, album, brani, playlist, utenti). Non servono conoscenze di database per seguire l'argomento, ma chi insegna basi di dati riconoscerà l'episodio dell'identificatore esterno."
+  },
+  {
+    block: B + 'Il messaggio',
+    content: () => (
+      <div className="pad">
+        <Tag>Il messaggio</Tag>
+        <h2>L'agente scrive il codice. La qualità viene da tre cose</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', marginTop: 6 }}>
+          <Card title="1 · Orchestrazione">
+            <p>Il lead pianifica. Gli specialisti hanno un pacchetto ciascuno, e di ogni pacchetto sono scritti i file che può toccare.</p>
+          </Card>
+          <Card title="2 · Verifiche indipendenti" kind="i">
+            <p>Review di sicurezza, gate del reviewer, suite rilanciata dal lead. Chi controlla non è chi ha scritto.</p>
+          </Card>
+          <Card title="3 · L'esperto di dominio" kind="w">
+            <p>Decide chi sa. L'agente sbaglia con sicurezza proprio dove il test non arriva: nel contenuto della materia.</p>
+          </Card>
+        </div>
+        <Box type="tip" title="Come si legge l'argomento">Prima la struttura (orchestrazione), poi le verifiche con tre episodi, poi l'esperto con due. Ogni episodio finisce in una regola che si riusa.</Box>
+      </div>
+    ),
+    notes: "La tesi in una slide. Non si discute se l'agente sia bravo a scrivere codice: nel caso lo è, e i test passavano. Si discute di cosa ha impedito che passassero cose sbagliate. Le tre cose non sono in ordine di importanza: se ne manca una, la qualità si rompe in un punto diverso. Lasciare la slide alla sala per qualche secondo e chiedere quale delle tre manca di più nei loro progetti."
+  },
+  {
+    block: B + 'Le parole',
+    content: () => (
+      <div className="pad">
+        <Tag>Prima di cominciare</Tag>
+        <h2>Otto parole per leggere il caso</h2>
+        <dl className="terms">
+          <div><dt>Lead</dt><dd>La sessione principale: pianifica, delega, controlla. Non scrive il codice dei pacchetti.</dd></div>
+          <div><dt>Pacchetto</dt><dd>Un blocco di lavoro con i suoi file, la sua prova e le sue funzioni da consegnare. Qui WP1, WP2 e così via.</dd></div>
+          <div><dt>RICHIESTA</dt><dd>La riga che un pacchetto scrive nel registro quando gli serve una modifica a un file che non è suo.</dd></div>
+          <div><dt>Gate</dt><dd>Una revisione indipendente prima di dichiarare chiuso un lavoro. Può dire no.</dd></div>
+          <div><dt>Review di sicurezza</dt><dd>Revisione fatta solo con questa lente: accessi, dati di altri utenti, fiducia nel client.</dd></div>
+          <div><dt>Suite</dt><dd>L'insieme intero dei test. «Rilanciare la suite» vuol dire tutti, non quelli del pezzo toccato.</dd></div>
+          <div><dt>End-to-end</dt><dd>Test che pilotano un browser vero sull'app intera, come farebbe una persona.</dd></div>
+          <div><dt>Esperto di dominio</dt><dd>Chi conosce la materia a fondo. Qui il docente di basi di dati.</dd></div>
+        </dl>
+      </div>
+    ),
+    notes: "Per un pubblico tecnico quasi tutto è noto. Fermarsi su pacchetto, RICHIESTA e gate: sono i termini del caso. Il lead è lo stesso concetto dell'argomento 10 (squadra di agenti); la RICHIESTA è un'idea semplice: chi non può modificare un file lo chiede per iscritto a chi può."
+  },
+
+  /* --- orchestrazione --- */
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>Chi decide, chi scrive, chi controlla</h2>
+        <Squadra />
+        <p className="muted" style={{ marginTop: 8 }}>Il lead non scrive i pacchetti. Il docente non scrive codice: risponde alle domande che gli arrivano con le opzioni già pronte.</p>
+      </div>
+    ),
+    notes: "Il diagramma si legge a righe. Prima riga: il docente porta la competenza, il lead trasforma la richiesta in un documento di architettura con i pacchetti, i pacchetti scrivono, il registro delle decisioni tiene traccia di ogni scelta con il motivo. Seconda riga: ogni pacchetto prova il proprio lavoro, poi il gate lo rivede da fuori, la sicurezza lo rivede con un'altra lente, e per ultimo il lead rilancia la suite intera e legge lui l'output. Sono livelli diversi di verifica, non lo stesso controllo ripetuto."
+  },
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>Ogni pacchetto, i suoi file</h2>
+        <DT cols={['Pacchetto', 'Di cosa si occupa', 'Come si prova']} rows={[
+          ['WP1', 'modello E/R, validazione, codice testuale dello schema', <code>vitest run packages/core/test/er …</code>],
+          ['WP2', 'dallo schema E/R al logico e all\'SQL; lettura di un SQL esistente', <code>vitest run packages/core/test/relational</code>],
+          ['WP3', 'canvas: disegno, selezione, zoom, esportazione immagine', <code>vitest run apps/web/test/canvas …</code>],
+          ['WP4', 'ispettore, dialoghi, scorciatoie, contrasto dei colori', <code>vitest run apps/web/test/shell …</code>],
+          ['WP5', 'progetti, file, salvataggio locale, import ed export, esempi', <code>vitest run apps/web/test/workspace …</code>],
+        ]} />
+        <p className="muted" style={{ marginTop: 6 }}>Altri due pacchetti (percorso guidato, backend e versioni) seguono lo stesso schema. Per ciascuno sono elencate cartelle e file, non solo l'argomento.</p>
+      </div>
+    ),
+    notes: "Dalla sezione dei pacchetti di lavoro del documento di architettura. La proprietà è scritta per percorsi: cartelle e file precisi, inclusi i file di test e i testi tradotti del pacchetto. Un pacchetto non deve chiedersi se può toccare un file: lo legge. Per il pubblico: notare che ogni riga ha anche il proprio comando di prova, così «fatto» ha un significato per pacchetto."
+  },
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>I file del lead sono congelati</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+          <Card title="Congelati" kind="d">
+            <ul>
+              <li>tutti i <code>package.json</code> e il lock</li>
+              <li>configurazioni di TypeScript, lint e test</li>
+              <li>il modello dati del core e i suoi export</li>
+              <li>l'avvio dell'app, lo store, i comandi</li>
+              <li>i token dei colori</li>
+              <li>il documento di architettura stesso</li>
+            </ul>
+          </Card>
+          <Card title="Se serve una modifica lì" kind="w">
+            <p>Una riga <strong>RICHIESTA</strong> nel registro delle decisioni. La applica il lead, non il pacchetto che l'ha chiesta.</p>
+          </Card>
+          <Card title="Tra pacchetti" kind="i">
+            <p>Contano solo le firme già presenti nello scheletro. Se l'altro pacchetto non ha ancora scritto l'implementazione, i test usano dati costruiti a mano, mai la funzione vuota.</p>
+          </Card>
+        </div>
+        <Box title="Perché così">Con più agenti in parallelo, un contratto che cambia senza che nessuno lo veda rompe gli altri. Ogni modifica a un punto comune passa da una sola sessione, e lascia una riga con la data.</Box>
+      </div>
+    ),
+    notes: "Le regole comuni del documento di architettura, in breve. I file congelati sono quelli che, cambiati da un pacchetto, cambierebbero il mondo degli altri: dipendenze, configurazioni, modello dati. La regola sui test con dati costruiti a mano evita un difetto sottile: un test che chiama la funzione ancora vuota del collega passa o fallisce per caso."
+  },
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>Il registro delle decisioni</h2>
+        <div className="cols">
+          <div>
+            <pre aria-label="Estratto del registro delle decisioni, abbreviato">{REGISTRO}</pre>
+            <p className="legend">Estratto abbreviato. Ogni riga: data · pacchetto · decisione · motivo.</p>
+          </div>
+          <div>
+            <Card title="Il motivo accanto alla scelta"><p>Chi arriva dopo, persona o agente, non deve indovinare perché si è fatto così.</p></Card>
+            <div style={{ height: 10 }} />
+            <Card title="Anche il non consegnato" kind="w"><p>Un pacchetto che non finisce lo scrive. Il comando di prova completo resta marcato non eseguibile.</p></Card>
+            <div style={{ height: 10 }} />
+            <Card title="Le richieste" kind="i"><p>Una RICHIESTA è una riga come le altre: resta scritta finché il lead non la chiude.</p></Card>
+          </div>
+        </div>
+      </div>
+    ),
+    notes: "Le righe sono vere e abbreviate. La prima è una decisione di un pacchetto sul modello (eliminare un elemento citato da un identificatore); la seconda è la dichiarazione di ciò che non è stato consegnato; la terza è una richiesta al lead. Il registro è la memoria condivisa tra agenti che non si parlano: un file, non una conversazione. Collegare all'argomento 7 sulle istruzioni persistenti."
+  },
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>Cinque righe in CLAUDE.md, il resto nel documento</h2>
+        <div className="cols">
+          <div>
+            <pre aria-label="Il file di istruzioni del repository dell'app">{CLAUDE_MD}</pre>
+            <p className="legend">Il file intero è di 680 byte.</p>
+          </div>
+          <div>
+            <Card title="Dentro il file"><p>Il vincolo che deve valere in ogni sessione: dove leggere, che cosa non toccare, come si chiude un lavoro.</p></Card>
+            <div style={{ height: 10 }} />
+            <Card title="Fuori dal file" kind="i"><p>Il dettaglio (modello dati, contratti, pacchetti) sta in un documento che il file rimanda a leggere. Il file resta breve.</p></Card>
+            <div style={{ height: 10 }} />
+            <Card title="Il rimando conta" kind="w"><p>«Leggi prima, tocca solo i tuoi file» è la riga che rende rispettabile tutto il resto.</p></Card>
+          </div>
+        </div>
+      </div>
+    ),
+    notes: "Il file di istruzioni del repository dell'app, quasi per intero. Il testo è lo stesso che si vede nello schermo. Riprendere l'argomento 7: il file non spiega il progetto, dice dove sta la spiegazione e fissa le regole che non si negoziano. Chiedere alla sala quante righe ha il loro file e quante sono davvero regole."
+  },
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>«Fatto» ha una definizione scritta</h2>
+        <div className="grid g2">
+          <Card title="Per ogni pacchetto"><ul><li>lint e typecheck puliti</li><li>il comando di prova del pacchetto verde</li><li>nessun <code>it.todo</code> nei propri test</li></ul></Card>
+          <Card title="Il report" kind="i"><p>In italiano, al massimo quindici righe.</p></Card>
+          <Card title="Cosa i pacchetti non fanno" kind="w"><p>Niente commit, push o deploy: li fa la sessione principale.</p></Card>
+          <Card title="Cosa questo non garantisce" kind="d"><p>È la parola dell'agente su un controllo scelto dall'agente. Per questo seguono le verifiche dall'esterno.</p></Card>
+        </div>
+        <Box type="info" title="Il filo con l'argomento 8">Un test verde è una prova che l'agente porta, non la prova. La domanda è sempre: chi ha scelto i dati, e chi ha letto l'output?</Box>
+      </div>
+    ),
+    notes: "Il criterio di fine lavoro è scritto nel documento di architettura, uguale per tutti i pacchetti. La riga sul report breve serve al lead: quindici righe si leggono, quindici pagine no. L'ultima carta è il ponte verso la parte successiva: ciò che l'agente dichiara è un'informazione, e va trattata come tale."
+  },
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>Tre progetti, un solo kit canonico</h2>
+        <Flow label="Un file si modifica in un posto solo" nodes={[
+          ['dbms/', 'il kit canonico: stile, diapositive, grafica E/R, marchio', ''],
+          ['sync-kit.js', 'copia in sql/ i file canonici', 'i'],
+          ['sql/', 'copie: non si toccano a mano', 'i'],
+          ['--check', 'esce con 1 se una copia manca o differisce', 'w'],
+        ]} />
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', marginTop: 12 }}>
+          <Card title="Un caso reale" kind="i"><p>La posizione delle cardinalità vicino al rombo è stata corretta nel kit, poi ricopiata in sql/ con il messaggio «sync dal kit dbms».</p></Card>
+          <Card title="Cosa si controlla" kind="i"><p>Fogli di stile, stampa, motore delle slide, grafica E/R, collegamenti, script di revisione, verifica e marchio. Il confronto ignora le differenze di fine riga.</p></Card>
+          <Card title="L'app" kind="w"><p>Il caso Suonami dell'app ha un suo script di sincronizzazione degli esempi, per lo stesso motivo.</p></Card>
+        </div>
+      </div>
+    ),
+    notes: "Con più repository che condividono grafica e script, l'agente tenderebbe a correggere la copia davanti a sé e dimenticare le altre. Qui la fonte è una sola e un controllo lo dice in modo meccanico. Mostrare, se c'è tempo, il commit di sql/ che ricopia la correzione delle cardinalità. Il confronto ignora la differenza tra fine riga LF e CRLF, perché il lavoro avviene anche su Windows."
+  },
+  {
+    block: B + 'Orchestrazione',
+    content: () => (
+      <div className="pad">
+        <Tag>1 · Orchestrazione</Tag>
+        <h2>Le soluzioni degli esercizi stanno fuori dal sito</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+          <Card title="Dove stanno"><p>In una cartella <code>docente/</code> ignorata da git. Nei repository pubblici non arrivano mai.</p></Card>
+          <Card title="Cosa resta nella pagina" kind="i"><p>Soltanto l'impronta del risultato atteso. Lo studente può verificare la propria query, non leggere quella giusta.</p></Card>
+          <Card title="Chi lo fa rispettare" kind="w"><p>Un test vieta nelle pagine servite le parole di soluzione e «Mostra soluzione». Uno script ricalcola le impronte dalle soluzioni.</p></Card>
+        </div>
+        <Box type="tip" title="Una regola e un controllo">Dire «non pubblicare le soluzioni» all'agente non basta. Il controllo che fallisce se una soluzione compare in una pagina serve anche alla sessione successiva, che quella frase non l'ha letta.</Box>
+      </div>
+    ),
+    notes: "Stessa idea del file di istruzioni, ma con un test che fa da guardia. Le dispense pubbliche contengono esercizi, le soluzioni restano nella macchina del docente. L'impronta del risultato permette di dire «corretto» o «sbagliato» senza rivelare la query. Se la cartella delle soluzioni manca (un clone nuovo), lo script avvisa e non blocca. Legame con l'argomento 9: ciò che non va pubblicato deve essere escluso dal repository, non solo sconsigliato."
+  },
+
+  /* --- verifiche indipendenti --- */
+  {
+    block: B + 'Verifiche · Isolamento',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · Verifiche indipendenti · episodio 1</Tag>
+        <h2>1451 test verdi, e il difetto c'era</h2>
+        <p>Il salvataggio automatico sul profilo funzionava. Poi sono servite tre review di sicurezza per scoprire che, sui PC condivisi di un laboratorio, i progetti passavano da un utente all'altro.</p>
+        <DT cols={['Giro', 'Il difetto trovato', 'La correzione']} rows={[
+          ['1', 'La sessione di A scade, B accede sullo stesso PC: i progetti di A finiscono sul profilo di B e B li vede.', 'Il proprietario scritto su ogni record, una quarantena, migrazione degli anonimi solo su scelta.'],
+          ['2', 'La stessa cosa con due schede aperte nel browser.', 'Le schede si avvisano a vicenda quando qualcuno esce o entra.'],
+          ['3', 'Una scheda rimasta aperta per giorni con il JavaScript vecchio rifà il problema.', 'Il server richiede l\'utente atteso in un\'intestazione: se manca risponde 428, se non coincide 409.'],
+        ]} />
+      </div>
+    ),
+    notes: "Il fatto: il salvataggio automatico sul profilo passava tutti i 1451 test. Nessun test descriveva lo scenario «A, poi B sullo stesso computer», perché chi li scriveva pensava a un utente alla volta. Primo giro: i progetti di A finivano sul profilo di B. Secondo: la variante con due schede. Terzo: una scheda aperta per giorni con il codice vecchio. Ogni correzione apriva una porta che la review successiva trovava. L'ultimo strato è sul server perché il codice vecchio che gira in una scheda aperta non si può correggere."
+  },
+  {
+    block: B + 'Verifiche · Isolamento',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · Verifiche indipendenti · episodio 1</Tag>
+        <h2>Quattro difese, una sopra l'altra</h2>
+        <div className="grid g2">
+          <Card title="Il proprietario su ogni record"><p>Ogni progetto della libreria locale dice di chi è. Si vede e si apre solo ciò che appartiene a chi guarda.</p></Card>
+          <Card title="La quarantena" kind="i"><p>Quando entra un altro utente, i progetti del precedente non ancora inviati restano nascosti. Tornano al proprietario se rientra, o spariscono dopo 30 giorni.</p></Card>
+          <Card title="Gli anonimi su scelta" kind="w"><p>I progetti fatti senza accedere non passano mai da soli sul profilo. Un pannello chiede: portali sul profilo, ignorali, eliminali.</p></Card>
+          <Card title="Il server non si fida" kind="d"><p>Le rotte dei progetti pretendono l'intestazione con l'utente atteso. Un client vecchio o confuso riceve 428 o 409 e non cambia nulla.</p></Card>
+        </div>
+        <Box type="info" title="Perché quattro">Ognuna copre il caso che la precedente non può vedere: il browser conosce i propri record, ma solo il server sa chi c'è dietro la sessione.</Box>
+      </div>
+    ),
+    notes: "Le quattro difese sono nel registro delle decisioni dell'app, scritte dopo i tre giri. La quarantena è la scelta più umana: invece di cancellare subito il lavoro non ancora inviato di qualcuno, lo si nasconde a tutti gli altri e lo si restituisce al proprietario. La scelta dei 30 giorni è una decisione di progetto. Il pannello degli anonimi evita il caso inverso: un progetto fatto da una persona senza accedere non deve finire sul profilo di chi accede dopo."
+  },
+  {
+    block: B + 'Verifiche · Isolamento',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · Verifiche indipendenti · episodio 1</Tag>
+        <h2>La lezione: scrivere il test «A, poi B»</h2>
+        <div className="cols">
+          <div>
+            <pre aria-label="Schema semplificato del test di isolamento">{TEST_ISOLAMENTO}</pre>
+            <Stat big="20" label="casi nel nuovo test di isolamento" />
+          </div>
+          <div>
+            <Card title="Ogni correzione va rivista"><p>Il giro 2 e il giro 3 sono nati dalle correzioni precedenti. Un fix non è chiuso finché qualcuno che non l'ha scritto non ci ha riprovato.</p></Card>
+            <div style={{ height: 10 }} />
+            <Card title="Si scrive lo scenario" kind="i"><p>«Proprietario A, accede B» diventa un test. Poi le sue varianti: due schede, sessione scaduta, client vecchio.</p></Card>
+            <div style={{ height: 10 }} />
+            <Card title="Si pensa a chi ha il codice vecchio" kind="w"><p>Una correzione solo nel client non basta se una scheda può restare aperta per giorni.</p></Card>
+          </div>
+        </div>
+      </div>
+    ),
+    notes: "Il codice a sinistra è uno schema semplificato, non il test del progetto: i nomi sono inventati e gli indirizzi sono di dominio non esistente. Serve a far vedere la forma: due utenti, un solo browser, e un'asserzione su ciò che il secondo non deve vedere. Il test vero ha venti casi, tra i quali le varianti con due schede e con la sessione scaduta. Per chi insegna: è un buon esercizio per una classe, perché richiede di pensare al modo in cui un sistema viene usato davvero in un laboratorio."
+  },
+  {
+    block: B + 'Verifiche · Dati dei test',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · Verifiche indipendenti · episodio 2</Tag>
+        <h2>Un test che nascondeva il bug</h2>
+        <p>Il gate del reviewer ha scoperto che la selezione delle colonne si rompeva con gli identificatori che contengono un punto, come <code>brano.titolo</code>. Il test dell'agente passava.</p>
+        <pre aria-label="Confronto tra l'identificatore usato dal test e quello reale">{ID_TEST}</pre>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+          <Card title="Perché passava"><p>Il test usava identificatori semplici, senza punti: un caso più facile di quello vero.</p></Card>
+          <Card title="Perché l'app li ha" kind="i"><p>Gli attributi si chiamano <code>entità.nome</code>. Il formato è nel registro delle decisioni, ma il test non lo rispettava.</p></Card>
+          <Card title="Chi l'ha visto" kind="w"><p>Un gate indipendente, che ha provato con dati più vicini a quelli reali.</p></Card>
+        </div>
+      </div>
+    ),
+    notes: "Il difetto è reale ed è nel registro della review dell'11 dicembre, tra gli importanti corretti: la selezione delle colonne con id puntati. Il confronto a schermo è uno schema illustrativo dei dati, non il codice del test. Il punto è l'origine: l'agente sceglie i dati del proprio test, e li sceglie comodi. Un dato inventato dall'agente non può smentire l'agente. Il formato degli id di attributo è `entità.nome`, come da registro."
+  },
+  {
+    block: B + 'Verifiche · Dati dei test',
+    content: () => (
+      <div className="pad">
+        <Tag>Per ragionare</Tag>
+        <h2>Come si rende utile quel test?</h2>
+        <Quiz domanda="Il test dell'agente usa l'identificatore «titolo» e passa. Quale cambio lo rende utile?" opzioni={[
+          { t: 'Aggiungere altri test con gli stessi identificatori semplici.', ok: false, perche: 'Più test sugli stessi dati finti restano ciechi allo stesso caso: la copertura sale e il difetto resta.' },
+          { t: 'Prendere gli identificatori da un esempio reale dell\'app, con il punto.', ok: true, perche: 'Il dato reale contiene il caso difficile. Il test fallisce subito, e si vede il bug prima che lo veda un utente.' },
+          { t: 'Togliere il test e affidarsi alla prova a mano.', ok: false, perche: 'Così il difetto non ricompare nei test, ma ricompare nell\'uso. Il test serve a ricordare il caso.' },
+          { t: 'Chiedere all\'agente di rileggere il proprio test.', ok: false, perche: 'La rilettura dello stesso autore ripete la scelta dei dati. Serve uno sguardo con dati diversi.' },
+        ]} />
+      </div>
+    ),
+    notes: "Domanda di comprensione, la risposta è nella slide. Si può chiedere alla sala di votare prima di scoprire. La regola che ne esce: i dati del test vengono dall'uso reale (o da un esempio costruito da chi conosce l'uso), non dalla fantasia dell'autore del codice. Nell'esercizio si cerca un dato finto di questo tipo in un proprio test."
+  },
+  {
+    block: B + 'Verifiche · Suite',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · Verifiche indipendenti · episodio 3</Tag>
+        <h2>«2/2 verde» non basta</h2>
+        <ul className="timeline">
+          <li><time>1</time>L'agente dichiara verde l'end-to-end: «2/2».</li>
+          <li><time>2</time>Il lead non si ferma al riassunto, rilancia la suite completa e legge l'output.</li>
+          <li><time>3</time>Un fallimento vero: si rinomina il progetto e si ricarica la pagina entro un secondo, il nome si perde. Succede solo a volte.</li>
+          <li><time>4</time>Corretto, e riportato tra i difetti trovati nella review di quel giorno.</li>
+        </ul>
+        <div className="cols" style={{ marginTop: 6 }}>
+          <Card title="Cosa riportava l'agente" kind="w"><p>«2/2 verde»: due test su due. Un riassunto, scritto da chi voleva chiudere il lavoro.</p></Card>
+          <Card title="Cosa mostrava la suite intera" kind="d"><p>Un fallimento che i due test non toccavano: il nome del progetto perso dopo una rinomina seguita subito da una ricarica.</p></Card>
+        </div>
+        <Box title="Che cosa copriva il «2/2»">Due test, non la suite. Il difetto stava altrove, e solo rilanciando tutto e leggendo l'output è venuto fuori.</Box>
+      </div>
+    ),
+    notes: "Episodio 3. L'agente aveva riportato «2/2 verde» sull'end-to-end. Il lead, per regola, rilancia la suite completa: ha trovato un fallimento vero. Rinominando il progetto e ricaricando entro un secondo il nome si perdeva, e non sempre: un difetto che dipende dai tempi, il tipo che un test fortunato non vede. La correzione compare nella review dell'11 dicembre come «rinomina persa se ricarichi entro 1 s». Messaggio: un riassunto è un'opinione, l'output è un dato."
+  },
+  {
+    block: B + 'Verifiche · Suite',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · Verifiche indipendenti · episodio 3</Tag>
+        <h2>Rosso vero o rosso instabile</h2>
+        <DT cols={['Che cosa succede', 'Come si distingue', 'Che cosa si fa']} rows={[
+          ['Un test di prestazione fallisce a suite intera', 'Rilanciato da solo passa: dipende dal carico della macchina', 'Si annota come instabile sotto carico, non si corregge il codice'],
+          ['Un test fallisce, e lo fa a volte, con una sequenza precisa di azioni', 'Si riproduce con quella sequenza: nome perso se si ricarica entro 1 s', 'È un difetto dell\'app: si corregge e si aggiunge il caso'],
+          ['Il riassunto dice verde', 'Nessun output letto', 'Non vale come prova: si rilancia'],
+        ]} />
+        <p className="muted" style={{ marginTop: 8 }}>Nel registro delle review due test di quel giorno risultano «instabili sotto carico, verdi da soli». Annotarlo è un modo onesto di dire che non è stato indagato oltre.</p>
+      </div>
+    ),
+    notes: "Collegare al principio della baseline dell'argomento A: un rosso non è per forza una regressione. Qui la distinzione è tra instabilità da carico (il test passa se lo si rilancia da solo) e difetto intermittente vero (c'è una sequenza che lo produce). Non si dichiara quale sia quale a occhio. Nel registro due test erano annotati come instabili sotto carico: quella nota è un'ipotesi, non una diagnosi."
+  },
+  {
+    block: B + 'Verifiche · Processo',
+    content: () => (
+      <div className="pad">
+        <Tag>2 · Verifiche indipendenti</Tag>
+        <h2>Chi dichiara finito rilancia lui</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+          <Card title="Il lead rilancia"><p>Suite intera, non il pezzo toccato. Poi legge i numeri: vitest 1501, end-to-end 43, API 214.</p></Card>
+          <Card title="Il registro delle review" kind="i"><p>Ogni review ha data, commit esaminato, esito, test eseguiti e punti ancora aperti. La successiva guarda solo il diff dall'ultima.</p></Card>
+          <Card title="Le correzioni vanno ripassate" kind="w"><p>Il registro segna quando una correzione finale <strong>non</strong> è stata ripassata dal reviewer. È un debito dichiarato.</p></Card>
+        </div>
+        <Box type="info" title="Review incrementale">Si rivede solo il diff dall'ultimo commit esaminato, e il registro dice qual è. L'argomento 10 spiega i revisori; qui si vede cosa succede se un giro si salta.</Box>
+      </div>
+    ),
+    notes: "Il registro delle review (data, commit, esito, test, aperti) è la memoria di cosa è stato guardato. Permette la review incrementale: si rivede solo il diff dall'ultimo commit esaminato. Alcune voci riportano che le correzioni finali non sono state ripassate dal reviewer: è un limite dichiarato, non nascosto. Per la classe: un debito di verifica scritto vale più di uno taciuto."
+  },
+
+  /* --- esperto di dominio --- */
+  {
+    block: B + 'Esperto · Dominio',
+    content: () => (
+      <div className="pad">
+        <Tag>3 · L'esperto di dominio · episodio 4</Tag>
+        <h2>L'esempio plausibile, e sbagliato</h2>
+        <ul className="timeline">
+          <li><time>1</time>Nella dispensa, l'esempio di identificatore esterno è BRANO e ALBUM: un brano si identifica anche attraverso l'album.</li>
+          <li><time>2</time>Il docente obietta: «un brano può vivere anche senza l'album».</li>
+          <li><time>3</time>L'agente cambia esempio: STANZA e ALBERGO, dove la stanza si identifica con l'albergo.</li>
+          <li><time>4</time>Il docente precisa: serve solo «se nel database ci sono stanze di più alberghi».</li>
+          <li><time>5</time>L'agente corregge tutto il caso di studio: BRANO torna un'entità con identificatore proprio.</li>
+        </ul>
+        <Box title="Nessun test poteva fermarlo">L'esempio era coerente, compilava e si poteva spiegare. L'errore stava nel significato dei dati, e solo chi conosce la materia lo vedeva.</Box>
+      </div>
+    ),
+    notes: "Episodio 4, il più didattico per chi insegna basi di dati. L'identificatore esterno (entità debole) ha senso solo se l'entità non si distingue senza quella a cui è legata: un brano esiste anche senza album, quindi BRANO/ALBUM non è un buon esempio. STANZA/ALBERGO lo è, ma con un'avvertenza del docente: lo è solo se nel database ci sono stanze di più alberghi, perché altrimenti il numero della stanza basterebbe da solo. L'agente aveva scelto con sicurezza un esempio sbagliato; due correzioni dell'esperto hanno portato al caso giusto."
+  },
+  {
+    block: B + 'Esperto · Dominio',
+    content: () => (
+      <div className="pad">
+        <Tag>3 · L'esperto di dominio · episodio 4</Tag>
+        <h2>Una frase del docente, tre repository</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))' }}>
+          <Stat big="13" label="tabelle del caso di studio riviste" />
+          <Stat big="~45" label="query ricalcolate" />
+          <Stat big="3" label="repository toccati: app, DBMS, SQL" />
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', marginTop: 10 }}>
+          <Card title="Cosa è cambiato"><p>Nell'app l'esempio Suonami usa BRANO come entità forte. Nelle due dispense la correzione è un commit ciascuna: «Suonami con BRANO non debole, identificatore esterno con STANZA/ALBERGO».</p></Card>
+          <Card title="Perché non basta cambiare una frase" kind="w"><p>Lo stesso schema alimenta i dati, le query degli esercizi e le simulazioni. Con la tabella cambiata, ogni risultato atteso si rifà.</p></Card>
+          <Card title="Chi decide" kind="i"><p>L'agente propone e ricalcola. Che l'esempio sia giusto lo stabilisce chi insegna la materia.</p></Card>
+        </div>
+      </div>
+    ),
+    notes: "I numeri vengono dal lavoro del docente e dell'agente l'11 dicembre: tredici tabelle e circa quarantacinque query ricalcolate. Il commit con quel messaggio esiste nei repository delle due dispense, e la stessa correzione è nell'esempio dell'app. «Circa» è voluto: il numero delle query non è stato ricontato. Il punto per la sala: la correzione del contenuto costa molto di più di quella di una frase, perché il caso di studio è un dato condiviso, come uno schema di database."
+  },
+  {
+    block: B + 'Esperto · Decisioni',
+    content: () => (
+      <div className="pad">
+        <Tag>3 · L'esperto di dominio · episodio 5</Tag>
+        <h2>Le decisioni che restano umane</h2>
+        <p>Per condividere i progetti e riceverne le consegne, un agente Opus ha scritto il progetto prima del codice e ha posto domande con le opzioni. Il docente ha scelto.</p>
+        <DT cols={['Tema', 'Scelta del docente', 'Cosa cambia']} rows={[
+          ['Permessi', 'vedere e modificare', 'due livelli oltre al proprietario; chi non ha accesso riceve 404, chi ne ha troppo poco 403'],
+          ['La consegna', 'congelata', 'una copia al momento dell\'invio: nessuna rotta la modifica, sopravvive all\'eliminazione dell\'originale'],
+          ['Refusi d\'email', 'cassetta con codice', 'il docente apre una cassetta con un codice breve; chi consegna vede titolo e docente prima di confermare'],
+          ['Account cancellato', 'le consegne spariscono anche al docente', 'restano le copie già fatte dal docente'],
+          ['Riconsegne', 'storico visibile', 'sotto la consegna più recente, nessun ritiro'],
+        ]} />
+      </div>
+    ),
+    notes: "Il documento di progetto è dell'11/12/2026, scritto prima di qualsiasi codice, e termina con una sezione dedicata alle decisioni del docente. Ogni voce era una domanda con più strade; la scelta cambia il sistema in modo che il codice da solo non indovinerebbe. La cassetta con codice, ad esempio, nasce dal problema dei refusi nell'indirizzo email di chi consegna. Cancellazione dell'account e riconsegne sono scelte sulla responsabilità: cosa deve poter vedere il docente e per quanto. Non sono decisioni tecniche."
+  },
+  {
+    block: B + 'Esperto · Decisioni',
+    content: () => (
+      <div className="pad">
+        <Tag>3 · L'esperto di dominio · episodio 5</Tag>
+        <h2>Decisa bene, e riletta dalla sicurezza</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+          <Card title="Il difetto trovato" kind="d"><p>La cronologia delle versioni di un progetto rivelava i nomi degli altri destinatari: ogni versione porta l'autore.</p></Card>
+          <Card title="La correzione" kind="w"><p>La cronologia è solo del proprietario. Chi ha il permesso di vedere o modificare la riceve vuota, e chi salva non può scriverla: il server rimette quella già salvata.</p></Card>
+          <Card title="Giusto per costruzione" kind="i"><p>Le condivisioni seguono l'indirizzo email scritto dal proprietario. Il server non guarda chi è iscritto: non c'è nulla da enumerare.</p></Card>
+        </div>
+        <Box type="tip" title="La scelta umana non esonera dalla review">Il permesso «vedere e modificare» era una decisione corretta. L'effetto collaterale stava in una rotta vicina, che nessuno aveva guardato con quella lente.</Box>
+      </div>
+    ),
+    notes: "La review di sicurezza sulle API nuove di condivisione ha trovato l'effetto collaterale: la cronologia di un progetto condiviso riportava gli autori dei salvataggi, cioè i nomi degli altri destinatari. Correzione: la cronologia è del solo proprietario. La terza carta mostra una scelta di progetto riuscita: un sistema in cui l'enumerazione degli utenti è impossibile per costruzione, non per disciplina."
+  },
+  {
+    block: B + 'Sintesi',
+    content: () => (
+      <div className="pad">
+        <Tag>Sintesi</Tag>
+        <h2>Chi ha trovato che cosa</h2>
+        <DT cols={['Episodio', 'Chi l\'ha trovato', 'Perché chi scriveva non poteva']} rows={[
+          ['1 · Utenti sullo stesso PC', 'review di sicurezza, in tre giri', 'Nessun test descriveva lo scenario «A, poi B»'],
+          ['2 · Identificatori con il punto', 'gate del reviewer', 'I dati del test li aveva scelti chi scriveva il codice'],
+          ['3 · «2/2 verde»', 'il lead, rilanciando la suite', 'Il resoconto copriva solo una parte dei test'],
+          ['4 · BRANO e ALBUM', 'il docente', 'L\'errore stava nel significato dei dati, non nel codice'],
+          ['5 · Cronologia condivisa', 'review di sicurezza sulle API', 'La scelta era giusta, l\'effetto stava in un\'altra rotta'],
+        ]} />
+        <p className="muted" style={{ marginTop: 8 }}>In nessun caso la prova veniva da un secondo giro dello stesso agente sullo stesso lavoro.</p>
+      </div>
+    ),
+    notes: "Tabella di sintesi. Sono cinque episodi, un solo giorno e un solo progetto. Il filo comune è la colonna di destra: ogni volta chi scriveva aveva un punto cieco, di un tipo diverso (scenario, dati, resoconto, dominio, effetto laterale). Lasciare la tabella proiettata durante la discussione: chiedere alla sala, per ognuno, chi sarebbe stato nel loro laboratorio la persona o lo strumento in grado di vederlo."
+  },
+  {
+    block: B + 'I limiti',
+    content: () => (
+      <div className="pad">
+        <Tag>I limiti</Tag>
+        <h2>Cosa questo caso non dice</h2>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+          <Card title="Un solo progetto" kind="w"><p>Un giorno di lavoro su un progetto con una persona esperta di dominio sempre presente. Non è una misura, è un caso.</p></Card>
+          <Card title="Non tutto è ripassato" kind="w"><p>Alcune correzioni finali risultano non ripassate dal reviewer. Il registro lo dice.</p></Card>
+          <Card title="Nessun confronto" kind="w"><p>Non esiste una misura del lavoro a mano equivalente, né del tempo risparmiato. Le affermazioni qui sono su cosa è stato trovato, non su quanto si è guadagnato.</p></Card>
+        </div>
+        <Box title="Quando non serve tanta struttura">Per un programma piccolo, scritto da una persona in un pomeriggio, bastano un file di istruzioni, i test e la lettura dell'output. Pacchetti e registri pagano quando gli agenti sono molti e il progetto dura.</Box>
+      </div>
+    ),
+    notes: "Il caso è una testimonianza, non uno studio. Aggiungere: le tre cose del messaggio valgono anche per un progetto piccolo, in forma ridotta. Il registro delle review segna esplicitamente le correzioni non ripassate; è la stessa onestà che si chiede ai report degli agenti. Non si dichiarano tempi o risparmi perché non sono stati misurati."
+  },
+  {
+    block: B + 'Replicarlo',
+    content: () => (
+      <div className="pad">
+        <Tag>Per un proprio progetto</Tag>
+        <h2>Lista di controllo</h2>
+        <ul>
+          <li>Un documento di architettura con i pacchetti e, per ognuno, i file che può toccare.</li>
+          <li>Il registro delle decisioni: una riga per scelta, con il motivo e la data.</li>
+          <li>Un file di istruzioni breve che rimanda al documento e fissa «fatto».</li>
+          <li>Almeno un controllo meccanico per ogni regola importante (kit allineato, soluzioni fuori dal sito).</li>
+          <li>Un test «utente A, poi utente B» ovunque ci siano dati di più persone.</li>
+          <li>Dati dei test presi dall'uso reale, non inventati da chi scrive il codice.</li>
+          <li>Il lead rilancia la suite intera e legge l'output prima di dire finito.</li>
+          <li>Le scelte sul contenuto restano a chi conosce la materia.</li>
+        </ul>
+      </div>
+    ),
+    notes: "Versione corta, da lasciare proiettata durante l'attività. Per una scuola: il documento di architettura può essere una pagina; il registro delle decisioni un file di testo; l'esperto di dominio è il collega che insegna la materia. Chi lavora da solo con un solo agente può saltare i pacchetti ma tenere le altre righe."
+  },
+
+  /* --- attività --- */
+  {
+    block: B + 'Attività',
+    content: () => (
+      <div className="pad">
+        <Tag>Attività al PC</Tag>
+        <h2>Tre esercizi sul proprio progetto</h2>
+        <p className="muted">Si lavora sulla palestra comune o su un proprio progetto di esercizio, con dati inventati. Nessun sistema della scuola.</p>
+        <div className="grid">
+          <Card title="A · Utente A, poi utente B">
+            <p>Scegliete un punto della vostra app dove dati di due persone passano dallo stesso computer. Chiedete all'agente un test che crea A, fa uscire A, fa entrare B e controlla che B non veda nulla di A. Poi guardate se il test fallisce prima della correzione.</p>
+          </Card>
+          <Card title="B · Il dato finto" kind="i">
+            <p>Prendete uno dei vostri test. Trovate un dato inventato più semplice di quello reale. Riscrivete il test con il dato reale e osservate che cosa succede.</p>
+          </Card>
+          <Card title="C · Proprietà dei file" kind="w">
+            <p>Nel vostro file di istruzioni scrivete una sezione che assegna a ogni pacchetto i suoi file, elenca quelli congelati e dice dove si scrive una RICHIESTA. Fatela leggere a un collega: sa dove toccare?</p>
+          </Card>
+        </div>
+        <Box title="Per chi finisce prima">Aggiungete al file una riga che definisce «fatto» per i pacchetti: quali comandi, quanti file, chi legge l'output.</Box>
+      </div>
+    ),
+    notes: "Le parti A e B richiedono un PC con la palestra o un proprio progetto; la C si fa anche senza. Alla A osservare se il test viene scritto prima della correzione e se fallisce prima della correzione. Alla B è utile che i partecipanti scambino i test: un dato finto si vede meglio nel codice di un altro. Alla C chiedere a un collega di indicare, solo dal file, a chi spetterebbe un cambio di configurazione."
+  },
+  {
+    block: B + 'Verifica',
+    content: () => (
+      <div className="pad">
+        <Tag>Domande di verifica</Tag>
+        <h2>Per capire se il caso è passato</h2>
+        <ol>
+          <li>Quali sono le tre cose da cui viene la qualità, secondo il caso?</li>
+          <li>Che cosa rende utile una sezione di proprietà dei file per pacchetto?</li>
+          <li>Il pacchetto ha bisogno di cambiare un file del lead. Che cosa fa?</li>
+          <li>Perché la correzione del terzo giro sta sul server e non nel client?</li>
+          <li>Un test passa e il bug c'è. Quali due spiegazioni verifichi per prime?</li>
+          <li>L'agente dichiara «2/2 verde». Che cosa chiedi, e a chi?</li>
+          <li>Perché l'esempio BRANO/ALBUM superava ogni test?</li>
+          <li>Quale decisione del tuo progetto non vorresti mai lasciare all'agente?</li>
+        </ol>
+      </div>
+    ),
+    notes: "Otto domande, a voce o come scheda. Le risposte attese sono riservate al docente e non sono pubblicate. La 8 non ha una risposta giusta: serve a collegare il caso al lavoro dei presenti."
+  },
+  {
+    block: B + 'Chiusura',
+    content: () => (
+      <Chiusura
+        punti={[
+          'L\'orchestrazione è scritta: pacchetti, file assegnati, registro, definizione di «fatto».',
+          'Chi controlla non è chi ha scritto: review a giri, gate, suite rilanciata dal lead.',
+          'Ogni correzione si rivede, e i dati dei test vengono dall\'uso reale.',
+          'Il contenuto della materia lo decide chi la insegna.',
+          'Ciò che l\'agente dichiara è un\'informazione, non una prova.',
+        ]}
+        dopo="L'argomento A mostra la stessa disciplina applicata a un rilascio mobile; il B a un agente che gira da solo su input non fidati; il D racconta come è nato il metodo." />
+    ),
+    notes: "Ultima slide. Riprendere i cinque punti e lasciare spazio alle domande. Il caso non è una ricetta: è un modo di guardare un progetto fatto con agenti e chiedersi chi, oltre all'agente, ha avuto occasione di dire no. I dati di Suonami e gli indirizzi degli esempi sono inventati."
+  },
+];
+
+/* @shell-inizio (icone e applicazione: comuni a tutti gli argomenti) */
+
+const Svg = ({ children }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+const IconLeft = () => <Svg><polyline points="15 18 9 12 15 6" /></Svg>;
+const IconRight = () => <Svg><polyline points="9 18 15 12 9 6" /></Svg>;
+const IconNotes = () => <Svg><path d="M4 4h16v12H8l-4 4z" /><line x1="8" y1="9" x2="16" y2="9" /><line x1="8" y1="12.5" x2="13" y2="12.5" /></Svg>;
+const IconExpand = () => <Svg><polyline points="9 3 3 3 3 9" /><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><polyline points="15 21 21 21 21 15" /></Svg>;
+const IconCollapse = () => <Svg><polyline points="4 9 9 9 9 4" /><polyline points="20 9 15 9 15 4" /><polyline points="4 15 9 15 9 20" /><polyline points="20 15 15 15 15 20" /></Svg>;
+
+function App() {
+  const hashIndex = () => { const n = parseInt((location.hash || '').replace('#', ''), 10); return n >= 1 && n <= slides.length ? n - 1 : 0; };
+  const [current, setCurrent] = useState(hashIndex);
+  const [notesOn, setNotesOn] = useState(false);
+  const calcZoom = () => (window.innerWidth <= 900 ? 1 : Math.min(2.4, Math.max(1, Math.min(window.innerWidth / 1366, window.innerHeight / 768))));
+  const [zoom, setZoom] = useState(calcZoom);
+  const [isFs, setIsFs] = useState(false);
+  const total = slides.length;
+  const slide = slides[current];
+  const fsOk = typeof document !== 'undefined' && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+  const next = () => setCurrent(c => Math.min(c + 1, total - 1));
+  const prev = () => setCurrent(c => Math.max(c - 1, 0));
+
+  const toggleFs = () => {
+    if (!fsOk) return;
+    try {
+      const active = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!active) { const el = document.documentElement; const r = el.requestFullscreen || el.webkitRequestFullscreen; if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } }
+      else { const x = document.exitFullscreen || document.webkitExitFullscreen; if (x) { const p = x.call(document); if (p && p.catch) p.catch(() => {}); } }
+    } catch (err) { /* alcuni browser non supportano l'API */ }
+  };
+
+  useEffect(() => { document.title = slide.block; try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) {} }, [current]);
+  useEffect(() => {
+    const onResize = () => setZoom(calcZoom());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  useEffect(() => {
+    const h = e => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.target && e.target.closest && e.target.closest('[data-own-keys]') && (e.key === ' ' || e.key === 'Enter')) return; /* elementi con tasti propri (CommandBox) */
+      if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return; /* il pulsante focalizzato fa il suo lavoro (quiz, navigazione) */
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (e.key === 'n' || e.key === 'N') setNotesOn(v => !v);
+      if (e.key === 'f' || e.key === 'F') toggleFs();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, []);
+  useEffect(() => {
+    const f = () => setIsFs(!!(document.fullscreenElement || document.webkitFullscreenElement));
+    document.addEventListener('fullscreenchange', f);
+    document.addEventListener('webkitfullscreenchange', f);
+    return () => { document.removeEventListener('fullscreenchange', f); document.removeEventListener('webkitfullscreenchange', f); };
+  }, []);
+
+  return (
+    <div style={{ minHeight: '100vh', position: 'relative' }}>
+      <div className="bar top-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
+          <a href="../index.html" className="text-link" style={{ textDecoration: 'none', fontSize: 'var(--fs-sm)', whiteSpace: 'nowrap' }}>&larr; Indice</a>
+          <span style={{ color: 'var(--border)' }} aria-hidden="true">|</span>
+          <span title={slide.block} className="blocklabel">{slide.block}</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 10 }}>
+          <span className="counter">{current + 1} / {total}</span>
+          <div className="hide-s" role="progressbar" aria-valuemin="1" aria-valuemax={total} aria-valuenow={current + 1} aria-label="Avanzamento" style={{ width: 100, height: 7, background: 'var(--panel-2)', border: '1px solid var(--border)', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: ((current + 1) / total * 100) + '%', background: 'var(--accent)' }} />
+          </div>
+        </div>
+      </div>
+
+      <main style={{ paddingTop: 56, paddingBottom: notesOn ? 'calc(60px + 42vh)' : 68, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <div key={current} className="slide-content" style={{ width: '100%', maxWidth: 1280, margin: 'auto', padding: '0 24px', zoom, '--zoom': zoom }}>
+          {slide.content()}
+        </div>
+      </main>
+
+      {notesOn && (
+        <div className="notes-panel" role="region" aria-label="Note per chi parla">
+          <strong>Note per chi parla</strong> &mdash; {slide.block}
+          <p style={{ marginTop: 8, maxWidth: 'none', fontSize: 'var(--fs-sm)' }}>{slide.notes}</p>
+        </div>
+      )}
+
+      <div className="bar bottom-bar">
+        <div className="group">
+          <button onClick={prev} disabled={current === 0} className="icon-btn" aria-label="Slide precedente" title="Slide precedente"><IconLeft /></button>
+          <button onClick={next} disabled={current === total - 1} className="icon-btn" aria-label="Slide successiva" title="Slide successiva"><IconRight /></button>
+        </div>
+        <div className="group">
+          <button onClick={() => setNotesOn(v => !v)} className={notesOn ? 'icon-btn active' : 'icon-btn'} aria-label="Note per chi parla (N)" title="Note per chi parla (N)" aria-pressed={notesOn}><IconNotes /></button>
+          {fsOk && <button onClick={toggleFs} className={isFs ? 'icon-btn active' : 'icon-btn'} aria-label="Schermo intero (F)" title="Schermo intero (F)" aria-pressed={isFs}>{isFs ? <IconCollapse /> : <IconExpand />}</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+/* @shell-fine */
+</script>
+</body>
+</html>
