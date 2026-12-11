@@ -419,7 +419,7 @@ Non proporre ancora codice.
 <h2 id="argomento-7-istruzioni-persistenti-claudemd-e-agentsmd">Argomento 7: istruzioni persistenti, CLAUDE.md e AGENTS.md</h2>
 <p>Prima di questo argomento: argomenti 1 e 6.</p>
 <p><strong>L'idea.</strong> Ogni sessione parte da un contesto vuoto: un file nella cartella del progetto viene letto all'avvio e finisce nel contesto. È contesto, non configurazione: l'agente di solito lo segue, ma niente lo costringe. Il contesto utile è quello pertinente, non il più lungo: meno di 200 righe per file secondo la documentazione di Claude Code, e istruzioni che si contraddicono possono essere scelte a caso. Si scrive ciò che si è dovuto spiegare due volte: comandi esatti, dove stanno le cose, convenzioni, cose da non fare. Si lasciano fuori segreti, storia del progetto, regole ovvie e ciò che il codice già dice. Ogni riga deve poter essere verificata a lavoro finito.</p>
-<p>I file stanno su più livelli (organizzazione, utente <code>~/.claude/CLAUDE.md</code>, progetto, locale <code>CLAUDE.local.md</code> da mettere in <code>.gitignore</code>, cartella) e si sommano: non c'è una regola di precedenza per forza. Claude Code legge <code>CLAUDE.md</code>; OpenCode legge <code>AGENTS.md</code> e ripiega su <code>CLAUDE.md</code>. Se in un progetto ci sono entrambi e non coincidono, i due strumenti vedono istruzioni diverse: conviene una fonte unica, con l'altro file che la importa.</p>
+<p>Esistono file personali, di progetto e di cartella, e si sommano: i dettagli sono nella documentazione ufficiale, per scrivere il primo file non servono. Claude Code legge <code>CLAUDE.md</code>; OpenCode legge <code>AGENTS.md</code> e ripiega su <code>CLAUDE.md</code>. Se in un progetto ci sono entrambi e non coincidono, i due strumenti vedono istruzioni diverse: conviene una fonte unica, con l'altro file che la importa.</p>
 <p><strong>Comandi e file.</strong> Esempio di file corto:</p>
 <pre><code class="language-text"># Registro guasti (Node.js, senza dipendenze)
 ## Comandi
@@ -449,14 +449,14 @@ Citale e dimmi, per ognuna, da quale file vengono.
 <pre><code class="language-text">Dove stanno i dati e come si lanciano i test?
 Controlla che i percorsi esistano, prima di rispondere.
 </code></pre>
-<p>Comandi: <code>/memory</code> elenca i file di istruzioni e li apre; <code>/init</code> genera una prima bozza (da rileggere riga per riga); <code>/context all</code> mostra, sotto "Memory files", quelli caricati. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-istruzioni partenza-istruzioni</code>.</p>
+<p>Comandi: <code>/memory</code> elenca i file di istruzioni e li apre; <code>/init</code> genera una prima bozza (da rileggere riga per riga); <code>/context</code> mostra che cosa è stato caricato. Punto di partenza della palestra: <code class="cmd">git switch -c lavoro-istruzioni partenza-istruzioni</code>.</p>
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Un comando o un percorso che non esiste più: l'agente si fida, o rompe il lavoro, o ripara in silenzio nel modo sbagliato.</li>
 <li>Scrivere un segreto o un indirizzo interno: il file finisce nel repository e nel contesto.</li>
 <li>Istruzioni vaghe ("tieni i file in ordine") al posto di istruzioni controllabili ("i test stanno in <code>test/</code>, uno per modulo").</li>
 <li>Su Windows, il collegamento simbolico tra i due file richiede privilegi e può rompersi nei cloni: l'import con <code>@</code> è la strada più semplice.</li>
-<li>Il comportamento con entrambi i file dipende dalla versione: Claude Code legge <code>AGENTS.md</code> da solo dalla 2.1.277. Da verificare sul PC del corso.</li>
+<li>Se Claude Code legga <code>AGENTS.md</code> da solo dipende dalla versione: si controlla nella documentazione ufficiale e sul PC del corso.</li>
 <li>Per i divieti che devono valere sempre serve un controllo automatico (argomento 11).</li>
 </ul>
 <p><strong>Materiali e documentazione.</strong></p>
@@ -499,7 +499,7 @@ Poi fermati e aspetta.
 <p><strong>Errori frequenti.</strong></p>
 <ul>
 <li>Dare all'agente la causa invece del test.</li>
-<li>Leggere lo stack trace come se dicesse il perché: dice dove l'errore è stato lanciato, la causa spesso sta più in basso, in chi ha chiamato con quel valore. Le righe <code>node:internal</code> e <code>node_modules</code> si saltano.</li>
+<li>Leggere il messaggio d'errore come se dicesse il perché: dice dove l'errore è comparso, la causa spesso sta in chi ha chiamato con quel valore.</li>
 <li>Accettare una causa detta con "probabilmente" o "dovrebbe": è un'ipotesi, si chiede la prova.</li>
 <li>Confrontare solo "verde/rosso": se <code>tests</code> cala o <code>skipped</code> cresce, i test sono spariti o spenti.</li>
 <li>I file nuovi (untracked) non compaiono in <code>git diff</code>: si vedono con <code>git status</code>.</li>

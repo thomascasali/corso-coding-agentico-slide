@@ -377,27 +377,24 @@ const slides = [
         caso="Da dove nasce: ciò che si impara su un progetto non passa da solo al progetto successivo."
         prima="argomenti 1 e 6." />
     ),
-    notes: `Apertura. Ogni sessione dell'agente parte da una finestra di contesto vuota: quello che sa del progetto è ciò che gli diamo noi. Il racconto: le istruzioni di progetto e la base di conoscenza sono nate per non ripetere gli stessi errori da un progetto all'altro. Annunciare l'attività sulla palestra. Funzioni verificate sulla documentazione ufficiale il 9 novembre 2026: le date invecchiano.`
+    notes: `Ogni sessione dell'agente parte da una finestra di contesto vuota: quello che sa del progetto è ciò che gli diamo noi. Le istruzioni di progetto sono nate per non ripetere gli stessi errori da un progetto all'altro. Annunciare le due attività al PC. Funzioni verificate sulla documentazione ufficiale il 9 novembre 2026: le date invecchiano.`
   },
   {
-    block: B + 'Il contesto utile',
+    block: B + 'Il file che si rilegge',
     content: () => (
       <div className="pad">
         <Tag>Il principio</Tag>
-        <h2>Ogni sessione riparte da zero</h2>
+        <h2>Un file che l'agente rilegge a ogni sessione</h2>
         <div className="grid">
-          <Card title="Senza istruzioni"><p>L'agente ricostruisce il progetto leggendo i file. Spesso indovina, a volte no.</p></Card>
-          <Card title="Con istruzioni" kind="i"><p>Un file nella cartella del progetto viene letto all'avvio e finisce nel contesto, ogni volta.</p></Card>
-          <Card title="Il limite" kind="w"><p>È contesto, non configurazione: l'agente di solito lo segue, ma niente lo costringe.</p></Card>
+          <Card title="Senza"><p>L'agente ricostruisce il progetto leggendo i file. Spesso indovina, a volte no.</p></Card>
+          <Card title="Con" kind="i"><p>Un file nella cartella del progetto viene letto all'avvio, ogni volta.</p></Card>
+          <Card title="Il limite" kind="w"><p>È un'indicazione, non un obbligo: di solito l'agente la segue, ma niente lo costringe.</p></Card>
         </div>
-        <ul style={{ marginTop: 12 }}>
-          <li><strong>Il contesto utile è quello pertinente, non il più lungo.</strong> Meno di 200 righe per file, secondo la documentazione di Claude Code.</li>
-          <li>Se due istruzioni si contraddicono, l'agente può sceglierne una a caso.</li>
-          <li>Per i divieti che devono valere sempre serve un controllo automatico: gli hook dell'argomento 11.</li>
-        </ul>
+        <Box type="info" title="Il sistema completo: argomento 3">Con file globale e fonte unica: <a className="text-link" href="https://thomascasali.github.io/presentazione-memoteca/" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>slide di Memoteca</a>.</Box>
+        <p className="muted">Meglio corto: sotto le 200 righe, e senza istruzioni che si contraddicono.</p>
       </div>
     ),
-    notes: `Fonte: code.claude.com/docs/en/memory, letta il 9/11/2026. Ogni sessione comincia con una finestra di contesto nuova. La documentazione indica meno di 200 righe per file di CLAUDE.md, avverte che file più lunghi consumano contesto e riducono l'aderenza, che istruzioni in contraddizione possono essere scelte a caso, e che il file è contesto e non configurazione imposta: per bloccare un'azione in ogni caso indica un hook PreToolUse. Gli import con @ organizzano il file ma non ne riducono il costo. Domanda al pubblico: quante righe ha il vostro README, e quante servono a chi deve lavorare sul codice?`
+    notes: `Fonte: code.claude.com/docs/en/memory, 9/11/2026. Il file è contesto, non configurazione: per un divieto che deve valere sempre serve un controllo automatico, gli hook dell'argomento 11. Esistono più livelli di file (personale, di progetto, di cartella) e si sommano: i dettagli sono nella documentazione, per scrivere il primo file non servono. Qui ci limitiamo al file di un progetto; il sistema completo è nell'argomento 3.`
   },
   {
     block: B + 'Cosa metterci',
@@ -406,15 +403,15 @@ const slides = [
         <Tag>Contenuto</Tag>
         <h2>Che cosa metterci</h2>
         <div className="grid">
-          <Card title="Comandi"><p>Come si avvia, come si testa, come si controlla lo stile. Quelli esatti, copiabili.</p></Card>
-          <Card title="Dove stanno le cose" kind="i"><p>Cartelle, file dei dati, punto d'ingresso. Solo ciò che l'agente non ricava in pochi secondi.</p></Card>
-          <Card title="Convenzioni"><p>Lingua del codice e dei messaggi, nomi, come si scrive un test, come si fanno i commit.</p></Card>
-          <Card title="Da non fare" kind="d"><p>File da non toccare, dati da non scrivere, dipendenze da non aggiungere senza chiedere.</p></Card>
+          <Card title="Comandi"><p>Come si avvia e come si testa. Quelli esatti, copiabili.</p></Card>
+          <Card title="Dove stanno le cose" kind="i"><p>Cartelle e file dei dati che l'agente non ricava in pochi secondi.</p></Card>
+          <Card title="Convenzioni"><p>Lingua del codice e dei messaggi, come si scrive un test.</p></Card>
+          <Card title="Da non fare" kind="d"><p>File da non toccare, dipendenze da non aggiungere senza chiedere.</p></Card>
         </div>
-        <Box type="tip" title="La regola pratica">Scrivi ciò che hai dovuto spiegare due volte all'agente, o a un collega nuovo.</Box>
+        <Box type="tip" title="Una riga che si può controllare">Meglio «esegui <code className="nw">npm test</code> prima di dire che hai finito» che «testa le modifiche». A lavoro finito si vede se l'agente l'ha rispettata.</Box>
       </div>
     ),
-    notes: `Quattro famiglie: comandi, posizioni, convenzioni, divieti. La documentazione ufficiale suggerisce esattamente questo tipo di contenuto: comandi di build e test, convenzioni, cose che l'agente non scoprirebbe da solo. Il criterio: se l'agente lo scopre in cinque secondi leggendo il codice, non serve scriverlo; se l'ha sbagliato una volta, sì.`
+    notes: `Quattro famiglie: comandi, posizioni, convenzioni, divieti. Il criterio: se l'agente lo scopre in cinque secondi leggendo il codice, non serve scriverlo; se l'ha sbagliato una volta, sì. Una riga vaga come «fai attenzione ai dati» non si può verificare: meglio «non scrivere in dati/guasti.json, i test usano una copia».`
   },
   {
     block: B + 'Cosa non metterci',
@@ -423,32 +420,14 @@ const slides = [
         <Tag>Contenuto</Tag>
         <h2>Che cosa lasciare fuori</h2>
         <div className="grid">
-          <Card title="Segreti" kind="d"><p>Password, token, chiavi, indirizzi interni. Il file finisce nel repository e nel contesto.</p></Card>
-          <Card title="La storia del progetto" kind="w"><p>Il perché di una scelta di tre anni fa. Va nella documentazione, non nelle istruzioni.</p></Card>
-          <Card title="Regole ovvie" kind="w"><p>«Scrivi codice pulito», «gestisci gli errori». Non cambiano nulla e allungano il file.</p></Card>
-          <Card title="Ciò che il codice già dice" kind="w"><p>L'elenco dei file di una cartella piccola. Cambia, e il file resta vecchio.</p></Card>
+          <Card title="Segreti" kind="d"><p>Password, token, chiavi, indirizzi interni. Il file finisce nel repository.</p></Card>
+          <Card title="Regole ovvie" kind="w"><p>«Scrivi codice pulito». Non cambia nulla e allunga il file.</p></Card>
+          <Card title="Ciò che il codice già dice" kind="w"><p>L'elenco dei file di una cartella piccola: cambia, e il file resta vecchio.</p></Card>
         </div>
-        <Box type="danger" title="Segreti">Un'istruzione come «usa la chiave che trovi in .env» è già troppo. Si scrive dove sta la configurazione, mai il suo valore.</Box>
+        <Box type="danger" title="Segreti">Si scrive dove sta la configurazione, mai il suo valore.</Box>
       </div>
     ),
-    notes: `Il file di progetto si versiona e si condivide: un segreto lì dentro è un segreto nel repository. Stesso discorso per i dettagli di rete interna. Le regole ovvie sono la tentazione più comune: sembrano prudenza e diluiscono le poche istruzioni che contano.`
-  },
-  {
-    block: B + 'Istruzioni controllabili',
-    content: () => (
-      <div className="pad">
-        <Tag>Scrittura</Tag>
-        <h2>Concreta batte generica</h2>
-        <DT cols={['Vago', 'Concreto']} rows={[
-          ['Testa le modifiche', <>Esegui <code className="nw">npm test</code> prima di dire che hai finito</>],
-          ['Tieni i file in ordine', <>I test stanno in <code className="nw">test/</code>, uno per modulo</>],
-          ['Fai attenzione ai dati', <>Non scrivere in <code className="nw">dati/guasti.json</code>: i test usano una copia</>],
-          ['Usa buoni nomi', 'Nomi di funzioni e variabili in italiano, senza abbreviazioni'],
-        ]} />
-        <p className="muted">Test per ogni riga: si può verificare, a lavoro finito, se l'agente l'ha rispettata?</p>
-      </div>
-    ),
-    notes: `Esempi dalla documentazione di Claude Code (pagina memory): istruzioni abbastanza concrete da poter essere verificate. Il test finale della slide è utile anche per rivedere un file esistente: le righe che non passano il test si riscrivono o si tolgono.`
+    notes: `Il file di progetto si versiona e si condivide: un segreto lì dentro è un segreto nel repository. Le regole ovvie sono la tentazione più comune: sembrano prudenza e diluiscono le poche istruzioni che contano.`
   },
   {
     block: B + 'Un esempio piccolo',
@@ -460,7 +439,7 @@ const slides = [
         <p className="muted">Poche righe, quattro sezioni, nessun segreto. Progetto inventato.</p>
       </div>
     ),
-    notes: `Esempio inventato di un piccolo progetto. Notare che ogni riga si può verificare e che nessuna riga spiega cose che il codice dice già. Chiedere ai presenti cosa aggiungerebbero e farsi dire perché: è la discussione utile.`
+    notes: `Esempio inventato di un piccolo progetto. Ogni riga si può verificare e nessuna spiega cose che il codice dice già. Chiedere ai presenti cosa aggiungerebbero e perché.`
   },
   {
     block: B + 'Un esempio vero',
@@ -468,106 +447,31 @@ const slides = [
       <div className="pad">
         <Tag>Esempio reale</Tag>
         <h2>Le istruzioni di questo corso</h2>
-        <div className="grid">
-          <Card title="Com'è fatto"><p>Sezioni: formato, regole sulle fonti, privacy e segreti, stile dei testi, processo, stato dei lavori.</p></Card>
-          <Card title="Qualche riga" kind="i">
-            <ul>
-              <li>Dati solo inventati, email su <code className="nw">@demo.invalid</code>.</li>
-              <li>I numeri si riverificano con <code className="nw">git log</code> prima di usarli.</li>
-              <li>Mai commit di segreti.</li>
-            </ul>
-          </Card>
-          <Card title="Il difetto" kind="w"><p>Supera le 200 righe consigliate: lavora a più mestieri, ed è il primo candidato a essere spezzato per cartella.</p></Card>
-        </div>
-        <Box type="info" title="Perché mostrarlo">Un file reale non è mai perfetto. Serve a vedere che cosa ci finisce davvero quando il progetto va avanti.</Box>
-      </div>
-    ),
-    notes: `Il file di istruzioni con cui è stato preparato questo stesso corso, in forma riassunta: le sezioni e tre regole. Ha più di 200 righe, cioè oltre l'indicazione della documentazione; lo dico apertamente. Le regole su dati inventati e segreti sono quelle che l'agente deve avere sempre davanti. Non leggere il file per intero.`
-  },
-  {
-    block: B + 'I livelli',
-    content: () => (
-      <div className="pad">
-        <Tag>Livelli</Tag>
-        <h2>Dove vive il file</h2>
-        <DT cols={['Livello', 'Dove', 'Per chi']} rows={[
-          ['Organizzazione', 'percorso di sistema gestito dall\'IT', 'tutti gli utenti'],
-          ['Utente', <code className="nw">~/.claude/CLAUDE.md</code>, 'solo tu, in ogni progetto'],
-          ['Progetto', <><code className="nw">./CLAUDE.md</code> o <code className="nw">./.claude/CLAUDE.md</code></>, 'chi clona il repository'],
-          ['Locale', <><code className="nw">./CLAUDE.local.md</code> (da mettere in .gitignore)</>, 'solo tu, in quel progetto'],
-          ['Cartella', <code className="nw">sotto/CLAUDE.md</code>, 'caricato quando si lavora lì'],
-        ]} />
-      </div>
-    ),
-    notes: `Elenco dalla pagina memory della documentazione di Claude Code, 9/11/2026. Il livello organizzazione sta in un percorso di sistema (su Windows C:\\Program Files\\ClaudeCode\\CLAUDE.md). Il file di una sottocartella viene caricato quando l'agente lavora su file di quella cartella. Per le preferenze personali che non si condividono: livello utente o file locale.`
-  },
-  {
-    block: B + 'Precedenze',
-    content: () => (
-      <div className="pad">
-        <Tag>Livelli</Tag>
-        <h2>Si sommano, non si sovrascrivono</h2>
-        <div role="group" aria-label="Ordine di lettura, dal più generale al più vicino">
-          <Flow label="Ordine di lettura" nodes={[
-            ['1 Organizzazione', 'regole aziendali'], ['2 Utente', 'le tue preferenze'], ['3 Progetto', 'la radice del repository', 'i'], ['4 Più vicino', 'cartella di lavoro e locale', 'w'],
-          ]} />
-        </div>
-        <ul style={{ marginTop: 12 }}>
-          <li>Tutti i file trovati vengono uniti nel contesto; l'ultimo letto è il più vicino a dove lavori.</li>
-          <li>Se si contraddicono, non c'è una regola che vince: l'agente può scegliere a caso. Niente contraddizioni.</li>
+        <ul>
+          <li>Dati solo inventati, email su <code className="nw">@demo.invalid</code>.</li>
+          <li>I numeri si riverificano con <code className="nw">git log</code> prima di usarli.</li>
+          <li>Mai commit di segreti.</li>
         </ul>
+        <Box type="info" title="Il difetto">Supera le 200 righe consigliate, perché lavora a più mestieri. Un file reale non è mai perfetto.</Box>
       </div>
     ),
-    notes: `Dalla documentazione (9/11/2026): i file di CLAUDE.md nelle cartelle sopra quella di lavoro si caricano all'avvio, concatenati dalla radice del filesystem fino alla cartella corrente, quindi le istruzioni più vicine sono lette per ultime. Quelli delle sottocartelle si caricano su richiesta. Non è un meccanismo di override: la precedenza è di ordine di lettura, non di forza. Per questo conviene evitare le contraddizioni invece di contare su chi vince.`
-  },
-  {
-    block: B + 'Import e comandi',
-    content: () => (
-      <div className="pad">
-        <Tag>Strumenti</Tag>
-        <h2>Import, /init e /memory</h2>
-        <div className="grid">
-          <Card title="Import con @"><p><code className="nw">@percorso/file.md</code> dentro un CLAUDE.md carica quel file insieme. Percorsi relativi al file che importa, fino a quattro livelli.</p></Card>
-          <Card title="/init" kind="i"><p>Esplora il progetto e genera un primo file. Se esiste già, propone miglioramenti senza sovrascrivere.</p></Card>
-          <Card title="/memory" kind="i"><p>Elenca i file di istruzioni (anche quelli non ancora creati) e permette di aprirli. Quelli caricati davvero: <code className="nw">/context all</code>.</p></Card>
-        </div>
-        <Box type="warn" title="Un primo giro, non l'ultimo">Ciò che genera <code className="nw">/init</code> va riletto riga per riga: la bozza dell'agente contiene quello che ha dedotto, non quello che sa solo la squadra.</Box>
-      </div>
-    ),
-    notes: `Import con @: relativo al file che importa, ricorsivo fino a quattro livelli (documentazione, 9/11/2026). L'import non riduce il costo di contesto. /init genera un CLAUDE.md di partenza; se c'è già suggerisce modifiche. /memory elenca i file caricati: lo useremo per verificare. La resa dei comandi può variare con la versione di Claude Code e con il modello collegato al proxy del laboratorio: provarla prima.`
+    notes: `Il file di istruzioni con cui è stato preparato questo stesso corso, in forma riassunta: tre regole. Ha più di 200 righe, oltre l'indicazione della documentazione; lo dico apertamente. Non leggere il file per intero.`
   },
   {
     block: B + 'CLAUDE.md e AGENTS.md',
     content: () => (
       <div className="pad">
         <Tag>Due nomi</Tag>
-        <h2>CLAUDE.md e AGENTS.md</h2>
-        <DT cols={['', 'Claude Code', 'OpenCode']} rows={[
-          ['Il file proprio', <code className="nw">CLAUDE.md</code>, <code className="nw">AGENTS.md</code>],
-          ['Se manca', <>legge <code className="nw">AGENTS.md</code></>, <>ripiega su <code className="nw">CLAUDE.md</code></>],
-          ['Se ci sono entrambi', <>legge solo <code className="nw">CLAUDE.md</code></>, <>legge <code className="nw">AGENTS.md</code></>],
-          ['Comando iniziale', <code className="nw">/init</code>, <code className="nw">/init</code>],
-        ]} />
-        <p className="muted"><code className="nw">AGENTS.md</code> è un formato aperto, usato da molti strumenti. Il comportamento a coppia è quello predefinito: si può cambiare nelle impostazioni.</p>
-      </div>
-    ),
-    notes: `Fonti, lette il 9/11/2026: agents.md (formato aperto, "README per agenti", supportato da molti strumenti; in un monorepo vale il file più vicino), code.claude.com/docs/en/memory (sezione AGENTS.md: senza CLAUDE.md Claude Code legge AGENTS.md; con entrambi legge solo CLAUDE.md, impostazione predefinita modificabile), docs.opencode.ai/docs/rules (AGENTS.md ha la precedenza, CLAUDE.md come ripiego). Conseguenza pratica: se in un progetto ci sono entrambi i file e non sono allineati, i due strumenti vedono istruzioni diverse. Il ripiego di OpenCode su CLAUDE.md si disattiva con la variabile d'ambiente OPENCODE_DISABLE_CLAUDE_CODE=1. Claude Code legge AGENTS.md da solo dalla versione 2.1.277: con versioni precedenti serve l'import. Verificare sul PC del corso prima di dirlo: le versioni cambiano.`
-  },
-  {
-    block: B + 'Tenerli allineati',
-    content: () => (
-      <div className="pad">
-        <Tag>Due nomi</Tag>
-        <h2>Una fonte, un rimando</h2>
+        <h2>CLAUDE.md e AGENTS.md: una fonte, un rimando</h2>
+        <div className="grid">
+          <Card title="Claude Code"><p>Legge <code className="nw">CLAUDE.md</code>. Se ci sono entrambi i file, non legge <code className="nw">AGENTS.md</code>.</p></Card>
+          <Card title="OpenCode" kind="i"><p>Legge <code className="nw">AGENTS.md</code>. <code className="nw">CLAUDE.md</code> solo se manca l'altro.</p></Card>
+        </div>
         <pre aria-label="AGENTS.md come fonte unica e CLAUDE.md che lo importa">{IMPORT}</pre>
-        <ul>
-          <li>Le istruzioni comuni stanno in un solo file; l'altro lo importa o lo rimanda.</li>
-          <li>Due copie scritte a mano divergono dopo il primo ritocco.</li>
-        </ul>
-        <Box type="info" title="Su Windows">Il collegamento simbolico tra i due file richiede privilegi e può rompersi nei cloni. L'import con <code className="nw">@</code> è la strada più semplice.</Box>
+        <p className="muted">Le regole comuni stanno in un file solo, l'altro lo richiama. Due copie scritte a mano divergono. È l'idea della «fonte unica», su scala piccola: il sistema completo è nelle slide di Memoteca.</p>
       </div>
     ),
-    notes: `La documentazione di Claude Code (9/11/2026) suggerisce proprio questa forma: CLAUDE.md con una riga @AGENTS.md e sotto le sole istruzioni specifiche per Claude. Sul PC del laboratorio, con Windows, evitare i collegamenti simbolici. Per OpenCode il rimando con @ non viene interpretato automaticamente: ciò che sta in AGENTS.md è già la fonte, e CLAUDE.md non serve a lui. Un secondo mezzo, per OpenCode, è il campo instructions di opencode.json.`
+    notes: `Fonti, lette il 9/11/2026: agents.md (formato aperto, usato da molti strumenti), code.claude.com/docs/en/memory (con entrambi i file Claude Code legge solo CLAUDE.md, impostazione predefinita modificabile), docs.opencode.ai/docs/rules. Conseguenza pratica: se i due file non sono allineati, i due strumenti vedono istruzioni diverse. La riga @AGENTS.md dentro CLAUDE.md è la forma suggerita dalla documentazione. Su Windows meglio l'import dei collegamenti simbolici. Le versioni cambiano: verificare sul PC del corso prima di dirlo.`
   },
   {
     block: B + 'Un fatto sbagliato',
@@ -576,11 +480,11 @@ const slides = [
         <Tag>Il rischio</Tag>
         <h2>Un'istruzione sbagliata diventa un fatto</h2>
         <pre aria-label="Esempio: un comando dei test che non esiste">{SBAGLIATO}</pre>
-        <p>L'agente si fida del file e ha ragione di farlo. Se il file sbaglia, o rompe il lavoro, o l'agente ripara in silenzio, nel modo sbagliato.</p>
-        <Box type="warn" title="Come nascono">Un percorso rinominato, un comando cambiato, un file spostato. Il codice si aggiorna, le istruzioni no.</Box>
+        <p>L'agente si fida del file. Se il file sbaglia, o il lavoro si rompe, o l'agente ripara in silenzio, nel modo sbagliato.</p>
+        <Box type="warn" title="Come nascono">Un comando cambiato, un file spostato. Il codice si aggiorna, le istruzioni no.</Box>
       </div>
     ),
-    notes: `Esempio inventato. L'errore non produce quasi mai un messaggio chiaro, e l'agente non ha motivo di dubitare di ciò che gli è stato dato come regola. Collegamento con il racconto: i dieci agenti che per mesi non venivano caricati perché l'intestazione del file era scritta male. Nessun errore, sembrava tutto funzionare. Le istruzioni sbagliate sono dello stesso tipo: silenziose. Per questo una revisione delle istruzioni, quando cambia il progetto, vale quanto una revisione del codice.`
+    notes: `Esempio inventato. L'errore non produce quasi mai un messaggio chiaro, e l'agente non ha motivo di dubitare di ciò che gli è stato dato come regola. Le istruzioni sbagliate sono silenziose: una revisione delle istruzioni, quando cambia il progetto, vale quanto una revisione del codice.`
   },
   {
     block: B + 'Verificare',
@@ -590,9 +494,9 @@ const slides = [
         <h2>Come si sa che funziona</h2>
         <div className="cols">
           <ol className="steps">
-            <li><b>1 Chiedi cosa ha capito.</b> Quali istruzioni ha caricato, da quali file, che cosa ne deduce.</li>
+            <li><b>1 Chiedi cosa ha capito.</b> Quali istruzioni ha caricato, da quali file.</li>
             <li><b>2 Controlla i fatti.</b> Ogni percorso e ogni comando del file esiste davvero?</li>
-            <li className="w"><b>3 Prova un compito, prima e dopo.</b> Stesso compito, sessione nuova, file diverso: cosa cambia?</li>
+            <li className="w"><b>3 Prova un compito, prima e dopo.</b> Stesso compito, sessione nuova, file diverso.</li>
           </ol>
           <div>
             <CommandBox kind="text" label="Prompt 1: cosa ha caricato" cmd="Quali istruzioni di progetto hai caricato? Citale e dimmi, per ognuna, da quale file vengono." />
@@ -603,7 +507,7 @@ const slides = [
         </div>
       </div>
     ),
-    notes: `Tre controlli. Primo: chiedere all'agente quali istruzioni ha e da dove; se non cita il file, non l'ha letto. Secondo: i fatti si controllano a mano, non con l'agente: ls, node cli.js, npm test. Terzo: la prova pratica con lo stesso compito in una sessione nuova (usare /clear tra le prove) prima e dopo la modifica. Il comando /context all mostra, sotto Memory files, i file caricati; /memory li elenca e li apre. Con modelli diversi dal modello di sviluppo la risposta può cambiare: se la prova non regge, ripeterla.`
+    notes: `Primo: chiedere all'agente quali istruzioni ha e da dove; se non cita il file, non l'ha letto. Secondo: i fatti si controllano a mano (ls, npm test), non con l'agente. Terzo: stesso compito in una sessione nuova (/clear tra le prove) prima e dopo la modifica. /context all mostra, sotto Memory files, i file caricati; /memory li elenca e li apre. Se la prova non regge, ripeterla.`
   },
   {
     block: B + 'Attività: la palestra',
@@ -621,7 +525,7 @@ const slides = [
         <p className="muted" style={{ marginTop: 10 }}>Una checklist per scrivere un buon file è nella <a className="text-link" href="../materiali/07-istruzioni/checklist-claude-md.html" target="_blank" rel="noopener" onClick={e => e.stopPropagation()}>pagina dei materiali</a>.</p>
       </div>
     ),
-    notes: `Attività a coppie sulla palestra, dal punto di partenza partenza-istruzioni (git switch -c lavoro-istruzioni partenza-istruzioni). Non dire dove sia l'errore: è parte dell'esercizio. Il compito è lo stesso prima e dopo: così si misura l'effetto delle istruzioni. Chi finisce prima prova anche a verificare con OpenCode cosa legge. Le istruzioni sono lette dall'agente come fatti: far ragionare sul perché un errore in un file così corto pesa tanto.`
+    notes: `Attività a coppie sulla palestra, dal punto di partenza partenza-istruzioni (git switch -c lavoro-istruzioni partenza-istruzioni). Non dire dove sia l'errore: è parte dell'esercizio. Il compito è lo stesso prima e dopo, così si misura l'effetto delle istruzioni.`
   },
   {
     block: B + 'Attività: il progetto',
@@ -639,7 +543,7 @@ const slides = [
         <p className="muted" style={{ marginTop: 10 }}>Il file va nella cartella del tuo progetto, mai in quella del corso.</p>
       </div>
     ),
-    notes: `Sul progetto personale: il primo CLAUDE.md. Il file nasce da quello che il progetto ha già: scheda, requisiti, piano dell'argomento 6. Meglio corto: si allunga solo quando l'agente sbaglia due volte la stessa cosa. Solo dati inventati anche nei progetti personali. Ricordare di non scrivere segreti o indirizzi interni.`
+    notes: `Il primo CLAUDE.md del progetto personale nasce da scheda, requisiti e piano dell'argomento 6. Meglio corto: si allunga solo quando l'agente sbaglia due volte la stessa cosa. /init genera una bozza da rileggere riga per riga: contiene ciò che l'agente ha dedotto, non ciò che sa solo chi lavora al progetto. Solo dati inventati, nessun segreto.`
   },
   {
     block: B + 'Domanda di verifica',
@@ -654,21 +558,21 @@ const slides = [
         ]} />
       </div>
     ),
-    notes: `Domanda sul punto più facile da sbagliare. Se qualcuno risponde A, rimandare alla slide sulle due convenzioni. Il comportamento si può cambiare in /config, impostazione «Project instructions», valore claude-md-and-agents-md; non è il valore predefinito.`
+    notes: `Domanda sul punto più facile da sbagliare. Se qualcuno risponde A, rimandare alla slide su CLAUDE.md e AGENTS.md. Il comportamento si può cambiare in /config, impostazione «Project instructions»; non è il valore predefinito.`
   },
   {
     block: B + 'Chiusura',
     content: () => (
       <Chiusura
         punti={[
-          'Il contesto utile è quello pertinente: comandi, posizioni, convenzioni, divieti. Poche righe, tutte controllabili.',
-          'I file si sommano per livello; un\'istruzione che ne contraddice un\'altra può essere scartata a caso.',
+          'Un file corto, letto a ogni sessione: comandi, posizioni, convenzioni, divieti. Tutto controllabile.',
+          'Niente segreti, niente regole ovvie, niente istruzioni che si contraddicono.',
           'Una fonte unica (AGENTS.md) e un rimando (@AGENTS.md) tengono allineati i due strumenti.',
           'Un\'istruzione sbagliata diventa un fatto: si verifica chiedendo cosa ha capito e ripetendo un compito.',
         ]}
         dopo="Argomento 10 (skill e subagenti: le istruzioni che l'agente legge solo quando servono) e argomento 12 (OpenCode, dove AGENTS.md è il file di partenza)." />
     ),
-    notes: `Riprendere i quattro punti. Lasciare domande. Anticipare che le istruzioni sono il primo strato; le skill sono lo strato che l'agente legge solo quando serve (argomento 10), e in OpenCode lo stesso ruolo lo ha AGENTS.md (argomento 12).`
+    notes: `Riprendere i quattro punti. Le istruzioni sono il primo strato; le skill sono lo strato che l'agente legge solo quando serve (argomento 10), e in OpenCode il file di partenza è AGENTS.md (argomento 12).`
   },
 ];
 

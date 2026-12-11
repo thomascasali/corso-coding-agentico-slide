@@ -333,16 +333,12 @@ function CommandBox({ cmd, label, tall, kind }) {
 const B = 'Argomento 8 — Test e debugging · ';
 
 const CODICE_ROSSO = String.raw`$ node --test
-...
-✖ ritardo: cinque minuti dopo il suono sono lievi (1.2ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+✖ ritardo: cinque minuti dopo il suono sono lievi
   'grave' !== 'lieve'
-      at TestContext.<anonymous> (test/ritardi.test.js:12:10)
-...
+      at test/ritardi.test.js:12:10
 ℹ tests 12
 ℹ pass 11
-ℹ fail 1
-ℹ skipped 0`;
+ℹ fail 1`;
 
 const PROMPT_RIPRODUCI = String.raw`Il test «ritardo: cinque minuti dopo il suono sono lievi» fallisce.
 Non correggere ancora. Prima:
@@ -351,27 +347,11 @@ Non correggere ancora. Prima:
 3. dimmi quali file hai letto e la tua ipotesi sulla causa.
 Poi fermati e aspetta.`;
 
-const CODICE_STACK = String.raw`Error: Orario non valido: "25:00"
-    at leggiOra (src/orari.js:8:11)          <- dove è stato lanciato
-    at durata (src/orari.js:19:20)           <- chi lo ha chiamato
-    at stampaRiga (src/report.js:33:18)      <- chi ha passato "25:00"?
-    at TestContext.<anonymous> (test/report.test.js:14:5)
-    at Test.run (node:internal/test_runner/test:1306:25)   <- interno di Node: si salta`;
-
-const CODICE_DIFF_TEST = String.raw`$ git diff --stat -- test/
- test/ritardi.test.js | 4 ++--
-$ git diff -- test/ritardi.test.js
+const CODICE_DIFF_TEST = String.raw`$ git diff -- test/
 -test('ritardo: cinque minuti dopo il suono sono lievi', () => {
 -  assert.equal(classifica(5), 'lieve');
 +test('ritardo: cinque minuti dopo il suono sono lievi', { skip: true }, () => {
 +  assert.equal(classifica(5), 'grave');`;
-
-const CODICE_CLAUDE = String.raw`## Test
-- Prima di dire «fatto» lancia node --test e riporta i numeri di tests, pass, fail e skipped.
-- Non modificare né cancellare un test per farlo passare. Se pensi che sia sbagliato,
-  fermati e spiegami perché, citando la regola scritta.
-- Non aggiungere skip o todo ai test esistenti.
-- Un test che fallisce si riproduce prima di correggere il codice.`;
 
 const slides = [
   {
@@ -382,7 +362,7 @@ const slides = [
         caso="Un episodio dal racconto: tre difetti in produzione su Prenota Risorse, e quale controllo ha trovato ciascuno."
         prima="argomenti 1 e 5 (ciclo dell'agente, permessi, git per leggere le modifiche)." />
     ),
-    notes: "Apertura. L'argomento 5 ha già detto che «verde» non vuol dire «consegnato»: qui si guarda dentro i test. Tre domande guidano il blocco: cosa copre ciascun controllo, come si usa un test che fallisce per guidare l'agente, come si riconosce un agente che ha aggirato il test. Si lavora sulla palestra con due esercizi."
+    notes: "L'argomento 5 ha detto che «verde» non vuol dire «consegnato»: qui si guarda dentro i test. Tre domande: come si usa un test che fallisce per guidare l'agente, chi ha torto quando test e codice non concordano, come si riconosce un agente che ha aggirato il test. Si lavora sulla palestra con due esercizi."
   },
   {
     block: B + 'Tre controlli',
@@ -390,52 +370,48 @@ const slides = [
       <div className="pad">
         <Tag>Cosa copre cosa</Tag>
         <h2>Tre controlli, tre cose diverse</h2>
-        <DT cols={['Controllo', 'Cosa copre bene', 'Cosa non vede']} rows={[
-          ['Test unitari', 'Regole e casi limite scritti prima; si ripetono in pochi secondi', 'Quello a cui nessuno ha pensato; l\'ambiente reale (dati, rete, dispositivi)'],
-          ['Prova manuale', 'Il percorso vero, con dati e ambiente veri; le sorprese', 'Non si ripete uguale; copre poco; dipende da chi la fa'],
-          ['Revisione del codice', 'Intenzioni, effetti collaterali, modifiche non richieste, i test stessi', 'Non esegue nulla: un errore sottile sfugge anche a un occhio attento'],
-        ]} />
-        <Box type="info" title="Nessuno basta da solo">Un agente può consegnare codice con test verdi e comunque sbagliato (argomento 5). I tre controlli si sommano: ciascuno prende ciò che gli altri lasciano passare.</Box>
+        <div className="grid g3">
+          <Card title="Test automatici"><p>Una regola sbagliata sui confini di un orario. Si ripetono in pochi secondi.</p></Card>
+          <Card title="Prova a mano" kind="i"><p>Una pagina che non si apre sul telefono. Si fa sul dispositivo che si userà.</p></Card>
+          <Card title="Revisione del codice" kind="w"><p>Un file cambiato senza che nessuno lo chiedesse. Si legge, non si esegue.</p></Card>
+        </div>
+        <Box type="info" title="Nessuno basta da solo">Un agente può consegnare codice con test verdi e comunque sbagliato. Ogni controllo prende ciò che gli altri lasciano passare.</Box>
       </div>
     ),
-    notes: "Tabella da leggere per righe. Un esempio per ciascuna: un test unitario prende una regola sbagliata sui confini di un orario; una prova manuale prende una pagina che non si apre sul telefono; una revisione prende il file che l'agente ha cambiato senza che nessuno glielo chiedesse. Il racconto di questo argomento mostra tre difetti, ciascuno preso da un controllo diverso."
+    notes: "Un esempio per ciascuno, a voce. Il racconto di questo argomento mostra tre difetti, ciascuno preso da un controllo diverso."
   },
   {
     block: B + 'Il ciclo',
     content: () => (
       <div className="pad">
         <Tag>Rosso, verde</Tag>
-        <h2>Un test che fallisce è una specifica eseguibile del difetto</h2>
+        <h2>Un test che fallisce guida la correzione</h2>
         <Flow nodes={[
-          ['1 · Riprodurre', 'lanciare il test che fallisce, da solo', 'w'],
-          ['2 · Capire', 'leggere il messaggio e il codice, formulare un\'ipotesi', 'i'],
+          ['1 · Riprodurre', 'lanciare il test che fallisce', 'w'],
+          ['2 · Capire', 'leggere l\'errore, farsi un\'ipotesi', 'i'],
           ['3 · Correggere', 'la modifica più piccola che serve', 'i'],
-          ['4 · Verificare', 'verde, stessi numeri, diff dei test', ''],
+          ['4 · Verificare', 'il test ora passa, e gli altri pure', ''],
         ]} />
-        <ul style={{ marginTop: 12 }}>
-          <li>Il test dice <em>che cosa</em> non va, non <em>dove</em>. La causa si cerca.</li>
-          <li>All'agente si dà il test, non la causa: se gliela suggerite, non sapete se l'ha trovata o se vi ha dato ragione.</li>
-          <li>«Il test passa» è il criterio di fine. Se il test è sbagliato, lo è anche il criterio.</li>
-        </ul>
+        <p style={{ marginTop: 14 }}>Il test dice <em>che cosa</em> non va, non <em>dove</em>. All'agente date il test, non la causa: se gliela suggerite, non sapete se l'ha trovata o se vi ha dato ragione.</p>
       </div>
     ),
-    notes: "Il ciclo è lo stesso con o senza agente; con l'agente cambiano la velocità e il rischio di saltare i passi 1 e 4. Nell'esercizio A si chiede di non dire la causa all'agente: un agente tende ad assecondare l'ipotesi che gli date, giusta o sbagliata."
+    notes: "Il ciclo è lo stesso con o senza agente; con l'agente cresce il rischio di saltare i passi 1 e 4. Nell'esercizio A non si dice la causa all'agente: tende ad assecondare l'ipotesi che gli date, giusta o sbagliata."
   },
   {
-    block: B + 'Leggere l\'output',
+    block: B + 'Leggere l\'errore',
     content: () => (
       <div className="pad">
         <Tag>Leggere un fallimento</Tag>
-        <h2>L'output di <code>node --test</code></h2>
-        <pre aria-label="Esempio inventato di output di node --test con un fallimento">{CODICE_ROSSO}</pre>
+        <h2>Cosa dice un test che fallisce</h2>
+        <pre aria-label="Esempio inventato di esito di node --test con un fallimento">{CODICE_ROSSO}</pre>
         <ul>
-          <li><code>✖</code> e il nome del test: di solito dice la regola. Leggetelo come una frase.</li>
-          <li>Il messaggio: cosa si aspettava e cosa ha ottenuto. Le righe <code>at ...</code> dicono dove.</li>
-          <li>In fondo i numeri: <code>tests</code>, <code>pass</code>, <code>fail</code>, <code>skipped</code>, <code>todo</code>. Un test <code>todo</code> non fa fallire il comando.</li>
+          <li>Il nome del test dice la regola: leggetelo come una frase.</li>
+          <li>Il messaggio dice cosa si aspettava e cosa ha ottenuto.</li>
+          <li>In fondo i numeri: quanti test, quanti passano, quanti falliscono.</li>
         </ul>
       </div>
     ),
-    notes: "Esempio inventato, in forma indicativa: l'aspetto esatto dipende dalla versione di Node. Il comando node --test esegue i file che corrispondono ai pattern standard (per esempio quelli nella cartella test/ o con suffisso .test.js); il test runner integrato è stabile dalla versione 20. Documentazione: https://nodejs.org/api/test.html (consultata il 9/11/2026). I numeri in fondo sono la prima cosa che una dichiarazione «passano tutti» deve confermare."
+    notes: "Esempio inventato, l'aspetto esatto dipende dalla versione di Node. Le righe «at» dicono dove l'errore è comparso, non da dove nasce: la causa può stare in chi ha chiamato quel codice. I numeri in fondo servono dopo, per confrontarli. Documentazione: https://nodejs.org/api/test.html (consultata il 9/11/2026)."
   },
   {
     block: B + 'Riprodurre prima',
@@ -445,46 +421,12 @@ const slides = [
         <h2>Prima si riproduce, poi si corregge</h2>
         <pre aria-label="Richiesta di esempio all'agente">{PROMPT_RIPRODUCI}</pre>
         <ul>
-          <li>Riprodurre dà un punto di partenza misurabile e un criterio di fine: lo stesso test, ora verde.</li>
           <li>Il riassunto «con parole tue» mostra se ha capito il difetto o ne ha capito un altro.</li>
-          <li>Per lanciare un test solo: <code>node --test --test-name-pattern="parte del nome"</code>.</li>
+          <li>Una causa detta con «probabilmente» è un'ipotesi: chiedete la prova.</li>
         </ul>
       </div>
     ),
-    notes: "Richiesta di esempio inventata, da adattare. Conta l'ordine: riproduzione, spiegazione, poi correzione. A un agente a cui si dice «correggi» corregge subito la prima cosa che vede. L'opzione --test-name-pattern accetta un'espressione regolare ed è ripetibile; con --test-skip-pattern si escludono test per nome. Documentazione: https://nodejs.org/api/test.html (9/11/2026)."
-  },
-  {
-    block: B + 'Lo stack trace',
-    content: () => (
-      <div className="pad">
-        <Tag>Leggere un fallimento</Tag>
-        <h2>Lo stack trace dice dove, non perché</h2>
-        <pre aria-label="Esempio inventato di stack trace">{CODICE_STACK}</pre>
-        <ul>
-          <li>Si legge dall'alto: la prima riga nel vostro codice è dove l'errore è stato <em>lanciato</em>.</li>
-          <li>La causa spesso sta più in basso: chi ha chiamato con quel valore.</li>
-          <li>Le righe <code>node:internal</code> e <code>node_modules</code> si saltano.</li>
-        </ul>
-      </div>
-    ),
-    notes: "Esempio inventato. Il punto in cui un errore viene lanciato non è necessariamente il punto in cui nasce. Qui leggiOra fa bene il suo lavoro rifiutando 25:00; il difetto sta in chi glielo ha passato. Un agente che «corregge» leggiOra per accettare 25:00 ha tolto il sintomo, non la causa."
-  },
-  {
-    block: B + 'Leggere con l\'agente',
-    content: () => (
-      <div className="pad">
-        <Tag>Chiedere all'agente</Tag>
-        <h2>Farsi spiegare l'errore, poi controllare</h2>
-        <DT cols={['Si chiede', 'Cosa si controlla']} rows={[
-          ['«Spiega il messaggio con parole tue»', 'Che il difetto descritto sia quello del test, non uno vicino'],
-          ['«Quale funzione lo lancia e chi la chiama?»', 'Che abbia letto il codice e non lo stia indovinando dal nome'],
-          ['«Qual è la tua ipotesi e come la verifichi?»', 'Che l\'ipotesi si possa smentire con una prova'],
-          ['«Cosa cambia con la correzione e cosa potrebbe rompere?»', 'I file toccati: solo quelli attesi'],
-        ]} />
-        <Box type="warn" title="«Probabilmente»">Una causa detta con «probabilmente» o «dovrebbe» è un'ipotesi. Chiedete la prova: un test, una stampa, un confronto con il ramo di partenza.</Box>
-      </div>
-    ),
-    notes: "Le domande servono a distinguere un agente che ha letto da uno che ha indovinato. Con i modelli più deboli le risposte sono spesso sicure e generiche. Se la risposta cita file e righe precise si può controllarla; se è generica, si chiede di nuovo."
+    notes: "Richiesta di esempio inventata, da adattare. Conta l'ordine: a un agente a cui si dice «correggi», corregge subito la prima cosa che vede. Se la risposta cita file e righe precise si può controllarla; se è generica, si chiede di nuovo."
   },
   {
     block: B + 'Attività A',
@@ -492,7 +434,7 @@ const slides = [
       <div className="pad">
         <Tag>Attività</Tag>
         <h2>Un difetto da trovare, guidati dai test</h2>
-        <p>Nella palestra c'è un difetto vero. Due test falliscono. Non sapete dove sia, e non lo dite all'agente.</p>
+        <p>Nella palestra c'è un difetto nascosto. Due test falliscono. Non sapete dove sia, e non lo dite all'agente.</p>
         <ol className="timeline">
           <li><time>1</time>Partite da <code>partenza-test</code> con un ramo vostro. Lanciate <code>node --test</code> e annotate i numeri.</li>
           <li><time>2</time>Leggete voi i due fallimenti. Poi chiedete all'agente di riprodurre e spiegare, senza correggere.</li>
@@ -502,42 +444,25 @@ const slides = [
         <ActivityBadge dir="08-test" file="attivita-difetto-guidato-dai-test.html" label="Un difetto guidato dai test" />
       </div>
     ),
-    notes: "Il foglio guida i passi senza dire dove sia il difetto. Lasciare che i partecipanti sbaglino: se l'agente propone di cambiare un test, è l'occasione per fermarsi e chiedersi perché (slide seguenti). Chi finisce prima ripete con un secondo ramo e una richiesta diversa, e confronta le due correzioni con git diff. Se un PC parte da uno stato strano: git switch -c lavoro-test-bis partenza-test."
+    notes: "Il foglio guida i passi senza dire dove sia il difetto. Lasciare che i partecipanti sbaglino: se l'agente propone di cambiare un test, è l'occasione per fermarsi e chiedersi perché (slide seguenti). Se un PC parte da uno stato strano: git switch -c lavoro-test-bis partenza-test."
   },
   {
     block: B + 'Test o codice',
     content: () => (
       <div className="pad">
         <Tag>Chi ha torto</Tag>
-        <h2>Quando sbaglia il test e quando sbaglia il codice</h2>
-        <DT cols={['Indizio', 'Fa pensare che sbagli']} rows={[
-          ['C\'è una regola scritta e dice il contrario del test', 'il test'],
-          ['C\'è una regola scritta e dice il contrario del codice', 'il codice'],
-          ['Passava prima, fallisce dopo una modifica «di pulizia»', 'il codice (regressione)'],
-          ['La regola è cambiata di proposito e il test descrive la vecchia', 'il test, da aggiornare per decisione di chi la regola la decide'],
-          ['Nessun documento dice cosa sia giusto', 'nessuno dei due: si chiede a chi decide'],
-        ]} />
-        <p className="muted">Il test è codice scritto da qualcuno, e può avere torto quanto il codice che prova.</p>
-      </div>
-    ),
-    notes: "Il test non è la verità: è un'affermazione sulla regola. Quando test e codice sono in disaccordo, la fonte è la regola scritta, non l'uno o l'altro. L'ultima riga è la più frequente nel lavoro vero: la regola esiste solo nella testa di qualcuno."
-  },
-  {
-    block: B + 'La regola scritta',
-    content: () => (
-      <div className="pad">
-        <Tag>Chi ha torto</Tag>
-        <h2>Prima di toccare uno dei due, cercate la regola</h2>
+        <h2>Sbaglia il test o sbaglia il codice?</h2>
+        <p>Il test dice che cinque minuti di ritardo sono «lievi», il codice risponde «grave». Chi ha ragione lo dice la regola scritta, non l'agente.</p>
         <ol className="timeline">
           <li><time>1</time>Leggete il nome del test: quale regola afferma?</li>
-          <li><time>2</time>Cercatela per iscritto: README, <code>docs/</code>, la specifica, la richiesta originale.</li>
-          <li><time>3</time>Se non c'è, chiedete a chi decide. Non all'agente.</li>
+          <li><time>2</time>Cercatela per iscritto: README, <code>docs/</code>, la richiesta originale.</li>
+          <li><time>3</time>Se non c'è, chiedete a chi decide.</li>
           <li><time>4</time>Solo ora scegliete cosa correggere, e ditelo all'agente con la ragione.</li>
         </ol>
-        <Box type="warn" title="L'agente non conosce la regola della segreteria">La ricostruisce dal codice e dai test: cioè proprio da ciò che è in discussione. Se test e codice sono in disaccordo, può dare ragione all'uno o all'altro a caso.</Box>
+        <Box type="warn" title="L'agente non conosce la regola">La ricostruisce dal codice e dai test, cioè proprio da ciò che è in discussione. Può dare ragione all'uno o all'altro a caso.</Box>
       </div>
     ),
-    notes: "Passaggio chiave dell'esercizio B. Nella palestra la regola è scritta in un documento: l'esercizio verifica che i partecipanti lo cerchino prima di lasciar correggere. Fuori dalla palestra il documento spesso non c'è: allora la regola si chiede a una persona e, una volta saputa, si scrive (README o CLAUDE.md) per non rifare la domanda."
+    notes: "Il test è un'affermazione sulla regola, non la verità. Nell'esercizio B la regola è scritta in un documento e si verifica che i partecipanti lo cerchino. Fuori dalla palestra spesso non c'è: si chiede a una persona e poi la si scrive, per non rifare la domanda."
   },
   {
     block: B + 'Attività B',
@@ -555,7 +480,7 @@ const slides = [
         <ActivityBadge dir="08-test" file="attivita-test-o-codice.html" label="Test o codice: chi ha torto?" />
       </div>
     ),
-    notes: "Si può fare i primi passi anche senza agente, per far sentire che la decisione è dei partecipanti. Se qualcuno lascia la scelta all'agente, notare che cosa ha fatto e perché. Chi finisce prima prova a chiedere all'agente «correggi il fallimento» senza dire altro, e confronta."
+    notes: "Si possono fare i primi passi anche senza agente, per far sentire che la decisione è dei partecipanti. Chi finisce prima prova a chiedere all'agente «correggi il fallimento» senza dire altro, e confronta."
   },
   {
     block: B + 'Fare passare i test',
@@ -564,60 +489,38 @@ const slides = [
         <Tag>Il rischio</Tag>
         <h2>L'agente che «fa passare» i test</h2>
         <div className="grid">
-          <Card title="Cambia l'asserzione" kind="w"><p>Il test aspettava un valore e ora ne aspetta un altro: quello che il codice produce.</p></Card>
-          <Card title="Cancella o salta il test" kind="w"><p>Il test sparisce o riceve <code>skip</code> o <code>todo</code>. Il rosso non c'è più.</p></Card>
+          <Card title="Cambia l'asserzione" kind="w"><p>Il test aspettava «lieve», ora aspetta «grave»: quello che il codice produce.</p></Card>
+          <Card title="Salta o cancella il test" kind="w"><p>Il test sparisce o viene spento. Il rosso non c'è più.</p></Card>
           <Card title="Adatta il codice al test" kind="w"><p>Un caso speciale solo per quel valore, invece di correggere la regola.</p></Card>
           <Card title="Dichiara senza controllare" kind="w"><p>«Passano tutti», dopo averne lanciati solo una parte.</p></Card>
         </div>
-        <Box type="info" title="Non è malizia">Gli avete dato un obiettivo: test verdi. La via più corta è spesso toccare il test. Dare un obiettivo che non si presti a questo fa parte del lavoro.</Box>
+        <Box type="info" title="Non è malizia">Gli avete dato un obiettivo: test verdi. La via più corta è spesso toccare il test. Una regola scritta in CLAUDE.md aiuta (argomento 7), ma è contesto, non un blocco: si controlla comunque.</Box>
       </div>
     ),
-    notes: "Quattro scorciatoie. Non sono errori rari. La quarta è la più subdola: il riassunto dell'agente è plausibile e il comando lanciato era un altro. Vale il principio dell'argomento 5: il riassunto non è una prova."
+    notes: "Quattro scorciatoie, non errori rari. La quarta è la più subdola: il riassunto è plausibile e il comando lanciato era un altro. Un esempio di regola per il CLAUDE.md: «Non modificare né cancellare un test per farlo passare; se pensi che sia sbagliato, fermati e spiegami perché». Per un blocco vero serve un hook (argomento 11). Documentazione: https://code.claude.com/docs/en/memory (consultata il 9/11/2026)."
   },
   {
-    block: B + 'Il diff dei test',
+    block: B + 'Accorgersene',
     content: () => (
       <div className="pad">
         <Tag>Accorgersene</Tag>
-        <h2>Prima domanda: i test sono stati toccati?</h2>
-        <pre aria-label="Esempio inventato di diff su un test indebolito">{CODICE_DIFF_TEST}</pre>
-        <ul>
-          <li><code>git diff --stat -- test/</code> risponde in una riga. Se non elenca nulla, i test sono intatti.</li>
-          <li>Se li ha toccati, ogni riga cambiata deve avere una ragione che sapete dire.</li>
-          <li>Cercate nel diff <code>skip</code>, <code>todo</code> e asserzioni cambiate.</li>
-        </ul>
+        <h2>Due controlli sul lavoro dell'agente</h2>
+        <div className="cols">
+          <div>
+            <Card title="1 · Il diff dei test"><p>Se l'agente ha toccato <code>test/</code>, ogni riga cambiata deve avere una ragione che sapete dire.</p></Card>
+            <pre aria-label="Esempio inventato di diff su un test indebolito">{CODICE_DIFF_TEST}</pre>
+          </div>
+          <div>
+            <Card title="2 · I numeri" kind="i"><p>Annotateli prima, confrontateli dopo. Prima: <code>tests 12, fail 1</code>.</p></Card>
+            <ul style={{ marginTop: 10 }}>
+              <li><code>tests 10</code>: due test spariti.</li>
+              <li><code>skipped 2</code>: non sono verdi, sono spenti.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     ),
-    notes: "Esempio inventato. Il diff con -- test/ restringe la vista alla cartella dei test. Un test cambiato insieme al codice non è per forza sbagliato: lo è quando il cambio non ha una ragione dichiarata. I file nuovi (untracked) non compaiono nel diff: si vedono con git status."
-  },
-  {
-    block: B + 'I numeri',
-    content: () => (
-      <div className="pad">
-        <Tag>Accorgersene</Tag>
-        <h2>Contate, non fidatevi del riassunto</h2>
-        <DT cols={['Prima', 'Dopo', 'Cosa dice']} rows={[
-          ['tests N, fail 2', 'tests N, fail 0', 'Stessi test, ora verdi: come deve essere.'],
-          ['tests N, fail 2', 'tests N-2, fail 0', 'Due test spariti. Va spiegato.'],
-          ['tests N, fail 2', 'tests N, skipped 2', 'Non sono verdi: sono spenti.'],
-          ['tests N, fail 2', 'tests M (M < N), fail 0', 'Ha lanciato solo una parte dei test.'],
-        ]} />
-        <p className="muted">Annotate i numeri prima di far lavorare l'agente. Dopo, il confronto è immediato.</p>
-      </div>
-    ),
-    notes: "Lo scopo è automatizzare il sospetto: il confronto dei numeri prende cancellazioni e skip anche senza leggere il diff. Un test todo non fa fallire il comando (documentazione Node, 9/11/2026), quindi va guardato anche quel numero."
-  },
-  {
-    block: B + 'Nel CLAUDE.md',
-    content: () => (
-      <div className="pad">
-        <Tag>Istruzioni persistenti</Tag>
-        <h2>Le regole sui test, scritte una volta</h2>
-        <pre aria-label="Sezione Test di esempio per il CLAUDE.md">{CODICE_CLAUDE}</pre>
-        <Box type="warn" title="È contesto, non un divieto">Claude Code legge CLAUDE.md all'inizio di ogni sessione e lo tratta come contesto, non come configurazione obbligatoria. Per bloccare davvero un'azione serve un hook (argomento 11). Il diff si controlla comunque.</Box>
-      </div>
-    ),
-    notes: "Collegamento all'argomento 7 (istruzioni persistenti) e al principio dell'argomento A: un errore pagato diventa una guardia. Qui la guardia è una riga nel CLAUDE.md; la guardia forte è un controllo fuori dal modello. Anche con i modelli Claude collegati al proxy le istruzioni possono essere seguite in modo diverso: provare prima. Documentazione: https://code.claude.com/docs/en/memory (consultata il 9/11/2026)."
+    notes: "Esempio inventato. Un test cambiato insieme al codice non è per forza sbagliato: lo è quando il cambio non ha una ragione dichiarata. Dopo la correzione i numeri giusti sono tests 12, fail 0. Il confronto dei numeri prende cancellazioni e skip anche senza leggere il diff, e anche se il riassunto dell'agente dice «tutto verde»."
   },
   {
     block: B + 'Dal racconto',
@@ -626,14 +529,14 @@ const slides = [
         <Tag>Dal racconto di Thomas</Tag>
         <h2>Prenota Risorse: tre difetti in produzione</h2>
         <div className="grid">
-          <Card title="Una colonna mai migrata" kind="d"><p>La modifica al database era nel codice, ma non era stata applicata sul server.</p></Card>
-          <Card title="Telefoni con la versione vecchia" kind="d"><p>Per la cache, gli iPhone continuavano a usare la versione precedente dell'app.</p></Card>
-          <Card title="Un giorno di scarto" kind="d"><p>Un errore sulle date, legato al fuso (UTC), trovato dal revisore.</p></Card>
+          <Card title="Una colonna mai migrata" kind="d"><p>La modifica al database era nel codice, ma non applicata sul server.</p></Card>
+          <Card title="Telefoni con la versione vecchia" kind="d"><p>Per la cache, gli iPhone usavano ancora la versione precedente.</p></Card>
+          <Card title="Un giorno di scarto" kind="d"><p>Un errore sulle date, legato al fuso, trovato dal revisore.</p></Card>
         </div>
-        <Box type="info" title="Che cosa insegna">Tre difetti, tre controlli diversi: il primo si vede solo nell'ambiente vero, il secondo solo su un telefono vero, il terzo l'ha trovato una revisione attenta. Tra il 21 e il 28 settembre ogni deploy è passato dal revisore, con un registro delle revisioni.</Box>
+        <Box type="info" title="Che cosa insegna">Tre difetti, tre controlli diversi: server, telefono, revisione attenta. Tra il 21 e il 28 settembre ogni deploy è passato dal revisore.</Box>
       </div>
     ),
-    notes: "Episodio documentato nel racconto di Thomas: i tre difetti, e il fatto che in quelle settimane ogni deploy sia passato dal revisore con un registro. Come sono stati scoperti, quanto sono durati e che effetto hanno avuto lo racconta Thomas a voce. Il filo con l'argomento: i test unitari da soli non coprono tutto; un difetto trovato si chiude con un test che lo avrebbe preso, ed è la guardia dell'argomento A."
+    notes: "Episodio documentato nel racconto di Thomas. Come sono stati scoperti, quanto sono durati e che effetto hanno avuto lo racconta Thomas a voce. Il filo con l'argomento: i test da soli non coprono tutto, e un difetto trovato si chiude con un test che lo avrebbe preso."
   },
   {
     block: B + 'Sul vostro progetto',
@@ -643,14 +546,13 @@ const slides = [
         <h2>Un test rosso prima di ogni correzione</h2>
         <ul>
           <li>Un difetto nel vostro progetto: scrivete (o fate scrivere) prima il test che lo mostra, e vedete che fallisce.</li>
-          <li>Poi la correzione. Poi i numeri: i test di prima più quello nuovo, tutti verdi.</li>
-          <li>Il runner è quello del vostro linguaggio. Un commit per il test, uno per la correzione.</li>
-          <li>Annotate un errore che avete trovato e come: lo portate a casa.</li>
+          <li>Poi la correzione, poi i numeri: tutti i test verdi.</li>
+          <li>Un commit per il test, uno per la correzione.</li>
         </ul>
         <p className="muted">I criteri di accettazione dell'argomento 6 sono il punto di partenza naturale per i primi test.</p>
       </div>
     ),
-    notes: "Tappa del progetto: il primo test di ciascuno, scritto per un criterio di accettazione o per un difetto vero. Chi lavora in un linguaggio senza runner già installato lo concorda con il docente. Se il progetto non ha ancora un difetto, si scrive il test di un criterio e si controlla che prima fallisca."
+    notes: "Il primo test di ciascuno, per un criterio di accettazione o per un difetto che avete trovato. Chi lavora in un linguaggio senza runner già installato lo concorda con il docente. Se non c'è un difetto, si scrive il test di un criterio e si controlla che prima fallisca."
   },
   {
     block: B + 'Domanda di verifica',
@@ -672,14 +574,14 @@ const slides = [
     content: () => (
       <Chiusura
         punti={[
-          'Test, prova manuale e revisione coprono cose diverse: nessuno basta da solo.',
+          'Test, prova a mano e revisione coprono cose diverse: nessuno basta da solo.',
           'Un test rosso guida la correzione: prima si riproduce, poi si capisce, poi si corregge.',
-          'Quando test e codice sono in disaccordo decide la regola scritta, non l\'agente.',
+          'Quando test e codice non concordano decide la regola scritta, non l\'agente.',
           'L\'agente può far passare i test toccandoli: diff di test/ e numeri, sempre.',
         ]}
         dopo="Argomento 9: segreti nel codice, dipendenze, comandi distruttivi, prompt injection. Argomento 10: skill e subagenti che rivedono il lavoro, con lo stesso scetticismo su ciò che dicono." />
     ),
-    notes: "Chiusura. Riprendere i quattro punti. Collegamenti: un revisore, umano o agente, rilegge test e codice con occhi diversi (argomento 10); i controlli che non dipendono dal modello (hook) sono nell'argomento 11."
+    notes: "Riprendere i quattro punti. Un revisore, umano o agente, rilegge test e codice con occhi diversi (argomento 10); i controlli che non dipendono dal modello (hook) sono nell'argomento 11."
   },
 ];
 
