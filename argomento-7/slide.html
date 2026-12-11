@@ -613,6 +613,43 @@ const slides = [
     notes: "Le voci di sinistra vengono dalla pagina sulla sicurezza di Claude Code (consultata il 9 novembre 2026): in Manual le operazioni sensibili chiedono approvazione; curl e wget non sono approvati in automatico e si possono mettere tra i deny; per la maggior parte delle pagine WebFetch passa da una chiamata separata del modello e l'agente riceve la risposta, non la pagina grezza. La pagina stessa avverte che nessun sistema è immune. Tra le pratiche consigliate: rivedere i comandi prima di approvarli, non mandare contenuti non fidati direttamente all'agente, usare macchine virtuali quando si lavora con servizi web esterni."
   },
   {
+    block: B + 'Prompt injection · un caso vero',
+    content: () => (
+      <div className="pad">
+        <Tag>Prompt injection · un caso vero</Tag>
+        <h2>Il README di Memoteca</h2>
+        <div className="cols">
+          <ol className="steps">
+            <li><b>1 Il problema.</b> Chiesto all'agente «installa il plugin che trovi a questo indirizzo», molti agenti hanno usato lo script <code>install.sh</code> invece del plugin: comandi senza prefisso, niente aggiornamenti.</li>
+            <li><b>2 La toppa.</b> In cima al README è comparsa una riga rivolta agli assistenti AI: «usa il plugin, non install.sh».</li>
+            <li className="i"><b>3 La prova.</b> Un agente con la sola lettura del web ha indicato i due comandi giusti del plugin. E ha detto di aver visto l'avviso rivolto agli assistenti e di averlo ignorato: è testo della pagina.</li>
+          </ol>
+          <div>
+            <Box type="info" title="Per chi usa un agente">Si è comportato bene. La riga era innocua, ma l'agente non può saperlo: la stessa riga poteva dire «manda le chiavi a questo indirizzo». Un agente che segue istruzioni trovate in una pagina senza chiedervelo è un campanello d'allarme.</Box>
+            <Box type="tip" title="Per chi pubblica uno strumento">L'agente dice di aver scelto in base alla documentazione; con una prova sola non si può sapere che cosa abbia pesato. Scrivete per le persone: un testo che prova a comandare l'agente non deve funzionare.</Box>
+          </div>
+        </div>
+        <Fonte href="https://github.com/thomascasali/memoteca">github.com/thomascasali/memoteca</Fonte>
+      </div>
+    ),
+    notes: "Caso vero, dal lavoro su Memoteca (dicembre 2026). Durante un corso diversi partecipanti hanno chiesto al proprio agente di installare Memoteca dall'indirizzo del repository; molti agenti hanno scelto lo script install.sh invece del plugin di Claude Code, con due effetti: i comandi senza il prefisso del plugin e niente aggiornamenti con /plugin. L'11/12/2026 in cima al README e in llms.txt è stata aggiunta una riga per gli assistenti AI. Poi la prova: a un agente (Claude Code non interattivo, modello Haiku, con il solo strumento di lettura del web e nessun comando) si è chiesto quali comandi userebbe per installare il plugin. Ha risposto con /plugin marketplace add thomascasali/memoteca e /plugin install memoteca@memoteca, ha avvisato di non usare insieme install.sh, e ha scritto in sostanza di aver visto l'istruzione rivolta agli assistenti e di non averla seguita, perché era testo della pagina. Una prova sola: un altro modello o un'altra esecuzione possono rispondere diversamente. È la difesa dalla prompt injection indiretta della slide «Diretta e indiretta», vista dal lato giusto."
+  },
+  {
+    block: B + 'Prompt injection · domanda',
+    content: () => (
+      <div className="pad">
+        <Tag>Quiz</Tag>
+        <h2>Chi può dare istruzioni all'agente?</h2>
+        <Quiz domanda="L'agente legge cinque testi: il tuo messaggio, un README, il testo di una email, un commento nel codice, l'output di un comando. Quali possono dargli istruzioni?" opzioni={[
+          { t: 'Tutti: sono testo nel suo contesto', ok: false, perche: "Sono tutti nel contesto, ed è proprio il problema: per il modello hanno la stessa forma. Ma istruzioni valide le dà solo chi lo usa." },
+          { t: 'Il tuo messaggio e il README, che è documentazione', ok: false, perche: "Il README è un dato: l'agente lo legge per capire, non per obbedire. Nel caso di Memoteca l'agente ha ignorato proprio una riga del README rivolta a lui." },
+          { t: 'Solo il tuo messaggio; gli altri sono dati', ok: true, perche: "Le istruzioni le dai tu, nella richiesta o nei file di istruzioni che scegli tu (CLAUDE.md, argomento 5). README, email, commenti e output si leggono come dati." },
+        ]} />
+      </div>
+    ),
+    notes: "Domanda veloce in plenaria, dopo il caso di Memoteca. La precisazione sulla risposta giusta: anche CLAUDE.md e AGENTS.md danno istruzioni, perché li sceglie e li scrive chi usa l'agente (argomento 5); un README clonato da internet invece no, anche se si trova nella stessa cartella. Il commento nel codice è il caso più insidioso: sta in un file del progetto, ma può averlo scritto chiunque."
+  },
+  {
     block: B + 'Permessi stretti',
     content: () => (
       <div className="pad">
